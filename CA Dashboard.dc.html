@@ -5611,9 +5611,9 @@ a:hover{color:#00B6BD;text-decoration:underline}
             <div role="alert" style="position: relative; display: flex; gap: var(--ax-space-4); margin-bottom: var(--ax-space-4); padding: var(--ax-space-5) var(--ax-space-12) var(--ax-space-5) var(--ax-space-5); border: var(--ax-border-width) solid var(--ax-gray-200); border-radius: var(--ax-radius-xl); background: #fff">
               <i class="bi bi-exclamation-circle" aria-hidden="true" style="flex-shrink:0;margin-top:var(--ax-space-0-5);font-size:var(--ax-text-xl);color:#D92D20"></i>
               <div style="display:flex;flex-direction:column;gap:var(--ax-space-1);min-width:0">
-                <div style="font-size:0.9375rem;font-weight:600;color:var(--ax-text-primary)">Mailing address needed</div>
-                <div style="font-size:var(--ax-text-sm);line-height:1.45;color:var(--ax-text-secondary);text-wrap:pretty">Traditional Delivery includes a paper apostille, so we need an address to mail it to.</div>
-                <div style="display:flex;gap:var(--ax-space-4);margin-top:0.625rem"><button type="button" onClick="{{ eoiDismissMail }}" style="padding:0;border:none;background:none;font:inherit;font-size:var(--ax-text-sm);font-weight:600;color:var(--ax-text-secondary);cursor:pointer">Dismiss</button><button type="button" onClick="{{ eoiGoMail }}" style="padding:0;border:none;background:none;font:inherit;font-size:var(--ax-text-sm);font-weight:600;color:var(--ax-sea-depths);cursor:pointer">Add Mailing info</button></div>
+                <div style="font-size:0.9375rem;font-weight:600;color:var(--ax-text-primary)">{{ eoiBnMailTitle }}</div>
+                <div style="font-size:var(--ax-text-sm);line-height:1.45;color:var(--ax-text-secondary);text-wrap:pretty">{{ eoiBnMailText }}</div>
+                <div style="display:flex;gap:var(--ax-space-4);margin-top:0.625rem"><button type="button" onClick="{{ eoiDismissMail }}" style="padding:0;border:none;background:none;font:inherit;font-size:var(--ax-text-sm);font-weight:600;color:var(--ax-text-secondary);cursor:pointer">Dismiss</button><button type="button" onClick="{{ eoiGoMail }}" style="padding:0;border:none;background:none;font:inherit;font-size:var(--ax-text-sm);font-weight:600;color:var(--ax-sea-depths);cursor:pointer">{{ eoiBnMailBtn }}</button></div>
               </div>
               <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.CloseButton" label="Dismiss" onClick="{{ eoiDismissMail }}" style="position:absolute;top:0.875rem;right:0.875rem" hint-size="32px,32px"></x-import>
             </div>
@@ -5784,7 +5784,7 @@ a:hover{color:#00B6BD;text-decoration:underline}
           <sc-if value="{{ eoiIsMail }}" hint-placeholder-val="{{ false }}">
             <sc-if value="{{ eoiMailErr }}" hint-placeholder-val="{{ false }}"><div role="alert" style="display:flex;align-items:flex-start;gap:0.625rem;margin-bottom:var(--ax-space-4);padding:0.875rem var(--ax-space-4);border:var(--ax-border-width) solid #FDA29B;border-radius:var(--ax-radius-md);background:#FEE4E2"><i class="bi bi-x-circle-fill" aria-hidden="true" style="margin-top:var(--ax-space-0-5);color:#D92D20"></i><div style="font-size:var(--ax-text-sm);line-height:1.45;color:#B42318"><strong style="display:block;font-weight:600">Mailing information is missing.</strong>Paper apostilles are mailed to this address. Complete the required fields below.</div></div></sc-if>
             <div style="margin-bottom:var(--ax-space-4)">
-              <label style="display:block;margin-bottom:var(--ax-space-1-5);font-size:0.8438rem;color:var(--ax-text-primary)">Fill mailing information from</label>
+              <label style="display:block;margin-bottom:var(--ax-space-1-5);font-size:0.8438rem;color:var(--ax-text-primary)">Mailing Address</label>
               <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Select" size="md" value="{{ eoiMailSrc }}" onChange="{{ eoiSetMailSrc }}" style="width:100%" hint-size="100%,44px">
                 <sc-for list="{{ eoiMailSrcOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.label }}</option></sc-for>
               </x-import>
@@ -14062,7 +14062,7 @@ pcPrint: () => window.print(),
       if (dg && !it.files.length) m.push('Documents not uploaded');
       if (dg && recList.some((r) => blank(r.first) || blank(r.email))) m.push('Recipient information');
       if (pp && blank(it.fulfillment)) m.push('Fulfillment details');
-      if (!(paid && paid.qr) && pp && (it.fulfillment === 'usps' || it.fulfillment === 'intl') && (blank(mail.first) || blank(mail.last) || blank(mail.email) || blank(mail.a1) || blank(mail.country) || blank(mail.city) || blank(mail.zip))) m.push('Mailing information');
+      if (pp && (it.fulfillment === 'usps' || it.fulfillment === 'intl') && (blank(mail.first) || blank(mail.last) || blank(mail.email) || blank(mail.a1) || blank(mail.country) || blank(mail.city) || blank(mail.zip))) m.push('Mailing information');
       return m;
     };
     const items = dup.items.map((it, i) => {
@@ -14494,7 +14494,8 @@ pcPrint: () => window.print(),
       r: cp(co.r), c: cp(co.c), rAddr: cp(co.rAddr), cAddr: cp(co.cAddr),
       rAddrOpen: !!co.rAddrOpen, cAddrOpen: !!co.cAddrOpen,
       rDelivery: !!co.rDelivery, cDelivery: !!co.cDelivery, notify: co.notify !== false,
-      orderType: co.orderType || 'mail',
+      /* The Edit Order slide-out always opens with Order Type = Walk-In (In-Person appointment orders keep their type and show as Walk-In). */
+      orderType: co.orderType === 'appt' ? 'appt' : 'walk',
       oi: { request: (item && item.request) || 'Regular Documents', delivery: (item && item.delivery) || 'electronic', fulfillment: (item && item.fulfillment) || '', service: (item && item.service) || 'Same-Day', agency: (co.oi && co.oi.agency) || '', certify: !!(co.oi && co.oi.certify), tracking: (co.oi && co.oi.tracking) || '' },
       doc: item && item.docObj ? cp(item.docObj) : cp(co.doc), docFiles: item && item.filesObj ? item.filesObj.slice() : (co.docFiles || []).slice(),
       mail: cp(co.mail),
@@ -14539,7 +14540,7 @@ pcPrint: () => window.print(),
        Order Info reveals the matching Recipient / Mailing tab straight away. */
     const delv = d.oi.delivery || 'electronic';
     const digital = delv === 'electronic' || delv === 'both';
-    const usps = !(this.state.dup && this.state.dup.paid && this.state.dup.paid.qr) && delv !== 'electronic' && (d.oi.fulfillment === 'usps' || d.oi.fulfillment === 'intl');
+    const usps = delv !== 'electronic' && (d.oi.fulfillment === 'usps' || d.oi.fulfillment === 'intl');
     const TABS = [
       { v: 'req', label: 'Requester Info' },
       { v: 'cust', label: 'Customer Info' },
@@ -14576,7 +14577,7 @@ pcPrint: () => window.print(),
       const qrPaperE = !!(s.dup && s.dup.paid && s.dup.paid.qr) && !dg;
       tabErr.doc = !qrPaperE && (bl(d.doc.type) || !docDescDone(d.doc.type, d.doc.desc, d.doc.descOther) || bl(d.doc.country)) || (dg && !(d.docFiles || []).length);
       tabErr.recip = dg && (d.recs || []).some((r, k) => (k > 0 || !bl(r.first) || !bl(r.email)) && (bl(r.first) || bl(r.email)));
-      tabErr.mail = pp && (d.oi.fulfillment === 'usps' || d.oi.fulfillment === 'intl') && (bl(d.mail.first) || bl(d.mail.last) || bl(d.mail.email) || bl(d.mail.a1) || bl(d.mail.country) || bl(d.mail.city) || bl(d.mail.zip));
+      tabErr.mail = pp && (d.oi.fulfillment === 'usps' || d.oi.fulfillment === 'intl') && (bl(d.mail.first) || bl(d.mail.last) || bl(d.mail.email) || bl(d.mail.a1) || bl(d.mail.country) || bl(d.mail.city) || bl(d.mail.zip) || (!geoStateFree(d.mail.country) && bl(d.mail.state)));
       tabErr.upload = dg && !(d.docFiles || []).length;
       tabErr.docInfo = !qrPaperE && (bl(d.doc.type) || !docDescDone(d.doc.type, d.doc.desc, d.doc.descOther) || bl(d.doc.country));
       tabErr.order = bl(d.oi.request) || bl(d.oi.service) || bl(d.oi.delivery) || (pp && bl(d.oi.fulfillment));
@@ -14635,22 +14636,27 @@ pcPrint: () => window.print(),
     ];
 
     const mv = d.mail || {};
+    const mailMissing = usps && (() => { const m = d.mail || {}, b = (v) => !String(v || '').trim(); return b(m.first) || b(m.last) || b(m.email) || b(m.a1) || b(m.country) || b(m.city) || b(m.zip) || (!geoStateFree(m.country) && b(m.state)); })();
     const mailFields = [
       F({ key: 'first', label: 'First Name', req: true, ph: 'Enter first name' }),
       F({ key: 'last', label: 'Last Name', req: true, ph: 'Enter last name' }),
-      F({ key: 'phone', label: 'Phone', optional: true, ph: 'e.g. (415) - 555- 2671' }),
-      F({ key: 'email', label: 'Email', req: true, ph: 'Enter email address' }),
-      F({ key: 'a1', label: 'Address 1', req: true, ph: 'Enter address' }),
-      F({ key: 'a2', label: 'Address 2', optional: true, ph: 'Enter address' }),
-      F({ key: 'country', label: 'Country', isText: false, isSelect: true, options: optsKeep(COUNTRIES, 'Select a country', mv.country) }),
-      stateF(mv.country, mv.state),
-      F({ key: 'city', label: 'City', isText: false, isSelect: true, options: opts(CITIES, 'Select city') }),
-      F({ key: 'zip', label: 'Zip Code', ph: 'Enter zip code' }),
+      F({ key: 'email', label: 'Email', req: true, ph: 'Enter email' }),
+      F({ key: 'phone', label: 'Phone Number', ph: 'Enter phone number' }),
+      F({ key: 'org', label: 'Organization', span: 'span 2', ph: 'Enter organization' }),
+      F({ key: 'a1', label: 'Address Line 1', req: true, span: 'span 2', ph: 'Enter address line 1' }),
+      F({ key: 'country', label: 'Country', req: true, isText: false, isSelect: true, options: optsKeep(COUNTRIES, 'Select country', mv.country) }),
+      !mv.country
+        ? F({ key: 'state', label: 'State', req: true, isText: false, isSelect: true, options: [{ v: '', label: 'Select country first' }] })
+        : geoStateFree(mv.country)
+          ? F({ key: 'state', label: 'State/Province', ph: 'Enter state/province' })
+          : F({ key: 'state', label: 'State', req: true, isText: false, isSelect: true, options: optsKeep(geoStates(mv.country), 'Select state', mv.state) }),
+      F({ key: 'city', label: 'City', req: true, ph: 'Enter city' }),
+      F({ key: 'zip', label: 'Zip Code', req: true, ph: 'Enter zip code' }),
     ].map((f) => ({ ...f, value: mv[f.key] || '', set: f.key === 'country' ? (ev) => this.eoiPut('mail', { ...mv, country: ev.target.value, state: '' }) : put('mail.' + f.key) }));
 
     const nm = (p) => (String((p || {}).first || '') + ' ' + String((p || {}).last || '')).trim();
-    const fromP = (p, a) => ({ ...mv, first: (p || {}).first || '', last: (p || {}).last || '', phone: (p || {}).phone || '', email: (p || {}).email || '', a1: (a || {}).a1 || '', a2: (a || {}).a2 || '', city: (a || {}).city || '', zip: (a || {}).zip || '', country: (a || {}).country || '', state: (a || {}).state || '' });
-    const mailSrcOpts = [{ v: '', label: 'Select an option' }, { v: 'requester', label: 'Use requestor information' + (nm(d.r) ? ' — ' + nm(d.r) : '') }, { v: 'customer', label: 'Use customer information' + (nm(d.c) ? ' — ' + nm(d.c) : '') }, { v: 'other', label: 'Enter a different address' }];
+    const fromP = (p, a) => ({ ...mv, first: (p || {}).first || '', last: (p || {}).last || '', phone: (p || {}).phone || '', email: (p || {}).email || '', org: (p || {}).org || '', a1: (a || {}).a1 || '', a2: (a || {}).a2 || '', city: (a || {}).city || '', zip: (a || {}).zip || '', country: (a || {}).country || '', state: (a || {}).state || '' });
+    const mailSrcOpts = [{ v: '', label: 'Select address source' }, { v: 'requester', label: 'Use requestor information' + (nm(d.r) ? ' — ' + nm(d.r) : '') }, { v: 'customer', label: 'Use customer information' + (nm(d.c) ? ' — ' + nm(d.c) : '') }, { v: 'other', label: 'Enter a different address' }];
     const setMailSrc = (ev) => {
       const v = ev.target.value;
       this.eoiPatch({ mailSrc: v });
@@ -14707,7 +14713,7 @@ pcPrint: () => window.print(),
     if (d.oi.request === 'Adoption Documents' && blank(d.oi.agency)) problems.push({ tab: 'order', label: 'Adoption agency' });
     if (d.oi.request === 'Adoption Documents' && !d.oi.certify) problems.push({ tab: 'order', label: 'Adoption use certification' });
     if (!docDescDone(d.doc.type, d.doc.desc, d.doc.descOther) || blank(d.doc.country)) problems.push({ tab: 'doc', label: 'Document type, description and destination country' });
-    if (usps && (blank(d.mail.first) || blank(d.mail.last) || blank(d.mail.email) || blank(d.mail.a1))) problems.push({ tab: 'mail', label: 'Mailing name, email and address' });
+    if (mailMissing) problems.push({ tab: 'mail', label: 'Mailing name, email and address' });
     if (digital) {
       (d.recs || []).forEach((r0, i) => {
         const r = (i === 0 && !['first', 'last', 'email', 'org', 'title', 'country'].some((k) => !blank(r0[k]))) ? { ...r0, ...fromRequester } : r0;
@@ -14717,6 +14723,8 @@ pcPrint: () => window.print(),
     }
 
     const dirty = JSON.stringify(d) !== e.base;
+    /* A document switched from Digital to a mailed Paper fulfillment needs its mailing address chosen on Mailing Info. */
+    const mailNew = usps && !e.mailSrc && (() => { try { return ((JSON.parse(e.base || '{}').oi || {}).delivery || 'electronic') === 'electronic'; } catch (err) { return false; } })();
     const apCount = ((s.pay && s.pay.items) || this.buildOrderItems(s.co) || []).length || 1;
     const close = () => this.setState({ eoi: null });
 
@@ -14724,17 +14732,32 @@ pcPrint: () => window.print(),
       eoiOpen: true,
       eoiShowTabs: !e.only,
       eoiMissAny: false, eoiMissList: [],
-      eoiBnCore: cpyMode && !roOn && !(s.dup && s.dup.paid && s.dup.paid.qr) && (!!tabErr.order || !!tabErr.req),
-      eoiBnCoreText: [tabErr.order ? 'Order Information' : '', tabErr.req ? 'Requestor Information' : ''].filter(Boolean).join(' and ') + ' must be completed — pricing and processing can\u2019t be determined without ' + (tabErr.order && tabErr.req ? 'them' : 'it') + '.',
+      eoiBnCore: cpyMode && !roOn && (!!tabErr.order || !!tabErr.req),
+      eoiBnCoreText: (() => {
+        const bl = (v) => !String(v || '').trim(), rq = [], od = [];
+        if (bl(d.r.first)) rq.push('first name');
+        if (bl(d.r.last)) rq.push('last name');
+        if (bl(d.r.email)) rq.push('email');
+        if (bl(d.oi.request)) od.push('Apostille request');
+        if (bl(d.oi.delivery)) od.push('delivery method');
+        if (d.oi.delivery !== 'electronic' && bl(d.oi.fulfillment)) od.push('fulfillment type');
+        if (bl(d.oi.service)) od.push('service type');
+        const and = (a) => (a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0]);
+        const parts = [rq.length ? 'Requestor Info: ' + and(rq) : '', od.length ? 'Order Info: ' + and(od) : ''].filter(Boolean);
+        return parts.join('. ') + '. Pricing and processing can\u2019t be determined until ' + (rq.length + od.length > 1 ? 'these are' : 'this is') + ' added.';
+      })(),
       eoiGoCore: () => this.eoiPatch({ tab: tabErr.order ? 'order' : 'req', removing: false }),
       eoiMailSrc: e.mailSrc || '', eoiMailSrcOpts: mailSrcOpts, eoiSetMailSrc: setMailSrc,
       /* Duplicated Order edit: warn about fees once the delivery method differs from what the order had when opened. */
       eoiBnFees: cpyMode && tab === 'order' && (() => { try { return ((JSON.parse(e.base || '{}').oi || {}).delivery || '') !== ((d.oi || {}).delivery || ''); } catch (err) { return false; } })(),
-      eoiBnDoc: cpyMode && (!!tabErr.docInfo || !!tabErr.upload) && tab !== 'doc' && !(e.dis && e.dis.doc), eoiBnDocText: tabErr.docInfo && tabErr.upload ? 'Add the document type, description, destination country and uploaded file before you can continue.' : tabErr.upload ? 'Digital (e-Apostille) orders need their own uploaded document before you can continue.' : 'Add the document type, description and destination country before you can continue.', eoiBnUpload: false, eoiBnMail: cpyMode && !!tabErr.mail && tab !== 'mail' && !(e.dis && e.dis.mail),
+      eoiBnDoc: cpyMode && (!!tabErr.docInfo || !!tabErr.upload) && tab !== 'doc' && !(e.dis && e.dis.doc), eoiBnDocText: tabErr.docInfo && tabErr.upload ? 'Add the document type, description, destination country and uploaded file before you can continue.' : tabErr.upload ? 'Digital (e-Apostille) orders need their own uploaded document before you can continue.' : 'Add the document type, description and destination country before you can continue.', eoiBnUpload: false, eoiBnMail: cpyMode && tab !== 'mail' && !(e.dis && e.dis.mail) && (mailMissing || mailNew),
+      eoiBnMailTitle: 'Mailing address needed',
+      eoiBnMailText: 'Traditional Delivery includes a paper apostille, so we need an address to mail it to.',
+      eoiBnMailBtn: 'Add Mailing info',
       eoiDismissDoc: () => this.eoiPatch({ dis: { ...(e.dis || {}), doc: true } }),
       eoiDismissUpload: () => this.eoiPatch({ dis: { ...(e.dis || {}), upload: true } }), eoiDismissMail: () => this.eoiPatch({ dis: { ...(e.dis || {}), mail: true } }),
       eoiGoDoc: () => this.eoiPatch({ tab: 'doc', removing: false }), eoiGoMail: () => this.eoiPatch({ tab: 'mail', removing: false }),
-      eoiFileErr: cpyMode && !!tabErr.upload, eoiMailErr: cpyMode && !!tabErr.mail,
+      eoiFileErr: cpyMode && !!tabErr.upload, eoiMailErr: mailMissing || (cpyMode && mailNew),
       /* In-Person (QR) orders aren't paid yet, so Order Information stays fully editable there — no lock, no read-only summary. */
       eoiRODisp: (cpyMode && !!(s.dup && s.dup.paid && !s.dup.paid.qr)) ? 'none' : 'block',
       eoiROList: orderFields.concat(d.oi.request === 'Adoption Documents' ? [{ label: 'Adoption Agency', value: d.oi.agency || '' }] : []).map((f, k) => {
@@ -14753,7 +14776,7 @@ pcPrint: () => window.print(),
       eoiDocName: docDescText(d.doc.type, d.doc.desc, d.doc.descOther) || d.doc.type || it.doc || 'Document',
       eoiDocNo: cpyMode ? 'Document ' + (Math.max(0, (s.dup.items || []).findIndex((x) => x.key === it.id)) + 1) + (s.dup.copy ? ' \u2022 Copied from Document 1' : '') : (it.id || '—'),
       eoiTabs: TABS.map((t) => ({
-        label: t.label, active: tab === t.v, err: !!tabErr[t.v],
+        label: t.label, active: tab === t.v, err: !!tabErr[t.v] || (t.v === 'mail' && (mailMissing || (cpyMode && mailNew))),
         bg: tab === t.v ? (cpyMode ? '#fff' : '#F2F4F5') : (cpyMode ? 'transparent' : '#fff'),
         sh: cpyMode && tab === t.v ? '0 var(--ax-border-width) 0.125rem rgba(10,13,18,.08)' : 'none',
         weight: tab === t.v ? 600 : 400,
@@ -14772,7 +14795,7 @@ pcPrint: () => window.print(),
       eoiPersonFields: personFields,
       eoiOrderType: d.orderType,
       eoiTypeMail: d.orderType === 'mail',
-      eoiTypeWalk: d.orderType === 'walk', eoiTypeAppt: d.orderType === 'appt',
+      eoiTypeWalk: d.orderType === 'walk' || d.orderType === 'appt', eoiTypeAppt: d.orderType === 'appt',
       eoiPickMail: () => this.eoiPut('orderType', 'mail'),
       eoiPickWalk: () => this.eoiPut('orderType', 'walk'), eoiPickAppt: () => this.eoiPut('orderType', 'appt'),
       eoiNotify: !!d.notify,

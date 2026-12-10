@@ -10,16 +10,16 @@
 <x-dc>
 <helmet>
   <link rel="stylesheet" href="ds/tokens/fonts.css?v=rem1">
-  <link rel="stylesheet" href="ds/tokens/colors.css?v=rem1">
+  <link rel="stylesheet" href="ds/tokens/colors.css?v=fb1">
   <link rel="stylesheet" href="ds/tokens/typography.css?v=rem1">
   <link rel="stylesheet" href="ds/tokens/spacing.css?v=rem1">
   <link rel="stylesheet" href="ds/tokens/shadows.css?v=rem1">
   <link rel="stylesheet" href="ds/tokens/base.css?v=rem1">
   <link rel="stylesheet" href="ds/components.css?v=rem1">
-  <link rel="stylesheet" href="ds/styles.css?v=a11y2">
+  <link rel="stylesheet" href="ds/styles.css?v=fb1">
 <link rel="stylesheet" href="ca-a11y.css?v=a11y8">
   <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
-  <script src="ds/ds-bundle.js?v=a11y5"></script>
+  <script src="ds/ds-bundle.js?v=fb1"></script>
 <script src="ca-a11y.js?v=a11y3"></script>
   <style>
     body { margin: 0; background: var(--ax-gray-50, #F8F9FA); font-family: Roboto, system-ui, sans-serif; color: var(--ax-text-primary, #212529); }
@@ -106,11 +106,11 @@
           </div>
           <div style="padding:var(--ax-space-4) var(--ax-space-5) 0">
             <div style="font-size:0.8125rem;font-weight:600;color:var(--ax-text-secondary)">Reason *</div>
-            <div style="margin-top:var(--ax-space-1-5);height:2.625rem;padding:0 var(--ax-space-3);border:1px solid var(--ax-gray-300);border-radius:var(--ax-radius-md);background:#fff;line-height:2.625rem;font-size:var(--ax-text-sm);color:var(--ax-text-tertiary)">Select a reason</div>
+            <div style="margin-top:var(--ax-space-1-5);height:2.625rem;padding:0 var(--ax-space-3);border:1px solid var(--ax-border-input,#8D949B);border-radius:var(--ax-radius-md);background:#fff;line-height:2.625rem;font-size:var(--ax-text-sm);color:var(--ax-text-tertiary)">Select a reason</div>
           </div>
           <div style="padding:0.875rem var(--ax-space-5) 0">
             <div style="font-size:0.8125rem;font-weight:600;color:var(--ax-text-secondary)">Type REFUND to confirm *</div>
-            <div style="margin-top:var(--ax-space-1-5);height:2.625rem;padding:0 0.875rem;border:1px solid var(--ax-gray-300);border-radius:var(--ax-radius-md);background:#fff;line-height:2.625rem;font-size:0.9375rem;color:var(--ax-text-tertiary)">REFUND</div>
+            <div style="margin-top:var(--ax-space-1-5);height:2.625rem;padding:0 0.875rem;border:1px solid var(--ax-border-input,#8D949B);border-radius:var(--ax-radius-md);background:#fff;line-height:2.625rem;font-size:0.9375rem;color:var(--ax-text-tertiary)">REFUND</div>
           </div>
           <div style="display:flex;justify-content:flex-end;gap:0.625rem;padding:1.125rem var(--ax-space-5) var(--ax-space-5)">
             <span style="display:inline-flex;align-items:center;height:2.5rem;padding:0 var(--ax-space-4);border:1px solid var(--ax-gray-300);border-radius:var(--ax-radius-md);background:#fff;font-size:var(--ax-text-sm);font-weight:600;color:var(--ax-text-primary)">Cancel</span>
@@ -208,7 +208,7 @@
 
               <div style="display:flex;flex-direction:column;gap:var(--ax-space-1-5)">
                 <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.FormField" label="Refund Amount" required="{{ true }}" html-for="plr-amount" hint-size="100%,74px">
-                  <span style="display:flex;align-items:center;max-width:13.75rem;border:1px solid var(--ax-gray-300);border-radius:var(--ax-radius-md);background:#fff;overflow:hidden">
+                  <span style="display:flex;align-items:center;max-width:13.75rem;border:1px solid var(--ax-border-input,#8D949B);border-radius:var(--ax-radius-md);background:#fff;overflow:hidden">
                     <span style="padding:0 0.625rem;border-right:1px solid var(--ax-gray-200);font-size:var(--ax-text-sm);color:var(--ax-text-tertiary);line-height:2.5rem">$</span>
                     <input id="plr-amount" type="text" inputMode="decimal" value="{{ amount }}" onChange="{{ setAmount }}" placeholder="0.00" style="flex:1;min-width:0;height:2.5rem;padding:0 var(--ax-space-3);border:none;outline:none;font:inherit;font-size:var(--ax-text-sm);color:var(--ax-text-primary);font-variant-numeric:tabular-nums">
                   </span>
@@ -219,14 +219,14 @@
               </div>
 
               <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.FormField" label="Reason" required="{{ true }}" html-for="plr-reason" hint-size="100%,74px">
-                <select id="plr-reason" value="{{ reason }}" onChange="{{ setReason }}" style="width:100%;height:2.625rem;padding:0 var(--ax-space-3);border:1px solid var(--ax-gray-300);border-radius:var(--ax-radius-md);background:#fff;font:inherit;font-size:var(--ax-text-sm);color:var(--ax-text-primary);cursor:pointer">
+                <select id="plr-reason" value="{{ reason }}" onChange="{{ setReason }}" style="width:100%;height:2.625rem;padding:0 var(--ax-space-3);border:1px solid var(--ax-border-input,#8D949B);border-radius:var(--ax-radius-md);background:#fff;font:inherit;font-size:var(--ax-text-sm);color:var(--ax-text-primary);cursor:pointer">
                   <option value="">Select a reason</option>
                   <sc-for list="{{ reasons }}" as="r" hint-placeholder-count="7"><option value="{{ r.v }}">{{ r.v }}</option></sc-for>
                 </select>
               </x-import>
 
               <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.FormField" label="Notes (Optional)" hint="Appears on receipt and audit history." html-for="plr-notes" hint-size="100%,110px">
-                <textarea id="plr-notes" value="{{ notes }}" onChange="{{ setNotes }}" maxLength="250" rows="3" style="width:100%;padding:0.625rem 0.875rem;border:1px solid var(--ax-gray-300);border-radius:var(--ax-radius-md);background:#fff;font:inherit;font-size:var(--ax-text-sm);line-height:1.5;color:var(--ax-text-primary);resize:vertical"></textarea>
+                <textarea id="plr-notes" value="{{ notes }}" onChange="{{ setNotes }}" maxLength="250" rows="3" style="width:100%;padding:0.625rem 0.875rem;border:1px solid var(--ax-border-input,#8D949B);border-radius:var(--ax-radius-md);background:#fff;font:inherit;font-size:var(--ax-text-sm);line-height:1.5;color:var(--ax-text-primary);resize:vertical"></textarea>
               </x-import>
 
               <sc-if value="{{ needsAffirm }}" hint-placeholder-val="{{ false }}">
@@ -247,7 +247,7 @@
                   </div>
                   <div style="padding-left:1.5625rem">
                     <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.FormField" label="Type AFFIRM to continue." required="{{ true }}" hint="Changing the refund amount clears this acknowledgment." html-for="plr-affirm" hint-size="100%,96px">
-                      <input id="plr-affirm" value="{{ affirm }}" onChange="{{ setAffirm }}" placeholder="AFFIRM" autoComplete="off" style="max-width:13.75rem;height:2.5rem;padding:0 var(--ax-space-3);border:1px solid var(--ax-gray-300);border-radius:var(--ax-radius-md);background:#fff;font:inherit;font-size:var(--ax-text-sm);font-weight:600;letter-spacing:.06em;color:var(--ax-text-primary)">
+                      <input id="plr-affirm" value="{{ affirm }}" onChange="{{ setAffirm }}" placeholder="AFFIRM" autoComplete="off" style="max-width:13.75rem;height:2.5rem;padding:0 var(--ax-space-3);border:1px solid var(--ax-border-input,#8D949B);border-radius:var(--ax-radius-md);background:#fff;font:inherit;font-size:var(--ax-text-sm);font-weight:600;letter-spacing:.06em;color:var(--ax-text-primary)">
                     </x-import>
                   </div>
                 </div>

@@ -183,6 +183,7 @@
   --ax-border:          var(--ax-gray-300);
   --ax-border-subtle:   var(--ax-gray-200);
   --ax-border-strong:   var(--ax-gray-400);
+  --ax-border-input:    #8D949B;   /* field resting + hover border: 3.07:1 on white (WCAG 1.4.11) */
   --ax-border-brand:    var(--ax-sea-depths);
   --ax-border-focus:    var(--ax-aqua);
   --ax-border-error:    var(--ax-danger-500);

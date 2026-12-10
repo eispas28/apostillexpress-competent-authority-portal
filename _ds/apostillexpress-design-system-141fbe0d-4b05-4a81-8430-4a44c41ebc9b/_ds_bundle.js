@@ -2831,7 +2831,7 @@ function Datepicker({
       minWidth: 220,
       padding: "10px 14px",
       background: "var(--ax-surface-card)",
-      border: "1px solid var(--ax-border)",
+      border: "1px solid var(--ax-border-input, #8D949B)",
       borderRadius: "var(--ax-radius-md)",
       boxShadow: "var(--ax-shadow-xs)",
       cursor: "pointer",
@@ -3215,7 +3215,7 @@ const SIZES = {
     lineHeight: "24px"
   }
 };
-const FIELD_BORDER = "#CED4DA";
+const FIELD_BORDER = "var(--ax-border-input, #8D949B)";
 const FIELD_SHADOW = "0px 1px 2px 0px rgba(10,13,18,0.05)";
 
 /**
@@ -3891,7 +3891,7 @@ function SearchBox({
       gap: 8,
       padding: "9px 12px",
       background: "var(--ax-surface-card)",
-      border: "1px solid var(--ax-border)",
+      border: "1px solid var(--ax-border-input, #8D949B)",
       borderRadius: "var(--ax-radius-md)",
       boxShadow: "var(--ax-shadow-xs)"
     }
@@ -4046,7 +4046,7 @@ function Select({
       fontSize: sm ? "14px" : "16px",
       color: "var(--ax-gray-900)",
       background: disabled ? "var(--ax-surface-disabled)" : "#fff",
-      border: `1px solid ${invalid ? "#F1AEB5" : open ? "#6EA8FE" : "#CED4DA"}`,
+      border: `1px solid ${invalid ? "#F1AEB5" : open ? "#6EA8FE" : "var(--ax-border-input, #8D949B)"}`,
       borderRadius: 8,
       boxShadow: "0px 1px 2px 0px rgba(10,13,18,0.05)",
       outline: "none",
@@ -5480,7 +5480,7 @@ function ButtonTrigger({
       padding: "10px 14px",
       borderRadius: 6,
       background: hover ? "rgb(242,242,242)" : "rgb(255,255,255)",
-      boxShadow: "inset 0 0 0 1px rgb(206,212,218), " + SH + (open ? ", " + RING : ""),
+      boxShadow: "inset 0 0 0 1px var(--ax-border-input, #8D949B), " + SH + (open ? ", " + RING : ""),
       fontFamily: "var(--ax-font-base)",
       fontWeight: 600,
       fontSize: 14,

@@ -159,9 +159,9 @@
   /* Text */
   --ax-text-primary:    var(--ax-gray-900);   /* #212529 body */
   --ax-text-secondary:  var(--ax-gray-700);
-  --ax-text-tertiary:   var(--ax-gray-600);
+  --ax-text-tertiary:   var(--ax-gray-700);
   --ax-text-disabled:   var(--ax-gray-500);
-  --ax-text-placeholder: var(--ax-gray-500);
+  --ax-text-placeholder: var(--ax-gray-700);
   --ax-text-brand:      var(--ax-sea-depths);
   --ax-text-on-brand:   var(--ax-white);
   --ax-text-error:      var(--ax-danger-600);
@@ -183,6 +183,7 @@
   --ax-border:          var(--ax-gray-300);
   --ax-border-subtle:   var(--ax-gray-200);
   --ax-border-strong:   var(--ax-gray-400);
+  --ax-border-input:    #8D949B;   /* field resting + hover border: 3.07:1 on white (WCAG 1.4.11) */
   --ax-border-brand:    var(--ax-sea-depths);
   --ax-border-focus:    var(--ax-aqua);
   --ax-border-error:    var(--ax-danger-500);

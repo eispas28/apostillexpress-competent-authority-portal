@@ -13,15 +13,15 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;600;700&amp;display=swap">
 <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
 <link rel="stylesheet" href="ds/tokens/fonts.css?v=rem1">
-<link rel="stylesheet" href="ds/tokens/colors.css?v=rem1">
+<link rel="stylesheet" href="ds/tokens/colors.css?v=fb1">
 <link rel="stylesheet" href="ds/tokens/typography.css?v=rem1">
 <link rel="stylesheet" href="ds/tokens/spacing.css?v=rem1">
 <link rel="stylesheet" href="ds/tokens/shadows.css?v=rem1">
 <link rel="stylesheet" href="ds/tokens/base.css?v=rem1">
 <link rel="stylesheet" href="ds/components.css?v=rem1">
-<link rel="stylesheet" href="ds/styles.css?v=a11y1">
+<link rel="stylesheet" href="ds/styles.css?v=fb1">
 <link rel="stylesheet" href="ca-a11y.css?v=a11y8">
-<script src="ds/ds-bundle.js?v=a11y5"></script>
+<script src="ds/ds-bundle.js?v=fb1"></script>
 <script src="ax-nav-icons.js?v=1"></script>
 <script src="ca-a11y.js?v=a11y3"></script>
 <style>
@@ -29,7 +29,7 @@
 html,body{margin:0;padding:0}
 body{font-family:Roboto,system-ui,sans-serif;background:#F8F9FA;color:#212529}
 a{color:#0D5257;text-decoration:none}
-a:hover{color:#00B6BD;text-decoration:underline}
+a:hover{color:#005A60;text-decoration:underline}
 @keyframes caIn{from{opacity:0;transform:translateY(0.375rem)}to{opacity:1;transform:none}}
 @keyframes caSpin{to{transform:rotate(360deg)}}
 .sc-scroll{overflow:auto}
@@ -145,9 +145,9 @@ a:hover{color:#00B6BD;text-decoration:underline}
               <div style="flex:1;min-width:0.75rem"></div>
               <div style="position:relative;flex:1;min-width:13.75rem;max-width:26.25rem">
                 <i class="bi bi-search" aria-hidden="true" style="position:absolute;left:0.875rem;top:50%;transform:translateY(-50%);font-size:var(--ax-text-sm);color:var(--ax-text-tertiary)"></i>
-                <input value="{{ colQuery }}" onChange="{{ setColQuery }}" placeholder="{{ colSearchHint }}" aria-label="Search {{ colTitle }}" style="width:100%;height:2.5rem;padding:0 0.875rem 0 var(--ax-space-10);font:inherit;font-size:0.9063rem;color:var(--ax-text-primary);background:#fff;border:1px solid var(--ax-gray-300);border-radius:var(--ax-radius-md);box-shadow:0 1px 2px rgba(10,13,18,.05);outline:none" style-focus="border-color:#00B6BD;box-shadow:0 0 0 4px rgba(0,182,189,.35)">
+                <input value="{{ colQuery }}" onChange="{{ setColQuery }}" placeholder="{{ colSearchHint }}" aria-label="Search {{ colTitle }}" style="width:100%;height:2.5rem;padding:0 0.875rem 0 var(--ax-space-10);font:inherit;font-size:0.9063rem;color:var(--ax-text-primary);background:#fff;border:1px solid var(--ax-border-input,#8D949B);border-radius:var(--ax-radius-md);box-shadow:0 1px 2px rgba(10,13,18,.05);outline:none" style-focus="border-color:#00B6BD;box-shadow:0 0 0 4px rgba(0,182,189,.35)">
               </div>
-              <select value="{{ colStatus }}" onChange="{{ setColStatus }}" aria-label="Filter by status" style="height:2.5rem;padding:0 0.625rem;font:inherit;font-size:0.9063rem;color:var(--ax-text-primary);background:#fff;border:1px solid var(--ax-gray-300);border-radius:var(--ax-radius-md);box-shadow:0 1px 2px rgba(10,13,18,.05);cursor:pointer">
+              <select value="{{ colStatus }}" onChange="{{ setColStatus }}" aria-label="Filter by status" style="height:2.5rem;padding:0 0.625rem;font:inherit;font-size:0.9063rem;color:var(--ax-text-primary);background:#fff;border:1px solid var(--ax-border-input,#8D949B);border-radius:var(--ax-radius-md);box-shadow:0 1px 2px rgba(10,13,18,.05);cursor:pointer">
                 <sc-for list="{{ colStatusOpts }}" as="o" hint-placeholder-count="3">
                   <option value="{{ o }}">{{ o }}</option>
                 </sc-for>
@@ -218,7 +218,7 @@ a:hover{color:#00B6BD;text-decoration:underline}
                   <button type="button" onClick="{{ pgNext }}" disabled="{{ pgNextDis }}" aria-label="Next page" style="display:inline-flex;align-items:center;justify-content:center;width:1.875rem;height:1.875rem;border:none;border-radius:var(--ax-radius-sm);background:transparent;color:var(--ax-text-primary);font-size:0.8125rem;cursor:pointer" style-hover="background:var(--ax-gray-100)"><i class="bi bi-caret-right-fill" aria-hidden="true"></i></button>
                   <button type="button" onClick="{{ pgLast }}" disabled="{{ pgLastDis }}" aria-label="Last page" style="display:inline-flex;align-items:center;justify-content:center;width:1.875rem;height:1.875rem;border:none;border-radius:var(--ax-radius-sm);background:transparent;color:var(--ax-text-primary);font-size:0.8125rem;cursor:pointer" style-hover="background:var(--ax-gray-100)"><i class="bi bi-skip-end-fill" aria-hidden="true"></i></button>
                 </div>
-                <select value="{{ pgPer }}" onChange="{{ setPgPer }}" aria-label="Items per page" style="height:2.25rem;padding:0 var(--ax-space-2) 0 var(--ax-space-3);margin-left:var(--ax-space-2);font:inherit;font-size:0.9375rem;color:var(--ax-text-primary);background:#fff;border:1px solid var(--ax-gray-300);border-radius:var(--ax-radius-md);cursor:pointer">
+                <select value="{{ pgPer }}" onChange="{{ setPgPer }}" aria-label="Items per page" style="height:2.25rem;padding:0 var(--ax-space-2) 0 var(--ax-space-3);margin-left:var(--ax-space-2);font:inherit;font-size:0.9375rem;color:var(--ax-text-primary);background:#fff;border:1px solid var(--ax-border-input,#8D949B);border-radius:var(--ax-radius-md);cursor:pointer">
                   <option value="10">10</option>
                   <option value="25">25</option>
                   <option value="50">50</option>
@@ -263,7 +263,7 @@ a:hover{color:#00B6BD;text-decoration:underline}
                   </div>
                 </sc-if>
                 <sc-if value="{{ c.isSelect }}" hint-placeholder-val="{{ false }}">
-                  <select value="{{ c.value }}" onChange="{{ c.set }}" aria-label="{{ c.title }}" style="width:100%;height:2.5rem;padding:0 0.625rem;font:inherit;font-size:0.9375rem;color:var(--ax-text-primary);background:#fff;border:1px solid var(--ax-gray-300);border-radius:var(--ax-radius-md);box-shadow:0 1px 2px rgba(10,13,18,.05);cursor:pointer">
+                  <select value="{{ c.value }}" onChange="{{ c.set }}" aria-label="{{ c.title }}" style="width:100%;height:2.5rem;padding:0 0.625rem;font:inherit;font-size:0.9375rem;color:var(--ax-text-primary);background:#fff;border:1px solid var(--ax-border-input,#8D949B);border-radius:var(--ax-radius-md);box-shadow:0 1px 2px rgba(10,13,18,.05);cursor:pointer">
                     <sc-for list="{{ c.options }}" as="o" hint-placeholder-count="3">
                       <option value="{{ o }}">{{ o }}</option>
                     </sc-for>
@@ -298,7 +298,7 @@ a:hover{color:#00B6BD;text-decoration:underline}
                 <p style="margin:0.1875rem 0 0;font-size:0.8438rem;line-height:1.5;color:var(--ax-text-secondary);text-wrap:pretty">How long submitted documents are retained before automatic deletion.</p>
               </div>
               <div style="display:flex;align-items:center;gap:var(--ax-space-3)">
-                <input type="number" value="{{ regRetention }}" onChange="{{ setRegRetention }}" min="1" max="3650" aria-label="Retention period in days" style="width:7.5rem;height:2.5rem;padding:0 var(--ax-space-3);font:inherit;font-size:0.9375rem;color:var(--ax-text-primary);background:#fff;border:1px solid var(--ax-gray-300);border-radius:var(--ax-radius-md);box-shadow:0 1px 2px rgba(10,13,18,.05);outline:none" style-focus="border-color:#00B6BD;box-shadow:0 0 0 4px rgba(0,182,189,.35)">
+                <input type="number" value="{{ regRetention }}" onChange="{{ setRegRetention }}" min="1" max="3650" aria-label="Retention period in days" style="width:7.5rem;height:2.5rem;padding:0 var(--ax-space-3);font:inherit;font-size:0.9375rem;color:var(--ax-text-primary);background:#fff;border:1px solid var(--ax-border-input,#8D949B);border-radius:var(--ax-radius-md);box-shadow:0 1px 2px rgba(10,13,18,.05);outline:none" style-focus="border-color:#00B6BD;box-shadow:0 0 0 4px rgba(0,182,189,.35)">
                 <span style="font-size:0.8438rem;color:var(--ax-text-tertiary)">days · default 45</span>
               </div>
             </section>
@@ -322,14 +322,14 @@ a:hover{color:#00B6BD;text-decoration:underline}
               <sc-if value="{{ regSplit }}" hint-placeholder-val="{{ false }}">
                 <div class="sc-grid2" style="padding-top:var(--ax-space-0-5)">
                   <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.FormField" label="Hague Certificate Type" required="{{ true }}" hint-size="100%,74px">
-                    <select value="{{ regHague }}" onChange="{{ setRegHague }}" aria-label="Hague certificate type" style="width:100%;height:2.625rem;padding:0 0.625rem;font:inherit;font-size:0.9375rem;color:var(--ax-text-primary);background:#fff;border:1px solid var(--ax-gray-300);border-radius:var(--ax-radius-md);cursor:pointer">
+                    <select value="{{ regHague }}" onChange="{{ setRegHague }}" aria-label="Hague certificate type" style="width:100%;height:2.625rem;padding:0 0.625rem;font:inherit;font-size:0.9375rem;color:var(--ax-text-primary);background:#fff;border:1px solid var(--ax-border-input,#8D949B);border-radius:var(--ax-radius-md);cursor:pointer">
                       <sc-for list="{{ certTypeNames }}" as="n" hint-placeholder-count="3">
                         <option value="{{ n }}">{{ n }}</option>
                       </sc-for>
                     </select>
                   </x-import>
                   <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.FormField" label="Non-Hague Certificate Type" required="{{ true }}" hint-size="100%,74px">
-                    <select value="{{ regNonHague }}" onChange="{{ setRegNonHague }}" aria-label="Non-Hague certificate type" style="width:100%;height:2.625rem;padding:0 0.625rem;font:inherit;font-size:0.9375rem;color:var(--ax-text-primary);background:#fff;border:1px solid var(--ax-gray-300);border-radius:var(--ax-radius-md);cursor:pointer">
+                    <select value="{{ regNonHague }}" onChange="{{ setRegNonHague }}" aria-label="Non-Hague certificate type" style="width:100%;height:2.625rem;padding:0 0.625rem;font:inherit;font-size:0.9375rem;color:var(--ax-text-primary);background:#fff;border:1px solid var(--ax-border-input,#8D949B);border-radius:var(--ax-radius-md);cursor:pointer">
                       <sc-for list="{{ certTypeNames }}" as="n" hint-placeholder-count="3">
                         <option value="{{ n }}">{{ n }}</option>
                       </sc-for>
@@ -340,7 +340,7 @@ a:hover{color:#00B6BD;text-decoration:underline}
               <sc-if value="{{ regSingle }}" hint-placeholder-val="{{ true }}">
                 <div style="max-width:26.25rem">
                   <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.FormField" label="Certificate Type" hint="Used for every destination country." hint-size="100%,74px">
-                    <select value="{{ regSingleType }}" onChange="{{ setRegSingleType }}" aria-label="Certificate type" style="width:100%;height:2.625rem;padding:0 0.625rem;font:inherit;font-size:0.9375rem;color:var(--ax-text-primary);background:#fff;border:1px solid var(--ax-gray-300);border-radius:var(--ax-radius-md);cursor:pointer">
+                    <select value="{{ regSingleType }}" onChange="{{ setRegSingleType }}" aria-label="Certificate type" style="width:100%;height:2.625rem;padding:0 0.625rem;font:inherit;font-size:0.9375rem;color:var(--ax-text-primary);background:#fff;border:1px solid var(--ax-border-input,#8D949B);border-radius:var(--ax-radius-md);cursor:pointer">
                       <sc-for list="{{ certTypeNames }}" as="n" hint-placeholder-count="3">
                         <option value="{{ n }}">{{ n }}</option>
                       </sc-for>
@@ -395,7 +395,7 @@ a:hover{color:#00B6BD;text-decoration:underline}
               <div style="padding:var(--ax-space-5);display:flex;flex-direction:column;gap:var(--ax-space-4)">
                 <sc-if value="{{ edIsEmail }}" hint-placeholder-val="{{ true }}">
                   <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.FormField" label="Subject Line" required="{{ true }}" hint-size="100%,74px">
-                    <input value="{{ edSubject }}" onChange="{{ setEdSubject }}" placeholder="Enter subject" aria-label="Subject line" style="width:100%;height:2.625rem;padding:0 0.875rem;font:inherit;font-size:0.9375rem;color:var(--ax-text-primary);background:#fff;border:1px solid var(--ax-gray-300);border-radius:var(--ax-radius-md);box-shadow:0 1px 2px rgba(10,13,18,.05);outline:none" style-focus="border-color:#00B6BD;box-shadow:0 0 0 4px rgba(0,182,189,.35)">
+                    <input value="{{ edSubject }}" onChange="{{ setEdSubject }}" placeholder="Enter subject" aria-label="Subject line" style="width:100%;height:2.625rem;padding:0 0.875rem;font:inherit;font-size:0.9375rem;color:var(--ax-text-primary);background:#fff;border:1px solid var(--ax-border-input,#8D949B);border-radius:var(--ax-radius-md);box-shadow:0 1px 2px rgba(10,13,18,.05);outline:none" style-focus="border-color:#00B6BD;box-shadow:0 0 0 4px rgba(0,182,189,.35)">
                   </x-import>
                 </sc-if>
 
@@ -535,7 +535,7 @@ a:hover{color:#00B6BD;text-decoration:underline}
                             </div>
                             <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="secondary" size="sm" dc-props="{{ smallBtnProps }}" onClick="{{ f.upload }}" hint-size="auto,32px">{{ f.uploadLabel }}</x-import>
                             <sc-if value="{{ f.hasExisting }}" hint-placeholder-val="{{ false }}">
-                              <select value="{{ f.existing }}" onChange="{{ f.setExisting }}" aria-label="Select existing seal" style="height:2rem;padding:0 var(--ax-space-2);font:inherit;font-size:0.8125rem;color:var(--ax-text-primary);background:#fff;border:1px solid var(--ax-gray-300);border-radius:var(--ax-radius-md);cursor:pointer">
+                              <select value="{{ f.existing }}" onChange="{{ f.setExisting }}" aria-label="Select existing seal" style="height:2rem;padding:0 var(--ax-space-2);font:inherit;font-size:0.8125rem;color:var(--ax-text-primary);background:#fff;border:1px solid var(--ax-border-input,#8D949B);border-radius:var(--ax-radius-md);cursor:pointer">
                                 <sc-for list="{{ f.existingOpts }}" as="o" hint-placeholder-count="3">
                                   <option value="{{ o }}">{{ o }}</option>
                                 </sc-for>
@@ -1494,7 +1494,7 @@ class Component extends DCLogic {
           const base = {
             label: fd.label, required: !!fd.required, hint: fd.hint || '', error: err,
             span: fd.span || 'span 1', placeholder: fd.placeholder || '',
-            border: err ? '#F1AEB5' : 'var(--ax-gray-300)',
+            border: err ? '#F1AEB5' : 'var(--ax-border-input,#8D949B)',
             value: val === undefined || val === null ? '' : String(val),
             step: fd.step || '1',
             options: fd.options || [],
@@ -1611,10 +1611,10 @@ class Component extends DCLogic {
         { title: 'Walk-In (Online)', desc: 'Support Walk-In (Appointment) orders submitted online, including mixed orders where some documents are paid online and the rest at the appointment.', icon: 'bi bi-person-walking', isNumber: false, isSelect: false, hasToggle: true, toggleLabel: 'Enable Walk-In (Online)', toggleOn: wo, toggleBg: wo ? TEAL : 'var(--ax-gray-300)', toggleX: wo ? '1.25rem' : '0',
           toggle: () => { const v = !wo; this.setState({ sys: Object.assign({}, this.state.sys, { wo: v }) }); if (this.props.onWalkOnline) this.props.onWalkOnline(v); this.flash(v ? 'Walk-In (Online) is on.' : 'Walk-In (Online) is off. The existing Walk-In (Appointment) workflow is unchanged.', v ? 'Walk-In (Online) on' : 'Walk-In (Online) off'); },
           hasNote: true, note: wo ? 'On: mixed orders show document-level fulfillment and payment on the QR draft page.' : 'Off: the portal behaves exactly as it does today.' },
-        { title: 'Digital Recipients', desc: 'Maximum digital recipients a customer can add to one order.', icon: 'bi bi-people', isNumber: true, isSelect: false, hasToggle: false, hasNote: true, note: 'Enter 0 for unlimited recipients.', value: String(sys.recipients), min: '0', max: '500', hint: 'default 10', border: 'var(--ax-gray-300)', set: set('recipients') },
-        { title: 'Requests Per Order', desc: 'Maximum document requests allowed in a single order.', icon: 'bi bi-file-earmark-text', isNumber: true, isSelect: false, hasToggle: false, hasNote: true, note: 'Enter 0 for unlimited requests.', value: String(sys.requests), min: '0', max: '999', hint: 'default 50', border: 'var(--ax-gray-300)', set: set('requests') },
+        { title: 'Digital Recipients', desc: 'Maximum digital recipients a customer can add to one order.', icon: 'bi bi-people', isNumber: true, isSelect: false, hasToggle: false, hasNote: true, note: 'Enter 0 for unlimited recipients.', value: String(sys.recipients), min: '0', max: '500', hint: 'default 10', border: 'var(--ax-border-input,#8D949B)', set: set('recipients') },
+        { title: 'Requests Per Order', desc: 'Maximum document requests allowed in a single order.', icon: 'bi bi-file-earmark-text', isNumber: true, isSelect: false, hasToggle: false, hasNote: true, note: 'Enter 0 for unlimited requests.', value: String(sys.requests), min: '0', max: '999', hint: 'default 50', border: 'var(--ax-border-input,#8D949B)', set: set('requests') },
         { title: 'Time Zone', desc: 'Default time zone applied to timestamps in this office.', icon: 'bi bi-globe-americas', isNumber: false, isSelect: true, options: ['Eastern Time (ET)', 'Central Time (CT)', 'Mountain Time (MT)', 'Pacific Time (PT)', 'Alaska Time (AT)'], value: sys.tz, set: setStr('tz'), hasToggle: true, toggleLabel: 'Force this time zone for all users', toggleOn: sys.forceTz, toggleBg: sys.forceTz ? TEAL : 'var(--ax-gray-300)', toggleX: sys.forceTz ? '1.25rem' : '0', toggle: toggle('forceTz'), hasNote: false, note: '' },
-        { title: 'Session Timeout', desc: 'Sign users out automatically after a period of inactivity.', icon: 'bi bi-clock-history', isNumber: true, isSelect: false, hasToggle: false, hasNote: true, note: timeoutBad ? 'Enter a value between 1 and 60 minutes.' : 'Allowed range 1–60 minutes · default 15.', value: String(sys.timeout), min: '1', max: '60', hint: 'minutes', border: timeoutBad ? '#F1AEB5' : 'var(--ax-gray-300)', set: set('timeout') },
+        { title: 'Session Timeout', desc: 'Sign users out automatically after a period of inactivity.', icon: 'bi bi-clock-history', isNumber: true, isSelect: false, hasToggle: false, hasNote: true, note: timeoutBad ? 'Enter a value between 1 and 60 minutes.' : 'Allowed range 1–60 minutes · default 15.', value: String(sys.timeout), min: '1', max: '60', hint: 'minutes', border: timeoutBad ? '#F1AEB5' : 'var(--ax-border-input,#8D949B)', set: set('timeout') },
         { title: 'Language', desc: 'Default language for the portal and customer notifications.', icon: 'bi bi-translate', isNumber: false, isSelect: true, options: ['English'], value: sys.language, set: setStr('language'), hasToggle: false, hasNote: true, note: 'Additional translations become available in a future release.' },
         { title: 'Physical to Digital', desc: 'Allow customers to submit physical documents for scanning into e-Apostilles.', icon: 'bi bi-arrow-left-right', isNumber: false, isSelect: false, hasToggle: true, toggleLabel: 'Enable physical to digital processing', toggleOn: sys.p2d, toggleBg: sys.p2d ? TEAL : 'var(--ax-gray-300)', toggleX: sys.p2d ? '1.25rem' : '0', toggle: toggle('p2d'), hasNote: false, note: '' },
       ],
@@ -1778,7 +1778,7 @@ class Component extends DCLogic {
       testEmail: s.testEmail,
       setTestEmail: (e) => this.setState({ testEmail: e.target.value }),
       testError: s.testTouched && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.testEmail.trim()) ? 'Enter a valid email address.' : '',
-      testBorder: s.testTouched && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.testEmail.trim()) ? '#F1AEB5' : 'var(--ax-gray-300)',
+      testBorder: s.testTouched && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.testEmail.trim()) ? '#F1AEB5' : 'var(--ax-border-input,#8D949B)',
       testClose: () => this.setState({ testOpen: false }),
       testSend: () => {
         const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.testEmail.trim());

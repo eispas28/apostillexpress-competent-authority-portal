@@ -14533,7 +14533,9 @@ pcPrint: () => window.print(),
   eoiVals(s) {
     const e = s.eoi;
     if (!e) return { eoiOpen: false, eoiW: '38.75rem', eoiMinW: '0', eoiHeadBg: '#fff', eoiTabsGap: '0', eoiTabsBd: 'none', eoiTabsR: '0', eoiTabsPad: '0', eoiTabsBg: 'transparent', eoiTabH: '2.5rem', eoiTabBl: 'none', eoiTabR: '0', eoiTabFs: '0.7813rem', eoiDzLine: 'solid', eoiDzR: '0.625rem', eoiIcS: '2.375rem', eoiIcBd: 'none', eoiIcR: '0.5rem', eoiIcBg: 'transparent', eoiIcInk: 'inherit', eoiMailSrc: '', eoiMailSrcOpts: [], eoiSetMailSrc: () => {}, eoiBnDoc: false, eoiBnDocText: '', eoiBnUpload: false, eoiBnMail: false, eoiFileErr: false, eoiMailErr: false, eoiRODisp: 'block', eoiROList: [], eoiRO: false, eoiROInert: undefined, eoiROOpacity: '1', eoiMissAny: false, eoiMissList: [], eoiCopy: false, eoiUpReq: true, eoiCancelVar: 'secondary', eoiShowTabs: true, eoiTitle: '', eoiTabs: [], eoiPersonFields: [], eoiAddrFields: [], eoiOrderFields: [], eoiDocFields: [], eoiMailFields: [], eoiRecips: [], eoiFiles: [] };
-    const d = e.d, tab = e.tab;
+    /* In-Person (QR appointment) orders are always picked up in person: Fulfillment Type is hidden and fixed to Pick-Up In Person. */
+    const ipOrderE = !!(s.dup && s.dup.paid && s.dup.paid.qr);
+    const d = ipOrderE && e.d && e.d.oi && e.d.oi.delivery !== 'electronic' && e.d.oi.fulfillment !== 'pickup' ? { ...e.d, oi: { ...e.d.oi, fulfillment: 'pickup' } } : e.d, tab = e.tab;
     const put = (path) => (ev) => this.eoiPut(path, ev && ev.target ? ev.target.value : ev);
     const COUNTRIES = GEO_COUNTRIES;
     const optsKeep = (list, ph, cur) => opts(geoKeep(list, cur), ph);
@@ -14632,7 +14634,7 @@ pcPrint: () => window.print(),
       F({ key: 'request', label: 'Apostille Request', req: true, span: 'span 2', isText: false, isSelect: true, options: opts(['Regular Documents', 'Adoption Documents'], 'Select request type'), value: d.oi.request, set: put('oi.request') }),
       F({ key: 'delivery', label: 'Delivery Method', req: true, span: 'span 2', isText: false, isSelect: true, options: [{ v: 'electronic', label: 'Electronic Delivery (e-Apostille)' }, { v: 'paper', label: 'Traditional Delivery (Paper)' }], value: d.oi.delivery, set: put('oi.delivery') }),
     ];
-    if (d.oi.delivery === 'paper' || d.oi.delivery === 'both') orderFields.push(F({ key: 'fulfillment', label: 'Fulfillment Type', req: true, span: 'span 2', isText: false, isSelect: true, options: [{ v: '', label: 'Select a fulfillment type' }].concat(FUL.map((f) => ({ v: f.v, label: f.label }))), value: d.oi.fulfillment || '', set: put('oi.fulfillment') }));
+    if ((d.oi.delivery === 'paper' || d.oi.delivery === 'both') && !ipOrderE) orderFields.push(F({ key: 'fulfillment', label: 'Fulfillment Type', req: true, span: 'span 2', isText: false, isSelect: true, options: [{ v: '', label: 'Select a fulfillment type' }].concat(FUL.map((f) => ({ v: f.v, label: f.label }))), value: d.oi.fulfillment || '', set: put('oi.fulfillment') }));
     if ((d.oi.delivery === 'paper' || d.oi.delivery === 'both') && d.oi.fulfillment === 'label') orderFields.push(F({ key: 'tracking', label: 'Third party tracking information', optional: true, span: 'span 2', ph: 'Enter tracking information', value: d.oi.tracking || '', set: put('oi.tracking') }));
     orderFields.push(F({ key: 'service', label: 'Service Types', req: true, span: 'span 2', isText: false, isSelect: true, options: opts(['Same-Day'], 'Select service type'), value: d.oi.service, set: put('oi.service') }));
 

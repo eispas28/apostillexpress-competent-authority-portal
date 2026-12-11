@@ -3015,7 +3015,7 @@ a:hover{color:#005A60;text-decoration:underline}
               <sc-if value="{{ dupQr }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;padding:var(--ax-space-0-5) 0.625rem;border:var(--ax-border-width) solid #99D8CF;border-radius:var(--ax-radius-full);background:#E8F7F4;font-size:0.8125rem;font-weight:500;color:#0B5F54">In-Person</span></sc-if>
               <span aria-hidden="true" style="width:0.0625rem;height:0.875rem;background:var(--ax-gray-300)"></span>
               <span style="font-size:0.8438rem;color:var(--ax-text-secondary);font-weight:700">Placed on {{ dupPaidPlaced }}</span>
-              <span aria-hidden="true" style="width:0.0625rem;height:0.875rem;background:var(--ax-gray-300)"></span><sc-if value="{{ dupQrIdle }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="link" size="sm" leading-icon="{{ iconDownload }}" onClick="{{ dupPrintForm }}" aria-label="Download Order Confirmation Form (PDF)" hint-size="auto,24px">Order Confirmation Form</x-import></sc-if><sc-if value="{{ dupFormBusy }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="link" size="sm" disabled="{{ true }}" aria-busy="true" hint-size="auto,24px"><span style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5)"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Spinner" size="14" hint-size="14px,14px"></x-import>Preparing PDF…</span></x-import></sc-if><span role="status" aria-live="polite" class="ca-sr">{{ dupFormStatus }}</span>
+              <span aria-hidden="true" style="width:0.0625rem;height:0.875rem;background:var(--ax-gray-300)"></span><sc-if value="{{ dupQrIdle }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="link" size="sm" leading-icon="{{ iconPrint }}" onClick="{{ dupPrintForm }}" aria-label="Print Order Confirmation Form" hint-size="auto,24px">Order Confirmation Form</x-import></sc-if><sc-if value="{{ dupFormBusy }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="link" size="sm" disabled="{{ true }}" aria-busy="true" hint-size="auto,24px"><span style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5)"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Spinner" size="14" hint-size="14px,14px"></x-import>Preparing to print…</span></x-import></sc-if><span role="status" aria-live="polite" class="ca-sr">{{ dupFormStatus }}</span>
               
             </div>
             <div role="status" style="display:flex;align-items:flex-start;gap:0.625rem;padding:0.875rem var(--ax-space-4);margin-bottom:var(--ax-space-4);border:var(--ax-border-width) solid #B2DDFF;border-radius:var(--ax-radius-lg);background:#EFF8FF">
@@ -3160,7 +3160,7 @@ a:hover{color:#005A60;text-decoration:underline}
                   
                   <span aria-hidden="true" style="width:0.0625rem;height:0.875rem;background:var(--ax-gray-300)"></span>
                   <span style="font-size: 0.8438rem; color: var(--ax-text-secondary); font-weight: 700">Placed on {{ dupPaidPlaced }}</span>
-              <span aria-hidden="true" style="width:0.0625rem;height:0.875rem;background:var(--ax-gray-300)"></span><sc-if value="{{ dupQrIdle }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="link" size="sm" leading-icon="{{ iconDownload }}" onClick="{{ dupPrintForm }}" aria-label="Download Order Confirmation Form (PDF)" hint-size="auto,24px">Order Confirmation Form</x-import></sc-if><sc-if value="{{ dupFormBusy }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="link" size="sm" disabled="{{ true }}" aria-busy="true" hint-size="auto,24px"><span style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5)"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Spinner" size="14" hint-size="14px,14px"></x-import>Preparing PDF…</span></x-import></sc-if><span role="status" aria-live="polite" class="ca-sr">{{ dupFormStatus }}</span>
+              <span aria-hidden="true" style="width:0.0625rem;height:0.875rem;background:var(--ax-gray-300)"></span><sc-if value="{{ dupQrIdle }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="link" size="sm" leading-icon="{{ iconPrint }}" onClick="{{ dupPrintForm }}" aria-label="Print Order Confirmation Form" hint-size="auto,24px">Order Confirmation Form</x-import></sc-if><sc-if value="{{ dupFormBusy }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="link" size="sm" disabled="{{ true }}" aria-busy="true" hint-size="auto,24px"><span style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5)"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Spinner" size="14" hint-size="14px,14px"></x-import>Preparing to print…</span></x-import></sc-if><span role="status" aria-live="polite" class="ca-sr">{{ dupFormStatus }}</span>
                   
                 </div>
               </sc-if>
@@ -10098,6 +10098,86 @@ class Component extends DCLogic {
 
   /* Prototype only: simulates downloading the In-Person Order Confirmation Form as a PDF.
      Shows a short loading state, then saves a one-page PDF built in the browser. */
+  printConfirmForm(o) { this.printConfirmPdf(o); }
+
+  /* Order Delivery Form (In-Person Order Confirmation): fills the fillable PDF template
+     (assets/order-delivery-form.pdf), one page per sub-order, then opens the print dialog. */
+  async buildConfirmPdf(o) {
+    const load = (src, ready) => new Promise((ok, no) => {
+      if (ready()) { ok(); return; }
+      const el = document.createElement('script'); el.src = src; el.onload = ok; el.onerror = no; document.head.appendChild(el);
+    });
+    await load('vendor/pdf-lib.min.js?v=1', () => !!window.PDFLib);
+    await load('vendor/qrcode-generator.js?v=1', () => typeof window.qrcode === 'function');
+    const { PDFDocument } = window.PDFLib;
+    const [tpl, seal] = await Promise.all([
+      fetch('assets/order-delivery-form.pdf?v=1').then((r) => { if (!r.ok) throw new Error('form'); return r.arrayBuffer(); }),
+      fetch('assets/delmarva-seal.png').then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null),
+    ]);
+    /* The QR code carries the order number only (digits), the same value Scan QR Code reads. */
+    const digits = String(o.id || '').replace(/\D/g, '');
+    const qr = window.qrcode(0, 'M'); qr.addData(digits); qr.make();
+    const n = qr.getModuleCount(), cell = 8, pad = cell * 4;
+    const cv = document.createElement('canvas'); cv.width = cv.height = n * cell + pad * 2;
+    const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height); cx.fillStyle = '#000';
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) cx.fillRect(pad + c * cell, pad + r * cell, cell, cell);
+    const qrPng = await fetch(cv.toDataURL('image/png')).then((r) => r.arrayBuffer());
+    const val = (v) => { const t = String(v == null ? '' : v).trim(); return t && t !== '\u2014' ? t : '\u2014'; };
+    const out = await PDFDocument.create();
+    const docs = (o.docs && o.docs.length) ? o.docs : [{ id: o.id }];
+    for (const d of docs) {
+      const pdf = await PDFDocument.load(tpl);
+      const form = pdf.getForm();
+      const set = (k, v) => { try { form.getTextField(k).setText(val(v)); } catch (e) {} };
+      set('state_name', 'Delmarva Secretary of State');
+      set('order_number', o.id);
+      set('sub_order_id', d.id);
+      set('requester_name', o.requestor);
+      set('name_on_document', d.entityName || o.requestor);
+      set('document_description', d.desc || d.name);
+      set('contact_name', o.requestor);
+      set('contact_phone', o.phone);
+      set('contact_email', o.email);
+      set('fulfillment_method', 'In-Person (Appointment)');
+      set('delivery_method', /Paper/i.test(d.delivery || '') ? 'Traditional Delivery (Paper)' : 'Electronic Delivery (e-Apostille)');
+      set('order_number_footer', o.id);
+      try { form.getButton('qr_code').setImage(await pdf.embedPng(qrPng)); } catch (e) {}
+      if (seal) { try { form.getButton('state_seal').setImage(await pdf.embedPng(seal)); } catch (e) {} }
+      form.flatten();
+      const [pg] = await out.copyPages(pdf, [0]);
+      out.addPage(pg);
+    }
+    out.setTitle('Order Delivery Form ' + o.id);
+    return new Blob([await out.save()], { type: 'application/pdf' });
+  }
+
+  printConfirmPdf(o) {
+    if (!o || this.state.cfDl) return;
+    this.setState({ cfDl: true });
+    clearTimeout(this._cfT);
+    this._cfT = setTimeout(() => { if (this.state.cfDl) this.setState({ cfDl: false }); }, 15000);
+    this.buildConfirmPdf(o).then((blob) => {
+      const url = URL.createObjectURL(blob);
+      const old = document.getElementById('ax-cf-frame'); if (old) old.remove();
+      const fr = document.createElement('iframe');
+      fr.id = 'ax-cf-frame'; fr.title = 'Order Delivery Form'; fr.setAttribute('aria-hidden', 'true');
+      fr.style.cssText = 'position:fixed;left:-10000px;top:0;width:816px;height:1056px;border:0';
+      fr.onload = () => {
+        this.setState({ cfDl: false });
+        setTimeout(() => {
+          try { fr.contentWindow.focus(); fr.contentWindow.print(); }
+          catch (e) { window.open(url, '_blank'); }
+        }, 250);
+      };
+      fr.src = url;
+      document.body.appendChild(fr);
+      setTimeout(() => URL.revokeObjectURL(url), 600000);
+    }).catch(() => {
+      this.setState({ cfDl: false });
+      this.printInPersonFormHtml(o);
+    });
+  }
+
   downloadConfirmForm(o) {
     if (!o || this.state.cfDl) return;
     this.setState({ cfDl: true });
@@ -10149,7 +10229,10 @@ class Component extends DCLogic {
     }, 1600);
   }
 
-  printInPersonForm(o) {
+  printInPersonForm(o) { this.printConfirmPdf(o); }
+
+  /* Fallback if the PDF template can't be loaded: the older HTML confirmation print. */
+  printInPersonFormHtml(o) {
     if (!o) return;
     const esc = (x) => String(x == null || x === '' ? '\u2014' : x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const docs = o.docs || [], paper = docs.filter((k) => /Paper/i.test(k.delivery || '')).length, dig = docs.length - paper;
@@ -14356,9 +14439,9 @@ pcPrint: () => window.print(),
       dupCopyAdd: addCopy, dupCopyAddDisabled: false,
       dupPaidCopy: () => { this.setState((st) => ({ dup: { items: st.dup.items.map((it) => this.cloneItem(it)), open: 0, copy: true } })); this.flash('A new draft was created from this order. Uploaded files are not copied.', 'Copy Order'); },
       dupTitle: paid ? 'Order Overview ' + paid.id : copy ? 'Copy Order' : 'Duplicated Order',
-      dupPrintForm: () => this.downloadConfirmForm(paid),
+      dupPrintForm: () => this.printConfirmForm(paid),
       dupQrIdle: !!(paid && paid.qr) && !s.cfDl, dupFormBusy: !!(paid && paid.qr) && !!s.cfDl,
-      dupFormStatus: s.cfDl ? 'Preparing the Order Confirmation Form…' : '',
+      dupFormStatus: s.cfDl ? 'Preparing the Order Delivery Form to print…' : '',
       dupQr: !!(paid && paid.qr), dupQrDraft: !!(paid && paid.qr && paid.status === 'Draft'), dupNotQr: !(paid && paid.qr),
       dupStatusLabel: 'Incomplete',
       dupStatusBorder: '#B9A3DC', dupStatusBg: '#F5F1FB', dupStatusInk: '#4C2A85',

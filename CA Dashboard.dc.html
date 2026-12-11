@@ -14597,10 +14597,11 @@ pcPrint: () => window.print(),
     const person = tab === 'cust' ? 'c' : 'r';
     const pv = d[person] || {};
     const personFields = [
-      F({ key: 'first', label: 'First Name', req: true, ph: 'Enter first name' }),
-      F({ key: 'last', label: 'Last Name', req: true, ph: 'Enter last name' }),
+      /* Customer Information is optional: only the requester's name and email are required. */
+      F({ key: 'first', label: 'First Name', req: person === 'r', ph: 'Enter first name' }),
+      F({ key: 'last', label: 'Last Name', req: person === 'r', ph: 'Enter last name' }),
       F({ key: 'phone', label: 'Phone', optional: true, ph: 'e.g. (415) - 555- 2671', hint: 'International format: country code + number, 10-15 digits' }),
-      F({ key: 'email', label: 'Email', req: true, ph: 'Enter email address' }),
+      F({ key: 'email', label: 'Email', req: person === 'r', ph: 'Enter email address' }),
       F({ key: 'org', label: 'Organization', optional: true, ph: 'Enter organization name' }),
       F({ key: 'title', label: 'Title', optional: true, ph: 'Enter title' }),
     ].map((f) => ({ ...f, value: pv[f.key] || '', set: put(person + '.' + f.key) }));
@@ -14711,13 +14712,11 @@ pcPrint: () => window.print(),
     }));
 
     /* Required-field check across the tabs this order actually shows. The
-       customer block is optional as a whole, but once any of it is filled the
-       name and email become required, same as the ordering flow. */
+       customer block is optional: none of its fields are required. */
     const blank = (v) => !String(v || '').trim();
     const problems = [];
     if (blank(d.r.first) || blank(d.r.last) || blank(d.r.email)) problems.push({ tab: 'req', label: 'Requester name and email' });
-    const custTouched = ['first', 'last', 'phone', 'email', 'org', 'title'].some((k) => !blank(d.c[k]));
-    if (custTouched && (blank(d.c.first) || blank(d.c.last) || blank(d.c.email))) problems.push({ tab: 'cust', label: 'Customer name and email' });
+    /* Customer Information is optional: no customer field blocks saving. */
     if (blank(d.oi.request) || blank(d.oi.delivery) || blank(d.oi.service)) problems.push({ tab: 'order', label: 'Request type, delivery method and service type' });
     if ((d.oi.delivery === 'paper' || d.oi.delivery === 'both') && blank(d.oi.fulfillment)) problems.push({ tab: 'order', label: 'Fulfillment type' });
     if (d.oi.request === 'Adoption Documents' && blank(d.oi.agency)) problems.push({ tab: 'order', label: 'Adoption agency' });

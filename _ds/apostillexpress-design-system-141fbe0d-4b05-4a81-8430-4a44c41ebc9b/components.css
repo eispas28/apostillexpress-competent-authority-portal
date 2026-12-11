@@ -10,7 +10,7 @@
 
 .ax-btn--primary:hover:not(:disabled) { background: var(--ax-teal-700) !important; border-color: var(--ax-teal-700) !important; }
 .ax-btn--danger:hover:not(:disabled) { background: var(--ax-danger-700) !important; border-color: var(--ax-danger-700) !important; }
-.ax-btn--secondary:hover:not(:disabled) { background: var(--ax-gray-50) !important; border-color: var(--ax-border-strong) !important; }
+.ax-btn--secondary:hover:not(:disabled) { background: var(--ax-gray-50) !important; border-color: #848B92 !important; }
 .ax-btn--outline:hover:not(:disabled) { background: var(--ax-teal-50) !important; }
 .ax-btn--tertiary:hover:not(:disabled) { background: var(--ax-gray-100) !important; color: var(--ax-text-primary) !important; }
 .ax-btn--link:hover:not(:disabled) { color: var(--ax-teal-700) !important; }

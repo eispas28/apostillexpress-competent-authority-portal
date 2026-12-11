@@ -13,15 +13,15 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;600;700&amp;display=swap">
 <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
 <link rel="stylesheet" href="ds/tokens/fonts.css?v=rem1">
-<link rel="stylesheet" href="ds/tokens/colors.css?v=fb1">
+<link rel="stylesheet" href="ds/tokens/colors.css?v=ct2">
 <link rel="stylesheet" href="ds/tokens/typography.css?v=rem1">
 <link rel="stylesheet" href="ds/tokens/spacing.css?v=rem1">
 <link rel="stylesheet" href="ds/tokens/shadows.css?v=rem1">
 <link rel="stylesheet" href="ds/tokens/base.css?v=rem1">
-<link rel="stylesheet" href="ds/components.css?v=rem1">
-<link rel="stylesheet" href="ds/styles.css?v=fb1">
+<link rel="stylesheet" href="ds/components.css?v=ct2">
+<link rel="stylesheet" href="ds/styles.css?v=ct2">
 <link rel="stylesheet" href="ca-a11y.css?v=a11y8">
-<script src="ds/ds-bundle.js?v=fb1"></script>
+<script src="ds/ds-bundle.js?v=ct2"></script>
 <script src="ax-nav-icons.js?v=1"></script>
 <script src="ca-a11y.js?v=a11y3"></script>
 <style>
@@ -112,7 +112,7 @@ a:hover{color:#005A60;text-decoration:underline}
               <div style="font-size:0.9063rem;font-weight:600;color:{{ bannerInk }}">{{ bannerTitle }}</div>
               <div style="margin-top:var(--ax-space-0-5);font-size:var(--ax-text-sm);color:var(--ax-text-secondary);text-wrap:pretty">{{ banner }}</div>
             </div>
-            <button type="button" onClick="{{ bannerClose }}" aria-label="Dismiss" style="border:none;background:none;padding:0;font-size:var(--ax-text-sm);color:var(--ax-text-tertiary);cursor:pointer"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+            <button type="button" onClick="{{ bannerClose }}" aria-label="Dismiss" style="border:none;background:none;padding:0;font-size:var(--ax-text-sm);color:#848B92;cursor:pointer"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
           </div>
         </sc-if>
 
@@ -432,7 +432,7 @@ a:hover{color:#005A60;text-decoration:underline}
                   <p style="margin:0.1875rem 0 var(--ax-space-2);font-size:0.8125rem;color:var(--ax-text-tertiary)">Select a field to insert it at the end of the message.</p>
                   <div style="display:flex;flex-wrap:wrap;gap:var(--ax-space-2)">
                     <sc-for list="{{ edMergeFields }}" as="m" hint-placeholder-count="6">
-                      <button type="button" onClick="{{ m.insert }}" style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5);padding:var(--ax-space-1-5) 0.625rem;border:1px solid var(--ax-gray-300);border-radius:62.4375rem;background:#fff;font:inherit;font-size:0.8125rem;color:var(--ax-text-secondary);cursor:pointer" style-hover="border-color:#00B6BD;color:var(--ax-sea-depths)"><i class="bi bi-braces" aria-hidden="true" style="font-size:var(--ax-text-xs)"></i>{{ m.label }}</button>
+                      <button type="button" onClick="{{ m.insert }}" style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5);padding:var(--ax-space-1-5) 0.625rem;border:1px solid #848B92;border-radius:62.4375rem;background:#fff;font:inherit;font-size:0.8125rem;color:var(--ax-text-secondary);cursor:pointer" style-hover="border-color:#00B6BD;color:var(--ax-sea-depths)"><i class="bi bi-braces" aria-hidden="true" style="font-size:var(--ax-text-xs)"></i>{{ m.label }}</button>
                     </sc-for>
                   </div>
                 </div>
@@ -473,7 +473,7 @@ a:hover{color:#005A60;text-decoration:underline}
             <h2 id="sc-form-title" style="margin:0;font-size:var(--ax-text-lg);font-weight:600;color:var(--ax-text-primary)">{{ formTitle }}</h2>
             <p style="margin:0.1875rem 0 0;font-size:0.8438rem;color:var(--ax-text-secondary);text-wrap:pretty">{{ formSubtitle }}</p>
           </div>
-          <button type="button" onClick="{{ formClose }}" aria-label="Close" style="display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border:none;border-radius:var(--ax-radius-md);background:transparent;color:var(--ax-text-tertiary);font-size:0.9375rem;cursor:pointer" style-hover="background:var(--ax-gray-100)"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+          <button type="button" onClick="{{ formClose }}" aria-label="Close" style="display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border:none;border-radius:var(--ax-radius-md);background:transparent;color:#848B92;font-size:0.9375rem;cursor:pointer" style-hover="background:var(--ax-gray-100)"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
         </div>
 
         <div style="padding:var(--ax-space-5);display:flex;flex-direction:column;gap:var(--ax-space-4)">
@@ -590,7 +590,7 @@ a:hover{color:#005A60;text-decoration:underline}
             <h2 id="sc-view-title" style="margin:0;font-size:var(--ax-text-lg);font-weight:600;color:var(--ax-text-primary);overflow-wrap:anywhere">{{ viewTitle }}</h2>
             <p style="margin:0.1875rem 0 0;font-size:0.8438rem;color:var(--ax-text-secondary)">{{ viewSubtitle }}</p>
           </div>
-          <button type="button" onClick="{{ viewClose }}" aria-label="Close" style="display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border:none;border-radius:var(--ax-radius-md);background:transparent;color:var(--ax-text-tertiary);font-size:0.9375rem;cursor:pointer" style-hover="background:var(--ax-gray-100)"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+          <button type="button" onClick="{{ viewClose }}" aria-label="Close" style="display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border:none;border-radius:var(--ax-radius-md);background:transparent;color:#848B92;font-size:0.9375rem;cursor:pointer" style-hover="background:var(--ax-gray-100)"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
         </div>
         <div class="sc-scroll" style="flex:1;padding:var(--ax-space-5);display:flex;flex-direction:column;gap:var(--ax-space-4)">
           <sc-for list="{{ viewRows }}" as="r" hint-placeholder-count="6">
@@ -613,7 +613,7 @@ a:hover{color:#005A60;text-decoration:underline}
       <div role="dialog" aria-modal="true" aria-labelledby="sc-cf-title" onClick="{{ stopProp }}" style="width:100%;max-width:32.5rem;background:#fff;border:1px solid var(--ax-gray-200);border-radius:var(--ax-radius-xl);box-shadow:0 20px 24px -4px rgba(10,13,18,.10)">
         <div style="display:flex;align-items:center;gap:var(--ax-space-3);padding:1.125rem var(--ax-space-5);border-bottom:1px solid var(--ax-gray-200)">
           <h2 id="sc-cf-title" style="flex:1;margin:0;font-size:var(--ax-text-lg);font-weight:600;color:var(--ax-text-primary)">{{ confirmTitle }}</h2>
-          <button type="button" onClick="{{ confirmClose }}" aria-label="Close" style="display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border:none;border-radius:var(--ax-radius-md);background:transparent;color:var(--ax-text-tertiary);font-size:0.9375rem;cursor:pointer" style-hover="background:var(--ax-gray-100)"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+          <button type="button" onClick="{{ confirmClose }}" aria-label="Close" style="display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border:none;border-radius:var(--ax-radius-md);background:transparent;color:#848B92;font-size:0.9375rem;cursor:pointer" style-hover="background:var(--ax-gray-100)"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
         </div>
         <div style="padding:var(--ax-space-5)">
           <p style="margin:0;font-size:0.9375rem;line-height:1.55;color:var(--ax-text-secondary);text-wrap:pretty">{{ confirmBody }}</p>
@@ -636,7 +636,7 @@ a:hover{color:#005A60;text-decoration:underline}
       <div role="dialog" aria-modal="true" aria-labelledby="sc-test-title" onClick="{{ stopProp }}" style="width:100%;max-width:32.5rem;background:#fff;border:1px solid var(--ax-gray-200);border-radius:var(--ax-radius-xl);box-shadow:0 20px 24px -4px rgba(10,13,18,.10)">
         <div style="display:flex;align-items:center;gap:var(--ax-space-3);padding:1.125rem var(--ax-space-5);border-bottom:1px solid var(--ax-gray-200)">
           <h2 id="sc-test-title" style="flex:1;margin:0;font-size:var(--ax-text-lg);font-weight:600;color:var(--ax-text-primary)">Send Test Email</h2>
-          <button type="button" onClick="{{ testClose }}" aria-label="Close" style="display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border:none;border-radius:var(--ax-radius-md);background:transparent;color:var(--ax-text-tertiary);font-size:0.9375rem;cursor:pointer" style-hover="background:var(--ax-gray-100)"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+          <button type="button" onClick="{{ testClose }}" aria-label="Close" style="display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border:none;border-radius:var(--ax-radius-md);background:transparent;color:#848B92;font-size:0.9375rem;cursor:pointer" style-hover="background:var(--ax-gray-100)"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
         </div>
         <div style="padding:var(--ax-space-5)">
           <p style="margin:0 0 var(--ax-space-4);font-size:0.9375rem;line-height:1.55;color:var(--ax-text-secondary);text-wrap:pretty">We’ll send the current draft of “{{ edTitle }}” so you can check formatting and merge fields.</p>
@@ -657,7 +657,7 @@ a:hover{color:#005A60;text-decoration:underline}
       <div role="dialog" aria-modal="true" aria-labelledby="sc-pv-title" onClick="{{ stopProp }}" style="width:100%;max-width:37.5rem;background:#fff;border:1px solid var(--ax-gray-200);border-radius:var(--ax-radius-xl);box-shadow:0 20px 24px -4px rgba(10,13,18,.10)">
         <div style="display:flex;align-items:center;gap:var(--ax-space-3);padding:1.125rem var(--ax-space-5);border-bottom:1px solid var(--ax-gray-200)">
           <h2 id="sc-pv-title" style="flex:1;margin:0;font-size:var(--ax-text-lg);font-weight:600;color:var(--ax-text-primary)">Preview · {{ edTitle }}</h2>
-          <button type="button" onClick="{{ previewClose }}" aria-label="Close" style="display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border:none;border-radius:var(--ax-radius-md);background:transparent;color:var(--ax-text-tertiary);font-size:0.9375rem;cursor:pointer" style-hover="background:var(--ax-gray-100)"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+          <button type="button" onClick="{{ previewClose }}" aria-label="Close" style="display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border:none;border-radius:var(--ax-radius-md);background:transparent;color:#848B92;font-size:0.9375rem;cursor:pointer" style-hover="background:var(--ax-gray-100)"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
         </div>
         <div style="padding:var(--ax-space-5)">
           <div style="padding:1.125rem;border:1px solid var(--ax-gray-200);border-radius:var(--ax-radius-lg);background:var(--ax-gray-50)">
@@ -696,7 +696,7 @@ a:hover{color:#005A60;text-decoration:underline}
           </sc-if>
         </div>
       </div>
-      <button type="button" onClick="{{ toastClose }}" aria-label="Close" style="display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;flex-shrink:0;border:none;border-radius:var(--ax-radius-md);background:transparent;color:var(--ax-text-tertiary);font-size:0.9375rem;cursor:pointer" style-hover="background:var(--ax-gray-100)"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+      <button type="button" onClick="{{ toastClose }}" aria-label="Close" style="display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;flex-shrink:0;border:none;border-radius:var(--ax-radius-md);background:transparent;color:#848B92;font-size:0.9375rem;cursor:pointer" style-hover="background:var(--ax-gray-100)"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
     </div>
   </sc-if>
 </div>

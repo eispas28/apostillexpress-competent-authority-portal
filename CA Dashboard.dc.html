@@ -1954,7 +1954,7 @@ a:hover{color:#005A60;text-decoration:underline}
             <div role="status" style="display:flex;gap:var(--ax-space-3);padding:var(--ax-space-4) 1.125rem;border:var(--ax-border-width) solid #F1AEB5;border-radius:var(--ax-radius-lg);background:#F8D7DA">
               <span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;flex-shrink:0;border-radius:50%;background:#8C1D26;color:#fff;font-size:0.9375rem;font-weight:700;line-height:1"><i class="bi bi-exclamation-lg"></i></span>
               <div style="display:flex;flex-direction:column;gap:var(--ax-space-1-5);min-width:0;color:#A11B24;font-size:0.9063rem;line-height:1.5">
-                <h2 style="margin:0;font-size:1.0625rem;font-weight:600;color:#8C1D26">Order Cancelled</h2>
+                <h2 style="margin:0;font-size:1.0625rem;font-weight:600;color:#8C1D26">Order Canceled</h2>
                 <p style="margin:0"><span style="font-weight:600;color:#A11B24">Reason:</span> {{ bnCancelReason }}</p>
                 <p style="margin:0"><span style="font-weight:600;color:#A11B24">Refund:</span> {{ bnCancelRefund }}</p>
               </div>
@@ -1964,7 +1964,7 @@ a:hover{color:#005A60;text-decoration:underline}
             <div role="status" style="display:flex;gap:var(--ax-space-3);padding:var(--ax-space-4) 1.125rem;border:var(--ax-border-width) solid #F1AEB5;border-radius:var(--ax-radius-lg);background:#F8D7DA">
               <span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;flex-shrink:0;border-radius:50%;background:#8C1D26;color:#fff;font-size:0.9375rem;font-weight:700;line-height:1"><i class="bi bi-exclamation-lg"></i></span>
               <div style="display:flex;flex-direction:column;gap:var(--ax-space-1-5);min-width:0;color:#8C1D26;font-size:0.9063rem;line-height:1.5">
-                <h2 style="margin:0;font-size:1.0625rem;font-weight:600;color:#8C1D26">Revoked &amp; Cancelled</h2>
+                <h2 style="margin:0;font-size:1.0625rem;font-weight:600;color:#8C1D26">Revoked &amp; Canceled</h2>
                 <p style="margin:0">The Apostille Certificate has been revoked and cancelled.</p>
                 <p style="margin:0"><span style="font-weight:600;color:#8C1D26">Reason:</span> {{ bnRevokeReason }}</p>
               </div>
@@ -2075,7 +2075,7 @@ a:hover{color:#005A60;text-decoration:underline}
             <div class="ca-cardq" style="padding:var(--ax-space-5) 1.375rem 1.375rem 1.875rem;min-width:0">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--ax-space-3);margin-bottom:var(--ax-space-4)">
                 <h2 style="margin:0;font-size:var(--ax-text-lg);font-weight:600;color:var(--ax-text-primary)">Document Information</h2>
-                <button type="button" onClick="{{ childEditDoc }}" disabled="{{ childLocked }}" title="{{ childEditTip }}" style="display:inline-flex;align-items:center;gap:0.4375rem;height:2.125rem;padding:0 var(--ax-space-3);flex-shrink:0;border:var(--ax-border-width) solid #848B92;border-radius:var(--ax-radius-md);background:#fff;box-shadow:var(--ax-shadow-xs);font:inherit;font-size:0.8438rem;font-weight:500;color:{{ childEditInk }};cursor:{{ childEditCursor }}" style-hover="background:var(--ax-gray-50)"><i class="bi bi-pencil-square" aria-hidden="true"></i>Edit</button>
+                <sc-if value="{{ childEditShow }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ childEditDoc }}" disabled="{{ childLocked }}" title="{{ childEditTip }}" style="display:inline-flex;align-items:center;gap:0.4375rem;height:2.125rem;padding:0 var(--ax-space-3);flex-shrink:0;border:var(--ax-border-width) solid #848B92;border-radius:var(--ax-radius-md);background:#fff;box-shadow:var(--ax-shadow-xs);font:inherit;font-size:0.8438rem;font-weight:500;color:{{ childEditInk }};cursor:{{ childEditCursor }}" style-hover="background:var(--ax-gray-50)"><i class="bi bi-pencil-square" aria-hidden="true"></i>Edit</button></sc-if>
               </div>
               <div class="ca-kv">
                 <span style="font-size:var(--ax-text-sm);color:var(--ax-text-secondary)">Product Type</span>
@@ -2098,7 +2098,7 @@ a:hover{color:#005A60;text-decoration:underline}
             <div class="ca-ovr ca-cardq" style="padding:var(--ax-space-5) 1.375rem 1.375rem;min-width:0">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--ax-space-3);margin-bottom:var(--ax-space-4)">
                 <h2 style="margin:0;font-size:var(--ax-text-lg);font-weight:600;color:var(--ax-text-primary)">Customer Information</h2>
-                <button type="button" onClick="{{ childEditCust }}" disabled="{{ childLocked }}" title="{{ childEditTip }}" style="display:inline-flex;align-items:center;gap:0.4375rem;height:2.125rem;padding:0 var(--ax-space-3);flex-shrink:0;border:var(--ax-border-width) solid #848B92;border-radius:var(--ax-radius-md);background:#fff;box-shadow:var(--ax-shadow-xs);font:inherit;font-size:0.8438rem;font-weight:500;color:{{ childEditInk }};cursor:{{ childEditCursor }}" style-hover="background:var(--ax-gray-50)"><i class="bi bi-pencil-square" aria-hidden="true"></i>Edit</button>
+                <sc-if value="{{ childEditShow }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ childEditCust }}" disabled="{{ childLocked }}" title="{{ childEditTip }}" style="display:inline-flex;align-items:center;gap:0.4375rem;height:2.125rem;padding:0 var(--ax-space-3);flex-shrink:0;border:var(--ax-border-width) solid #848B92;border-radius:var(--ax-radius-md);background:#fff;box-shadow:var(--ax-shadow-xs);font:inherit;font-size:0.8438rem;font-weight:500;color:{{ childEditInk }};cursor:{{ childEditCursor }}" style-hover="background:var(--ax-gray-50)"><i class="bi bi-pencil-square" aria-hidden="true"></i>Edit</button></sc-if>
               </div>
               <div class="ca-kv">
                 <sc-for list="{{ childCustRows }}" as="row" hint-placeholder-count="6">
@@ -2113,7 +2113,7 @@ a:hover{color:#005A60;text-decoration:underline}
             <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--ax-space-3);margin-bottom:0.875rem">
               <h2 style="margin:0;font-size:var(--ax-text-lg);font-weight:600;color:var(--ax-text-primary)">Notes/Special Instructions</h2>
               <sc-if value="{{ childNotesRead }}" hint-placeholder-val="{{ true }}">
-                <button type="button" onClick="{{ childEditNotes }}" disabled="{{ childLocked }}" title="{{ childEditTip }}" style="display:inline-flex;align-items:center;gap:0.4375rem;height:2.125rem;padding:0 var(--ax-space-3);flex-shrink:0;border:var(--ax-border-width) solid #848B92;border-radius:var(--ax-radius-md);background:#fff;box-shadow:var(--ax-shadow-xs);font:inherit;font-size:0.8438rem;font-weight:500;color:{{ childEditInk }};cursor:{{ childEditCursor }}" style-hover="background:var(--ax-gray-50)"><i class="bi bi-pencil-square" aria-hidden="true"></i>Edit</button>
+                <sc-if value="{{ childEditShow }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ childEditNotes }}" disabled="{{ childLocked }}" title="{{ childEditTip }}" style="display:inline-flex;align-items:center;gap:0.4375rem;height:2.125rem;padding:0 var(--ax-space-3);flex-shrink:0;border:var(--ax-border-width) solid #848B92;border-radius:var(--ax-radius-md);background:#fff;box-shadow:var(--ax-shadow-xs);font:inherit;font-size:0.8438rem;font-weight:500;color:{{ childEditInk }};cursor:{{ childEditCursor }}" style-hover="background:var(--ax-gray-50)"><i class="bi bi-pencil-square" aria-hidden="true"></i>Edit</button></sc-if>
               </sc-if>
             </div>
             <sc-if value="{{ childNotesRead }}" hint-placeholder-val="{{ true }}">
@@ -2133,7 +2133,7 @@ a:hover{color:#005A60;text-decoration:underline}
             <span aria-hidden="true" style="position:absolute;left:0;top:0;bottom:0;width:0.375rem;background:#5BA7AD"></span>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--ax-space-3);margin-bottom:0.875rem">
               <h2 style="margin:0;font-size:var(--ax-text-lg);font-weight:600;color:var(--ax-text-primary)">Return Original Documents</h2>
-              <button type="button" onClick="{{ childEditReturn }}" disabled="{{ childLocked }}" title="{{ childEditTip }}" style="display:inline-flex;align-items:center;gap:0.4375rem;height:2.125rem;padding:0 var(--ax-space-3);flex-shrink:0;border:var(--ax-border-width) solid #848B92;border-radius:var(--ax-radius-md);background:#fff;box-shadow:var(--ax-shadow-xs);font:inherit;font-size:0.8438rem;font-weight:500;color:{{ childEditInk }};cursor:{{ childEditCursor }}" style-hover="background:var(--ax-gray-50)"><i class="bi bi-pencil-square" aria-hidden="true"></i>Edit</button>
+              <sc-if value="{{ childEditShow }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ childEditReturn }}" disabled="{{ childLocked }}" title="{{ childEditTip }}" style="display:inline-flex;align-items:center;gap:0.4375rem;height:2.125rem;padding:0 var(--ax-space-3);flex-shrink:0;border:var(--ax-border-width) solid #848B92;border-radius:var(--ax-radius-md);background:#fff;box-shadow:var(--ax-shadow-xs);font:inherit;font-size:0.8438rem;font-weight:500;color:{{ childEditInk }};cursor:{{ childEditCursor }}" style-hover="background:var(--ax-gray-50)"><i class="bi bi-pencil-square" aria-hidden="true"></i>Edit</button></sc-if>
             </div>
             <div class="ca-kv">
               <sc-for list="{{ childReturnRows }}" as="row" hint-placeholder-count="3">
@@ -2148,7 +2148,7 @@ a:hover{color:#005A60;text-decoration:underline}
               <span aria-hidden="true" style="position:absolute;left:0;top:0;bottom:0;width:0.375rem;background:#5BA7AD"></span>
               <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--ax-space-3);margin-bottom:0.875rem">
                 <h2 style="margin:0;font-size:var(--ax-text-lg);font-weight:600;color:var(--ax-text-primary)">Mailing Information</h2>
-                <button type="button" onClick="{{ childEditMail }}" disabled="{{ childLocked }}" title="{{ childEditTip }}" style="display:inline-flex;align-items:center;gap:0.4375rem;height:2.125rem;padding:0 var(--ax-space-3);flex-shrink:0;border:var(--ax-border-width) solid #848B92;border-radius:var(--ax-radius-md);background:#fff;box-shadow:var(--ax-shadow-xs);font:inherit;font-size:0.8438rem;font-weight:500;color:{{ childEditInk }};cursor:{{ childEditCursor }}" style-hover="background:var(--ax-gray-50)"><i class="bi bi-pencil-square" aria-hidden="true"></i>Edit</button>
+                <sc-if value="{{ childEditShow }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ childEditMail }}" disabled="{{ childLocked }}" title="{{ childEditTip }}" style="display:inline-flex;align-items:center;gap:0.4375rem;height:2.125rem;padding:0 var(--ax-space-3);flex-shrink:0;border:var(--ax-border-width) solid #848B92;border-radius:var(--ax-radius-md);background:#fff;box-shadow:var(--ax-shadow-xs);font:inherit;font-size:0.8438rem;font-weight:500;color:{{ childEditInk }};cursor:{{ childEditCursor }}" style-hover="background:var(--ax-gray-50)"><i class="bi bi-pencil-square" aria-hidden="true"></i>Edit</button></sc-if>
               </div>
               <div class="ca-kv">
                 <sc-for list="{{ childMailRows }}" as="row" hint-placeholder-count="4">
@@ -2228,11 +2228,12 @@ a:hover{color:#005A60;text-decoration:underline}
                 <sc-if value="{{ ovIncompleteNot }}" hint-placeholder-val="{{ true }}">
                 <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="{{ ovStatusColor }}" size="sm" pill="{{ true }}" dot="{{ true }}" hint-size="auto,24px">{{ ovStatus }}</x-import>
                 </sc-if>
+                <sc-if value="{{ ovInPerson }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;padding:var(--ax-space-0-5) 0.625rem;border:var(--ax-border-width) solid #99D8CF;border-radius:var(--ax-radius-full);background:#E8F7F4;font-size:0.8125rem;font-weight:500;color:#0B5F54">In-Person</span></sc-if>
                 <span style="font-size:var(--ax-text-sm);color:var(--ax-text-secondary)">Placed on <strong style="color:var(--ax-text-primary)">{{ ovPlaced }}</strong></span>
               </div>
             </div>
             <div style="display:flex;align-items:center;gap:0.625rem;flex-shrink:0">
-              <div style="position:relative">
+              <sc-if value="{{ ovShowPrint }}" hint-placeholder-val="{{ true }}"><div style="position:relative">
                 <button type="button" onClick="{{ ovTogglePrint }}" aria-haspopup="menu" aria-expanded="{{ ovPrintOpen }}" style="display:inline-flex;align-items:center;gap:var(--ax-space-2);height:2.5rem;padding:0 var(--ax-space-4);border:none;border-radius:var(--ax-radius-md);background:var(--ax-sea-depths);box-shadow:var(--ax-shadow-xs);font:inherit;font-size:var(--ax-text-sm);font-weight:600;color:#fff;cursor:pointer;transition:background .12s ease" style-hover="background:#0A4247"><i class="bi bi-printer" aria-hidden="true"></i>Print<i class="bi bi-chevron-down" aria-hidden="true" style="font-size:0.625rem"></i></button>
                 <sc-if value="{{ ovPrintOpen }}" hint-placeholder-val="{{ false }}">
                   <div role="menu" style="position:absolute;z-index:60;top:2.875rem;right:0;width:13.125rem;padding:var(--ax-space-1-5);background:#fff;border:var(--ax-border-width) solid var(--ax-gray-200);border-radius:var(--ax-radius-lg);box-shadow:0 0.75rem 2rem rgba(10,13,18,.14)">
@@ -2241,7 +2242,7 @@ a:hover{color:#005A60;text-decoration:underline}
                     <sc-if value="{{ ovNoPaper }}" hint-placeholder-val="{{ false }}"><button type="button" role="menuitem" disabled="{{ true }}" aria-disabled="true" title="Not available for digital orders — this order has no paper apostilles." style="display:flex;align-items:center;gap:0.625rem;width:100%;padding:0.5625rem 0.625rem;border:none;border-radius:var(--ax-radius-md);background:transparent;font:inherit;font-size:var(--ax-text-sm);color:var(--ax-text-disabled, #ADB5BD);text-align:left;cursor:not-allowed"><i class="bi bi-file-earmark-text" aria-hidden="true" style="color:var(--ax-text-disabled, #ADB5BD)"></i>Paper Apostille</button></sc-if>
                   </div>
                 </sc-if>
-              </div>
+              </div></sc-if>
               <div style="position:relative">
                 <button type="button" onClick="{{ ovToggleMenu }}" aria-label="More actions" title="More actions" aria-haspopup="menu" aria-expanded="{{ ovMenuOpen }}" style="display:inline-flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;border:var(--ax-border-width) solid #848B92;border-radius:var(--ax-radius-md);background:#fff;box-shadow:var(--ax-shadow-xs);color:var(--ax-text-secondary);font-size:var(--ax-text-md);cursor:pointer" style-hover="background:var(--ax-gray-50)"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
                 <sc-if value="{{ ovMenuOpen }}" hint-placeholder-val="{{ false }}">
@@ -2280,7 +2281,7 @@ a:hover{color:#005A60;text-decoration:underline}
             <div class="ca-ovr ca-cardq" style="padding:1.375rem 1.625rem 1.125rem;min-width:0">
               <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:var(--ax-space-3);margin-bottom:var(--ax-space-4)">
                 <h2 style="margin:0;font-size:var(--ax-text-xl);font-weight:600;color:var(--ax-text-primary)">Requestor Information</h2>
-                <button type="button" onClick="{{ ovEditOpenReq }}" disabled="{{ ovEditLocked }}" title="{{ ovEditTip }}" style="display:inline-flex;align-items:center;gap:var(--ax-space-2);height:2.375rem;padding:0 0.875rem;flex-shrink:0;border:var(--ax-border-width) solid #848B92;border-radius:var(--ax-radius-md);background:#fff;box-shadow:var(--ax-shadow-xs);font:inherit;font-size:var(--ax-text-sm);font-weight:500;color:{{ ovEditInk }};cursor:{{ ovEditCursor }}" style-hover="background:var(--ax-gray-50)"><i class="bi bi-pencil-square" aria-hidden="true" style="font-size:0.9375rem"></i>Edit</button>
+                <sc-if value="{{ ovEditShow }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ ovEditOpenReq }}" disabled="{{ ovEditLocked }}" title="{{ ovEditTip }}" style="display:inline-flex;align-items:center;gap:var(--ax-space-2);height:2.375rem;padding:0 0.875rem;flex-shrink:0;border:var(--ax-border-width) solid #848B92;border-radius:var(--ax-radius-md);background:#fff;box-shadow:var(--ax-shadow-xs);font:inherit;font-size:var(--ax-text-sm);font-weight:500;color:{{ ovEditInk }};cursor:{{ ovEditCursor }}" style-hover="background:var(--ax-gray-50)"><i class="bi bi-pencil-square" aria-hidden="true" style="font-size:0.9375rem"></i>Edit</button></sc-if>
               </div>
               <div class="ca-ov-details">
                 <span style="font-size:var(--ax-text-sm);color:var(--ax-text-secondary)">First and Last Name</span><span style="font-size:var(--ax-text-sm);font-weight:600;color:var(--ax-text-primary)">{{ ovRequestor }}</span>
@@ -3015,7 +3016,7 @@ a:hover{color:#005A60;text-decoration:underline}
               <sc-if value="{{ dupQr }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;padding:var(--ax-space-0-5) 0.625rem;border:var(--ax-border-width) solid #99D8CF;border-radius:var(--ax-radius-full);background:#E8F7F4;font-size:0.8125rem;font-weight:500;color:#0B5F54">In-Person</span></sc-if>
               <span aria-hidden="true" style="width:0.0625rem;height:0.875rem;background:var(--ax-gray-300)"></span>
               <span style="font-size:0.8438rem;color:var(--ax-text-secondary);font-weight:700">Placed on {{ dupPaidPlaced }}</span>
-              <span aria-hidden="true" style="width:0.0625rem;height:0.875rem;background:var(--ax-gray-300)"></span><sc-if value="{{ dupQrIdle }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="link" size="sm" leading-icon="{{ iconPrint }}" onClick="{{ dupPrintForm }}" aria-label="Print Order Confirmation Form" hint-size="auto,24px">Order Confirmation Form</x-import></sc-if><sc-if value="{{ dupFormBusy }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="link" size="sm" disabled="{{ true }}" aria-busy="true" hint-size="auto,24px"><span style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5)"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Spinner" size="14" hint-size="14px,14px"></x-import>Preparing to print…</span></x-import></sc-if><span role="status" aria-live="polite" class="ca-sr">{{ dupFormStatus }}</span>
+              <span aria-hidden="true" style="width:0.0625rem;height:0.875rem;background:var(--ax-gray-300)"></span><sc-if value="{{ dupQrIdle }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="link" size="sm" leading-icon="{{ iconPrint }}" onClick="{{ dupPrintForm }}" aria-label="Print Delivery Form" hint-size="auto,24px">Print Delivery Form</x-import></sc-if><sc-if value="{{ dupFormBusy }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="link" size="sm" disabled="{{ true }}" aria-busy="true" hint-size="auto,24px"><span style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5)"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Spinner" size="14" hint-size="14px,14px"></x-import>Preparing to print…</span></x-import></sc-if><span role="status" aria-live="polite" class="ca-sr">{{ dupFormStatus }}</span>
               
             </div>
             <div role="status" style="display:flex;align-items:flex-start;gap:0.625rem;padding:0.875rem var(--ax-space-4);margin-bottom:var(--ax-space-4);border:var(--ax-border-width) solid #B2DDFF;border-radius:var(--ax-radius-lg);background:#EFF8FF">
@@ -3160,7 +3161,7 @@ a:hover{color:#005A60;text-decoration:underline}
                   
                   <span aria-hidden="true" style="width:0.0625rem;height:0.875rem;background:var(--ax-gray-300)"></span>
                   <span style="font-size: 0.8438rem; color: var(--ax-text-secondary); font-weight: 700">Placed on {{ dupPaidPlaced }}</span>
-              <span aria-hidden="true" style="width:0.0625rem;height:0.875rem;background:var(--ax-gray-300)"></span><sc-if value="{{ dupQrIdle }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="link" size="sm" leading-icon="{{ iconPrint }}" onClick="{{ dupPrintForm }}" aria-label="Print Order Confirmation Form" hint-size="auto,24px">Order Confirmation Form</x-import></sc-if><sc-if value="{{ dupFormBusy }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="link" size="sm" disabled="{{ true }}" aria-busy="true" hint-size="auto,24px"><span style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5)"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Spinner" size="14" hint-size="14px,14px"></x-import>Preparing to print…</span></x-import></sc-if><span role="status" aria-live="polite" class="ca-sr">{{ dupFormStatus }}</span>
+              <span aria-hidden="true" style="width:0.0625rem;height:0.875rem;background:var(--ax-gray-300)"></span><sc-if value="{{ dupQrIdle }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="link" size="sm" leading-icon="{{ iconPrint }}" onClick="{{ dupPrintForm }}" aria-label="Print Delivery Form" hint-size="auto,24px">Print Delivery Form</x-import></sc-if><sc-if value="{{ dupFormBusy }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="link" size="sm" disabled="{{ true }}" aria-busy="true" hint-size="auto,24px"><span style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5)"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Spinner" size="14" hint-size="14px,14px"></x-import>Preparing to print…</span></x-import></sc-if><span role="status" aria-live="polite" class="ca-sr">{{ dupFormStatus }}</span>
                   
                 </div>
               </sc-if>
@@ -6906,7 +6907,7 @@ class Component extends DCLogic {
     /* Orders, drafts, print queue and audit survive reloads and edits. */
     let dataSaved = null;
     try {
-      dataSaved = JSON.parse(localStorage.getItem(this.DATA_KEY) || 'null');
+      dataSaved = JSON.parse((localStorage.getItem(this.DATA_KEY) || 'null').replace(/Canceled/g, 'Canceled'));
       if (!dataSaved || dataSaved.v !== 1) dataSaved = null;
     } catch (e) { dataSaved = null; }
     try {
@@ -9617,8 +9618,8 @@ class Component extends DCLogic {
     const SERVICES = ['Same-Day', '2 Hours', 'Rush', '1 Day', '3-5 Days'];
     const PROCESSORS = ['B. Smith', 'C. Williams', 'D. Brown', 'Unassigned'];
     /* Child statuses per V2.3; parent status is derived from them (see parentStatus). */
-    const CHILD_DIGITAL = ['New', 'In Process', 'Flagged', 'Issued', 'Cancelled', 'Rejected', 'Revoked & Cancelled'];
-    const CHILD_PAPER = ['New', 'In Process', 'Flagged', 'Pending Print', 'Printed', 'Cancelled', 'Rejected', 'Revoked & Cancelled'];
+    const CHILD_DIGITAL = ['New', 'In Process', 'Flagged', 'Issued', 'Canceled', 'Rejected', 'Revoked & Canceled'];
+    const CHILD_PAPER = ['New', 'In Process', 'Flagged', 'Pending Print', 'Printed', 'Canceled', 'Rejected', 'Revoked & Canceled'];
     const base = new Date();
     const out = [];
     for (let j = 0; j < count; j++) {
@@ -9674,7 +9675,7 @@ class Component extends DCLogic {
     if (!shift) {
       [[0, 1, 'Same-Day', 'New', 'Online'], [3, 2, 'Rush', 'New', 'Online'], [4, 1, '1 Day', 'New', 'Online'], [6, 3, '2 Hours', 'New', 'Online'], [7, 2, '3-5 Days', 'New', 'Online'],
         [1, 2, 'Same-Day', 'In Process', 'Online'], [2, 1, 'Rush', 'In Process', 'Walk-In'], [5, 3, '2 Hours', 'Flagged', 'Online'], [0, 2, '1 Day', 'In Process', 'Mail-In'], [6, 1, 'Same-Day', 'Flagged', 'Walk-In'], [3, 2, 'Rush', 'In Process', 'Online'],
-        [2, 1, 'Same-Day', 'Issued', 'Online'], [4, 2, '1 Day', 'Issued', 'Online'], [7, 1, 'Rush', 'Issued', 'Walk-In'], [1, 3, '3-5 Days', 'Issued', 'Online'], [5, 2, '2 Hours', 'Issued', 'Mail-In'], [0, 1, '1 Day', 'Cancelled', 'Online']].forEach(([pi, n, service, cs, ty], e) => {
+        [2, 1, 'Same-Day', 'Issued', 'Online'], [4, 2, '1 Day', 'Issued', 'Online'], [7, 1, 'Rush', 'Issued', 'Walk-In'], [1, 3, '3-5 Days', 'Issued', 'Online'], [5, 2, '2 Hours', 'Issued', 'Mail-In'], [0, 1, '1 Day', 'Canceled', 'Online']].forEach(([pi, n, service, cs, ty], e) => {
         const p = PEOPLE[pi], oid = prefix + (idBase - count - e), when = new Date(base.getTime() - (e * 5 + 1) * 36e5);
         out.unshift({
           id: oid, dummy: true, pmix: true,
@@ -9780,7 +9781,7 @@ class Component extends DCLogic {
     const st = kids.map((k) => k.status);
     const all = (v) => st.every((s) => s === v);
     const some = (v) => st.indexOf(v) >= 0;
-    const TERMINAL = ['Issued', 'Printed', 'Cancelled', 'Rejected', 'Revoked & Cancelled'];
+    const TERMINAL = ['Issued', 'Printed', 'Canceled', 'Rejected', 'Revoked & Canceled'];
     const terminal = st.every((s) => TERMINAL.indexOf(s) >= 0);
     /* Roll-up order: Incomplete → Flagged → New → In Process → Pending Print →
        shared child status → Printed → Completed. A flag is never hidden. */
@@ -9793,7 +9794,7 @@ class Component extends DCLogic {
     const digital = kids.filter((k) => !/Paper/i.test(k.delivery || ''));
     const preIssue = some('In Process') || some('Flagged') || some('Approved');
     if (!preIssue && paper.some((k) => k.status === 'Pending Print')
-      && digital.every((k) => ['Issued', 'Cancelled', 'Rejected', 'Revoked & Cancelled'].indexOf(k.status) >= 0)) return 'Pending Print';
+      && digital.every((k) => ['Issued', 'Canceled', 'Rejected', 'Revoked & Canceled'].indexOf(k.status) >= 0)) return 'Pending Print';
     if (!terminal) return 'In Process';
     for (let i = 0; i < TERMINAL.length; i++) if (all(TERMINAL[i])) return TERMINAL[i];
     if (paper.length && paper.every((k) => k.status === 'Printed') && digital.every((k) => k.status === 'Issued')) return 'Printed';
@@ -10098,6 +10099,7 @@ class Component extends DCLogic {
 
   /* Prototype only: simulates downloading the In-Person Order Confirmation Form as a PDF.
      Shows a short loading state, then saves a one-page PDF built in the browser. */
+  /* Order Confirmation Form: a short loading state, then the browser print dialog. */
   printConfirmForm(o) { this.printConfirmPdf(o); }
 
   /* Order Delivery Form (In-Person Order Confirmation): fills the fillable PDF template
@@ -10337,6 +10339,31 @@ class Component extends DCLogic {
     const k = d.docs || [], p = k.some((x) => /Paper/i.test(x.delivery || ''));
     return d.bucket === 'Mail-In' && d.type === 'Online' && p && k.some((x) => !/Paper/i.test(x.delivery || ''));
   }
+  /* In-Person (QR appointment) order canceled before the appointment: it becomes a Canceled order
+     (Orders tab + Order Overview), keeps every document as a Canceled child order and the In-Person label. */
+  cancelInPersonOrder(paid) {
+    if (!paid) return;
+    const at = new Date().toISOString();
+    const items = (this.state.dup && this.state.dup.items) || [];
+    const docs = (paid.docs && paid.docs.length) ? paid.docs : items.map((x, i) => ({
+      id: paid.id + '_' + String(i + 1).padStart(4, '0'),
+      name: x.desc || (x.doc && (x.doc.desc || x.doc.type)) || x.title || 'Document',
+      delivery: x.delivery === 'electronic' ? 'Electronic Delivery (e-Apostille)' : 'Traditional Delivery (Paper)',
+      service: x.service || 'Same-Day', request: x.request || 'Regular Documents',
+    }));
+    const o = this.asNewOrder({ ...paid, docs });
+    const order = {
+      ...o, qr: true, type: 'Walk-In (Appointment)', status: 'Canceled', canceledAt: at,
+      docs: (o.docs || []).map((k) => ({ ...k, status: 'Canceled', cancellation: { reason: 'Canceled before the appointment', notes: '', refunded: false } })),
+      history: (o.history || []).concat([{ type: 'canceled', text: 'In-Person order canceled before the appointment.', by: 'E. Rodriguez', at }]),
+    };
+    this.setState((st) => ({
+      drafts: (st.drafts || []).filter((x) => x.id !== paid.id),
+      orders: [order].concat((st.orders || []).filter((x) => x.id !== order.id)),
+      om: { ...(st.om || {}), tab: 'orders' },
+    }), () => { try { this.persistData(true); } catch (e) {} });
+  }
+
   asNewOrder(d) {
     return { ...d, status: 'New', submitted: d.modified, processor: d.by, total: 0, fees: { state: 0, ax: 0, service: 0, discounts: 0 }, refunds: [], docs: (d.docs || []).map((k) => ({ ...k, sub: k.id, docType: k.name, status: /Paper/i.test(k.delivery || '') ? 'Incomplete' : 'New' })) };
   }
@@ -10708,6 +10735,7 @@ class Component extends DCLogic {
       childId: Component.fmtId(c.id),
       childOrder: o.id,
       childStatus: status,
+      childEditShow: ['Canceled', 'Revoked', 'Rejected', 'Revoked & Canceled'].indexOf(status) < 0,
       childStatusColor: STATUS_COLOR[status] || 'gray',
       ...(() => {
         const fl = d.flag || {}, rj = d.rejection || {}, cn = d.cancellation || {}, rv = d.revoked || {};
@@ -10720,10 +10748,10 @@ class Component extends DCLogic {
           bnReject: status === 'Rejected',
           bnRejectReason: rj.reason || '—',
           bnRejectRefund: refundMsg(rj.refunded),
-          bnCancel: status === 'Cancelled',
+          bnCancel: status === 'Canceled',
           bnCancelReason: cn.reason || d.cancelReason || '—',
           bnCancelRefund: refundMsg(cn.refunded),
-          bnRevoke: status === 'Revoked & Cancelled',
+          bnRevoke: status === 'Revoked & Canceled',
           bnRevokeReason: rv.reason || d.cancelReason || '—',
         };
       })(),
@@ -10734,7 +10762,7 @@ class Component extends DCLogic {
       childRevokeOpen: !!c.revokeOpen,
       ...(() => {
         /* Issued apostille file + viewer modal (same viewer as Review and Issue). */
-        const issuedOk = (!paper && status === 'Issued') || (paper && status === 'Printed') || status === 'Revoked & Cancelled';
+        const issuedOk = (!paper && status === 'Issued') || (paper && status === 'Printed') || status === 'Revoked & Canceled';
         const apNo = d.apostille || ('DM-' + String(c.id || '0000').replace(/\D/g, '').slice(-8));
         const when = new Date(d.issuedAt || d.printedAt || o.modified || o.submitted || Date.now());
         const p2 = (n) => String(n).padStart(2, '0');
@@ -10793,7 +10821,7 @@ class Component extends DCLogic {
       childRevokeConfirm: () => {
         this.setState((st) => ({
           child: { ...st.child, revokeOpen: false },
-          orders: (st.orders || []).map((x) => (x.id !== c.order ? x : { ...x, docs: (x.docs || []).map((k) => ((k.sub || k.id) === c.id ? { ...k, status: 'Revoked & Cancelled' } : k)) })),
+          orders: (st.orders || []).map((x) => (x.id !== c.order ? x : { ...x, docs: (x.docs || []).map((k) => ((k.sub || k.id) === c.id ? { ...k, status: 'Revoked & Canceled' } : k)) })),
         }));
         this.flash('Apostille ' + c.id + ' has been revoked.', 'Document revoked');
       },
@@ -10936,12 +10964,12 @@ class Component extends DCLogic {
     const isPaper = (d) => /Paper/i.test(d.delivery || '');
     const eligible = (d) => isPaper(d) && ['Pending Print', 'Printed'].indexOf(d.status) >= 0;
     const why = (d) => !isPaper(d) ? 'Digital apostilles do not require paper printing.'
-      : d.status === 'Cancelled' || d.status === 'Rejected' || d.status === 'Revoked & Cancelled' ? 'Printing is unavailable for cancelled orders.'
+      : d.status === 'Canceled' || d.status === 'Rejected' || d.status === 'Revoked & Canceled' ? 'Printing is unavailable for cancelled orders.'
       : 'This apostille hasn’t been issued yet.';
     const sel = ov.sel || {};
     const keyOf = (d) => d.sub || d.id;
     const selIds = Object.keys(sel).filter((k) => sel[k]);
-    const shown = ov.activeOnly ? kids.filter((d) => ['Cancelled', 'Rejected', 'Revoked & Cancelled'].indexOf(d.status) < 0) : kids;
+    const shown = ov.activeOnly ? kids.filter((d) => ['Canceled', 'Rejected', 'Revoked & Canceled'].indexOf(d.status) < 0) : kids;
     const pickable = shown.filter(eligible);
     const canEdit = ['New', 'Incomplete', 'Flagged', 'Pending Print'].indexOf(o.status) >= 0;
     const f = ov.edit || this.ovFormFrom(o);
@@ -10955,7 +10983,7 @@ class Component extends DCLogic {
       ovStatus: o.status || 'New',
       ovStatusColor: STATUS_COLOR[o.status] || 'gray',
       ...((() => {
-        const live = kids.filter((d) => ['Cancelled', 'Rejected', 'Revoked & Cancelled'].indexOf(d.status) < 0);
+        const live = kids.filter((d) => ['Canceled', 'Rejected', 'Revoked & Canceled'].indexOf(d.status) < 0);
         const n = live.length, p = live.filter(isPaper).length;
         const on = o.type === 'Mail-In' && o.status === 'Incomplete' && p > 0;
         return { ovMailBanner: on, ovMailBannerText: p === n ? 'All ' + n + ' sub-orders are pending original documents by mail. This order remains Incomplete until they arrive.' : p + ' of ' + n + ' sub-orders are pending original documents by mail and can’t be processed until they arrive. The remaining ' + (n - p) + ' sub-orders are ready to process now.' };
@@ -10964,6 +10992,8 @@ class Component extends DCLogic {
       ovPlaced: MONTHS[d0.getMonth()] + ' ' + d0.getDate() + ', ' + d0.getFullYear(),
       ovOrderNo: String(o.id || '').replace(/[^0-9]/g, '').slice(0, 9),
       ovQty: kids.length + (kids.length === 1 ? ' Document' : ' Documents'),
+      /* No editing once an order is Canceled, Revoked or Rejected. */
+      ovEditShow: ['Canceled', 'Revoked', 'Rejected', 'Revoked & Canceled'].indexOf(o.status) < 0,
       ovHasRefund: ((o.refunds || []).length > 0),
       ovRefundStatus: this.refundTag(o) || 'Partially Refunded',
       ovRefundColor: this.refundTag(o) === 'Refunded' ? 'success' : 'warning',
@@ -10975,6 +11005,7 @@ class Component extends DCLogic {
       ovEmail: o.email || '—',
       ovPhone: o.phone || '—',
       ovType: o.type || '—',
+      ovInPerson: !!o.qr || o.type === 'Walk-In (Appointment)',
       ovAddress: this.ovAddrLine(o),
       ovMore: !!ov.more,
       ovMoreLabel: ov.more ? 'View Less' : 'View More',
@@ -11121,6 +11152,8 @@ class Component extends DCLogic {
       ovPrintOpen: !!ov.printOpen,
       ovTogglePrint: () => this.ovPatch({ printOpen: !ov.printOpen, menuOpen: false }),
       ovPrintReceipt: () => { this.ovPatch({ printOpen: false }); try { window.print(); } catch (e) {} this.flash('Receipt for ' + (o.id || '') + ' sent to the printer.', 'Print Receipt'); },
+      /* Unpaid In-Person orders (canceled before the appointment) have no receipt to print. */
+      ovShowPrint: !(o.qr && !o.payment),
       ovHasPaper: (o.docs || []).some((k) => /Paper/i.test(k.delivery || '')),
       ovNoPaper: !(o.docs || []).some((k) => /Paper/i.test(k.delivery || '')),
       ovPrintPaper: () => { if (!(o.docs || []).some((k) => /Paper/i.test(k.delivery || ''))) return; this.ovPatch({ printOpen: false, printMode: true, sel: {} }); },
@@ -11140,7 +11173,7 @@ class Component extends DCLogic {
           };
         })(),
         { label: 'Cancel Order', tip: 'Cancel selected child orders', icon: 'bi bi-x-circle', color: '#B42318', disabled: false, opacity: '1', cursor: 'pointer', run: () => { this.ovPatch({ menuOpen: false }); this.openOrderAct('cancel', o.id); } },
-        { label: 'Resend Receipt', tip: 'Email the receipt for this order again', icon: 'bi bi-envelope-arrow-up', color: '#212529', disabled: false, opacity: '1', cursor: 'pointer', run: () => { this.ovPatch({ menuOpen: false }); this.openResend(o.id); } },
+        ...((o.qr && !o.payment) ? [] : [{ label: 'Resend Receipt', tip: 'Email the receipt for this order again', icon: 'bi bi-envelope-arrow-up', color: '#212529', disabled: false, opacity: '1', cursor: 'pointer', run: () => { this.ovPatch({ menuOpen: false }); this.openResend(o.id); } }]),
         { label: 'Financial Position', tip: 'Original fees and payment details for this order', icon: 'bi bi-receipt', color: '#212529', disabled: false, opacity: '1', cursor: 'pointer', run: () => this.ovPatch({ menuOpen: false, panel: 'fin', panTab: 0 }) },
         { label: 'Collected & Refunded', tip: 'Amounts collected, refunded and retained', icon: 'bi bi-cash-stack', color: '#212529', disabled: false, opacity: '1', cursor: 'pointer', run: () => this.ovPatch({ menuOpen: false, panel: 'col', panTab: 0 }) },
       ].concat(kids.some((k) => k.status === 'Rejected') ? [
@@ -11221,18 +11254,18 @@ class Component extends DCLogic {
     Draft: 'gray', 'Paid Draft': 'gray', Incomplete: 'gray', 
     New: 'info', 'In Process': 'warning', Flagged: 'danger', Approved: 'brand',
     'Pending Print': 'warning', Issued: 'success', Printed: 'success', Completed: 'success',
-    Rejected: 'danger', Cancelled: 'gray', Revoked: 'danger', 'Revoked & Cancelled': 'danger',
+    Rejected: 'danger', Canceled: 'danger', Revoked: 'danger', 'Revoked & Canceled': 'danger',
     Refunded: 'success', 'Partially Refunded': 'warning',
   };
   STATUS_ACTIVE = ['Incomplete', 'New', 'In Process', 'Flagged', 'Approved', 'Pending Print'];
-  STATUS_TERMINAL = ['Issued', 'Printed', 'Cancelled', 'Rejected', 'Revoked', 'Revoked & Cancelled', 'Completed'];
+  STATUS_TERMINAL = ['Issued', 'Printed', 'Canceled', 'Rejected', 'Revoked', 'Revoked & Canceled', 'Completed'];
   STATUS_TRANSITIONS = {
-    Draft: ['New'], 'Paid Draft': ['New', 'Cancelled'],
-    New: ['In Process', 'Flagged', 'Approved', 'Rejected', 'Cancelled'],
-    'In Process': ['Approved', 'Rejected', 'Flagged', 'Cancelled'],
-    Flagged: ['In Process', 'Rejected', 'Cancelled'],
+    Draft: ['New'], 'Paid Draft': ['New', 'Canceled'],
+    New: ['In Process', 'Flagged', 'Approved', 'Rejected', 'Canceled'],
+    'In Process': ['Approved', 'Rejected', 'Flagged', 'Canceled'],
+    Flagged: ['In Process', 'Rejected', 'Canceled'],
     Approved: ['Issued', 'Pending Print', 'In Process'],
-    'Pending Print': ['Printed'], Issued: ['Revoked', 'Revoked & Cancelled'], Printed: ['Revoked', 'Revoked & Cancelled'],
+    'Pending Print': ['Printed'], Issued: ['Revoked', 'Revoked & Canceled'], Printed: ['Revoked', 'Revoked & Canceled'],
     Revoked: ['Issued', 'Pending Print'],
   };
   /* Single source of truth for every fee. Nothing else in this file carries an amount. */
@@ -11512,7 +11545,7 @@ class Component extends DCLogic {
     this.setState((st) => {
       const orders = (st.orders || []).map((o) => {
         if (o.id !== a.id) return o;
-        const docs = (o.docs || []).map((k) => (ids.indexOf(k.id) >= 0 ? { ...k, status: 'Cancelled', cancellation: { reason: a.reason || '', notes: a.notes || '', refunded: !!ev } } : k));
+        const docs = (o.docs || []).map((k) => (ids.indexOf(k.id) >= 0 ? { ...k, status: 'Canceled', cancellation: { reason: a.reason || '', notes: a.notes || '', refunded: !!ev } } : k));
         const next = {
           ...o, docs,
           refunds: ev ? (o.refunds || []).concat([ev]) : (o.refunds || []),
@@ -12548,7 +12581,7 @@ class Component extends DCLogic {
           const rec = this.revokeRecord(d, reason);
           const nx = { ...x,
             history: (x.history || []).concat([{ type: 'revoked', text: 'Apostille ' + rec.no + ' revoked and cancelled — ' + reason, by: rec.by, at: rec.at }]),
-            docs: (x.docs || []).map((k) => ((k.sub || k.id) === v.id ? { ...k, status: 'Revoked & Cancelled', refunded: usable ? true : k.refunded, cancelReason: reason, revoked: rec,
+            docs: (x.docs || []).map((k) => ((k.sub || k.id) === v.id ? { ...k, status: 'Revoked & Canceled', refunded: usable ? true : k.refunded, cancelReason: reason, revoked: rec,
               revocations: (k.revocations || []).concat([rec]),
               history: (k.history || []).concat([{ type: 'revoked', text: 'Revoked & cancelled — ' + reason, by: rec.by, at: rec.at }]) } : k)) };
           if (usable) nx.refunds = (x.refunds || []).concat([{
@@ -12746,7 +12779,7 @@ class Component extends DCLogic {
   omAssignVals(s) {
     const as = s.omAssign;
     if (!as) return { omAssignOpen: false, omAssignList: [] };
-    const INELIGIBLE = ['Completed', 'Cancelled', 'Revoked & Cancelled', 'Rejected'];
+    const INELIGIBLE = ['Completed', 'Canceled', 'Revoked & Canceled', 'Rejected'];
     const ALL = ['@Me', 'Sarah Johnson', 'Michael Chen', 'Emily Rodriguez', 'David Kim', 'Lisa Thompson', 'B. Smith', 'C. Williams', 'D. Brown'];
     const rows = (s.orders || []).filter((o) => (as.ids || []).indexOf(o.id) >= 0)
       .concat((s.drafts || []).filter((d) => (as.ids || []).indexOf(d.id) >= 0).map((d) => ({ ...d, status: d.status === 'Draft' ? 'Incomplete' : d.status, processor: d.by })));
@@ -12827,7 +12860,7 @@ class Component extends DCLogic {
     const timeText = (iso) => dOf(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
 
     const STATUS_COLOR = this.STATUS_COLOR;
-    const ORDER_STATUS = ['New', 'In Review', 'In Process', 'Flagged', 'Approved', 'Pending Print', 'Issued', 'Printed', 'Completed', 'Rejected', 'Cancelled', 'Revoked', 'Revoked & Cancelled'];
+    const ORDER_STATUS = ['New', 'In Review', 'In Process', 'Flagged', 'Approved', 'Pending Print', 'Issued', 'Printed', 'Completed', 'Rejected', 'Canceled', 'Revoked', 'Revoked & Canceled'];
     const TERMINAL = this.STATUS_TERMINAL;
     const ACTIVE = this.STATUS_ACTIVE;
     const RUSH = ['2 Hours', '1 Day', '3-5 Days'];
@@ -13204,7 +13237,7 @@ class Component extends DCLogic {
     const bulk = (label, run) => ({ label, run: () => { patch({ sel: {} }); this.flash(label + ' — ' + noun(selIds.length), label); run && run(selIds); } });
 
     /* ---- Row actions ---- */
-    const TERMINAL_CHILD = ['Issued', 'Printed', 'Cancelled', 'Rejected', 'Revoked', 'Revoked & Cancelled'];
+    const TERMINAL_CHILD = ['Issued', 'Printed', 'Canceled', 'Rejected', 'Revoked', 'Revoked & Canceled'];
     const hasActiveChild = (o) => (o.docs || []).some((k) => TERMINAL_CHILD.indexOf(k.status) < 0);
     const REFUNDABLE = ['New', 'In Process', 'Flagged', 'Approved', 'Issued', 'Pending Print', 'Printed'];
     const CANCELLABLE = ['New', 'In Process', 'Flagged', 'Approved', 'Incomplete'];
@@ -13222,7 +13255,7 @@ class Component extends DCLogic {
       item('View Order', 'Open the order overview for this paid order', 'bi bi-list-ul', () => { patch({ menu: null }); this.openPaidDraft(d); }),
       item('Assign Processor', 'Assign or reassign the processor for this paid order', 'bi bi-person-check', () => { patch({ menu: null }); this.setState({ omAssign: { ids: [d.id], q: '', pick: '', err: '', confirm: false } }); }),
       ...(d.qr ? [] : [item('Print Receipt', 'Open the system print dialogue for the transaction receipt', 'bi bi-printer', () => { patch({ menu: null }); this.flash('Receipt for ' + d.id + ' sent to the printer.', 'Print Receipt'); })]),
-      ...(d.qr ? [item('Order Confirmation Form', 'Print the confirmation form for this appointment order', 'bi bi-printer', () => { patch({ menu: null }); this.printInPersonForm(d); })] : []),
+      ...(d.qr ? [item('Print Delivery Form', 'Print the Order Delivery Form for this appointment order', 'bi bi-printer', () => { patch({ menu: null }); this.printInPersonForm(d); })] : []),
       ...(d.qr ? [] : [item('Resend Receipt', 'Email the receipt for this order again', 'bi bi-envelope-arrow-up', () => { patch({ menu: null }); this.openResend(d.id); })]),
       item('Cancel', 'Cancel this paid draft and start the refund process', 'bi bi-x-circle', () => { patch({ menu: null }); this.openOrderAct('cancel', d.id); }, true),
     ] : [
@@ -13261,7 +13294,7 @@ class Component extends DCLogic {
           this.flash(o.id + ' added back to the Print Queue as Pending Print.', 'Add to Print Queue');
         }));
       }
-      if (o.status !== 'Revoked & Cancelled' && o.type !== 'Walk-In (Appointment)') {
+      if (o.status !== 'Revoked & Canceled' && o.type !== 'Walk-In (Appointment)') {
         out.push(item('Print Receipt', 'Open the system print dialogue for the receipt', 'bi bi-printer', () => { patch({ menu: null }); this.flash('Receipt for ' + o.id + ' sent to the printer.', 'Print Receipt'); }));
       }
       if (o.type !== 'Walk-In (Appointment)') out.push(item('Resend Receipt', 'Email the receipt for this order again', 'bi bi-envelope-arrow-up', () => { patch({ menu: null }); this.openResend(o.id); }));
@@ -14412,7 +14445,7 @@ pcPrint: () => window.print(),
         this.setState((st) => ({ drafts: [draft].concat(st.drafts || []), pay: { ...st.pay, stage: 'info' }, dup: null, screen: 'orders' }));
         this.flash('Draft saved with ' + dup.items.length + (dup.items.length === 1 ? ' order.' : ' orders.'), 'Draft saved');
       },
-      cpCancel: () => this.askCancelOrder(() => this.setState((st) => ({ pay: { ...st.pay, stage: 'info' } }))),
+      cpCancel: () => this.askCancelOrder(() => { if (s.dup && s.dup.paid && s.dup.paid.qr) { this.cancelInPersonOrder(s.dup.paid); return; } this.setState((st) => ({ pay: { ...st.pay, stage: 'info' } })); }),
       cpAtMax: items.length >= MAX || !!this.state.cpHit,
       cpRoom: MAX - items.length,
       ...(() => {
@@ -14525,7 +14558,11 @@ pcPrint: () => window.print(),
         }), () => this.flash('All required information has been filled in. This order is now ready to be processed.', 'Order Completed Successfully', null, 'success'));
       },
       /* Cancel on an In-Person (paid draft) order deletes and closes the whole order, even when only one document is left. */
-      dupPaidCancel: () => this.askCancelOrder(() => this.setState((st) => ({ drafts: (st.drafts || []).filter((x) => !paid || x.id !== paid.id), screen: 'orders', pay: { ...st.pay, stage: 'info' }, dup: null }))),
+      /* Canceling an In-Person (QR appointment) order keeps it as a Canceled order on the Orders tab and its Order Overview, labeled In-Person. */
+      dupPaidCancel: () => this.askCancelOrder(() => {
+        if (paid && paid.qr) { this.cancelInPersonOrder(paid); return; }
+        this.setState((st) => ({ drafts: (st.drafts || []).filter((x) => !paid || x.id !== paid.id), screen: 'orders', pay: { ...st.pay, stage: 'info' }, dup: null }));
+      }),
       dupPaidSaveDraft: () => {
         if (!paid) return;
         this.setState((st) => ({

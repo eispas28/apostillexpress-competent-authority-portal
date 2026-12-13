@@ -10351,7 +10351,7 @@ class Component extends DCLogic {
       delivery: x.delivery === 'electronic' ? 'Electronic Delivery (e-Apostille)' : 'Traditional Delivery (Paper)',
       service: x.service || 'Same-Day', request: x.request || 'Regular Documents',
     }));
-    const o = this.asNewOrder({ ...paid, docs });
+    const o = this.asNewOrder({ ...paid, docs, modified: paid.modified || paid.placed || at });
     const order = {
       ...o, qr: true, type: 'Walk-In (Appointment)', status: 'Canceled', canceledAt: at,
       docs: (o.docs || []).map((k) => ({ ...k, status: 'Canceled', cancellation: { reason: 'Canceled before the appointment', notes: '', refunded: false } })),
@@ -10367,6 +10367,21 @@ class Component extends DCLogic {
   asNewOrder(d) {
     return { ...d, status: 'New', submitted: d.modified, processor: d.by, total: 0, fees: { state: 0, ax: 0, service: 0, discounts: 0 }, refunds: [], docs: (d.docs || []).map((k) => ({ ...k, sub: k.id, docType: k.name, status: /Paper/i.test(k.delivery || '') ? 'Incomplete' : 'New' })) };
   }
+  /* Mail-In drafts become an order record (status Incomplete) the first time an action needs one. */
+  withMailInOrder(d, fn) {
+    if ((this.state.orders || []).some((o) => o.id === d.id)) { fn(d.id); return; }
+    const at = d.modified || new Date().toISOString(), parts = String(d.requestor || '').split(' ');
+    const order = {
+      id: d.id, requestor: d.requestor, email: d.email, org: d.org === '\u2014' ? '' : d.org, type: 'Mail-In', service: d.service || 'Same-Day',
+      submitted: at, processor: d.by || '', status: 'Incomplete', total: 0,
+      fees: { state: 0, ax: 0, service: 0, discounts: 0 }, payment: { method: 'check', at }, refunds: [],
+      docs: (d.docs || []).map((k) => ({ ...k, sub: k.id, docType: k.name, status: /Paper/i.test(k.delivery || '') ? 'Incomplete' : 'New', mailIn: false })),
+      entered: { r: { first: parts.shift() || '', last: parts.join(' '), email: d.email, org: d.org === '\u2014' ? '' : d.org }, c: null, doc: {}, recs: [] },
+      history: [{ type: 'submitted', text: 'Mail-In order created. Waiting for documents.', by: d.by || '', at }],
+    };
+    this.setState((st) => ({ orders: [order].concat(st.orders || []) }), () => fn(order.id));
+  }
+
   openMailInOrder(d, bulk) {
     const go = (id) => (bulk ? this.openBulk(id) : this.openOverview(id));
     const exists = (this.state.orders || []).some((o) => o.id === d.id);
@@ -10960,7 +10975,7 @@ class Component extends DCLogic {
     const kids = o.docs || [];
     const STATUS_COLOR = this.STATUS_COLOR;
     const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-    const d0 = new Date(o.submitted || o.modified || Date.now());
+    const d0 = new Date(o.submitted || o.placed || o.modified || o.canceledAt || Date.now());
     const isPaper = (d) => /Paper/i.test(d.delivery || '');
     const eligible = (d) => isPaper(d) && ['Pending Print', 'Printed'].indexOf(d.status) >= 0;
     const why = (d) => !isPaper(d) ? 'Digital apostilles do not require paper printing.'
@@ -11553,7 +11568,9 @@ class Component extends DCLogic {
         };
         return { ...next, status: this.parentStatus(next) };
       });
-      return { orders, drafts: (st.drafts || []).filter((d) => d.id !== a.id || d.bucket !== 'Paid'), omAct: null };
+      const done = orders.filter((o) => o.id === a.id)[0];
+      const gone = done && done.status === 'Canceled';
+      return { orders, drafts: (st.drafts || []).filter((d) => d.id !== a.id || (d.bucket !== 'Paid' && !(d.bucket === 'Mail-In' && gone))), omAct: null };
     });
     this.flash(ids.length + ' child order(s) cancelled. The requester has been emailed.'
       + (ev ? ' ' + this.plrMoney(amt) + ' refunded' + (isCash ? ' — issue the cash refund to the customer.' : '.') : ''), 'Order cancelled');
@@ -12856,8 +12873,9 @@ class Component extends DCLogic {
     const patchTab = (o) => this.setState((st) => ({ om: { ...st.om, ...o } }));
     const pad = (n) => (n < 10 ? '0' + n : String(n));
     const dOf = (iso) => new Date(iso);
-    const dateText = (iso) => { const d = dOf(iso); return pad(d.getMonth() + 1) + '/' + pad(d.getDate()) + '/' + String(d.getFullYear()).slice(-2); };
-    const timeText = (iso) => dOf(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    /* A missing or unreadable date shows a dash instead of NaN/Invalid Date. */
+    const dateText = (iso) => { const d = dOf(iso); if (!iso || isNaN(d)) return '\u2014'; return pad(d.getMonth() + 1) + '/' + pad(d.getDate()) + '/' + String(d.getFullYear()).slice(-2); };
+    const timeText = (iso) => { const d = dOf(iso); return !iso || isNaN(d) ? '' : d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); };
 
     const STATUS_COLOR = this.STATUS_COLOR;
     const ORDER_STATUS = ['New', 'In Review', 'In Process', 'Flagged', 'Approved', 'Pending Print', 'Issued', 'Printed', 'Completed', 'Rejected', 'Canceled', 'Revoked', 'Revoked & Canceled'];
@@ -12932,7 +12950,7 @@ class Component extends DCLogic {
         emptyBody: 'Paper apostilles issued with “Issue and Print Later” appear here until they are printed.',
       };
     } else {
-      base = (s.orders || []).filter((o) => o.status !== 'Incomplete' && o.status !== 'Draft').concat((s.drafts || []).filter((d) => this.mixedOnline(d) && !(s.orders || []).some((o) => o.id === d.id)).map((d) => this.asNewOrder(d))).map((o) => ({ ...o, status: !o.entered && (o.type === 'Online' || o.bucket === 'Mail-In') && (o.docs || []).some((k) => /Paper/i.test(k.delivery || '')) && TERMINAL.indexOf(o.status) < 0 ? 'Incomplete' : o.status, when: o.submitted, person: o.processor }));
+      base = (s.orders || []).filter((o) => o.status !== 'Incomplete' && o.status !== 'Draft').concat((s.drafts || []).filter((d) => this.mixedOnline(d) && !(s.orders || []).some((o) => o.id === d.id)).map((d) => this.asNewOrder(d))).map((o) => ({ ...o, status: !o.entered && (o.type === 'Online' || o.bucket === 'Mail-In') && (o.docs || []).some((k) => /Paper/i.test(k.delivery || '')) && TERMINAL.indexOf(o.status) < 0 ? 'Incomplete' : o.status, when: o.submitted || o.placed || o.modified || o.canceledAt, person: o.processor }));
       cfg = {
         idLabel: 'Order ID', dateLabel: 'Submitted', personLabel: 'Processor',
         noun: 'order', nouns: 'orders', Nouns: 'Orders', statuses: ORDER_STATUS,
@@ -13257,17 +13275,27 @@ class Component extends DCLogic {
       ...(d.qr ? [] : [item('Print Receipt', 'Open the system print dialogue for the transaction receipt', 'bi bi-printer', () => { patch({ menu: null }); this.flash('Receipt for ' + d.id + ' sent to the printer.', 'Print Receipt'); })]),
       ...(d.qr ? [item('Print Delivery Form', 'Print the Order Delivery Form for this appointment order', 'bi bi-printer', () => { patch({ menu: null }); this.printInPersonForm(d); })] : []),
       ...(d.qr ? [] : [item('Resend Receipt', 'Email the receipt for this order again', 'bi bi-envelope-arrow-up', () => { patch({ menu: null }); this.openResend(d.id); })]),
-      item('Cancel', 'Cancel this paid draft and start the refund process', 'bi bi-x-circle', () => { patch({ menu: null }); this.openOrderAct('cancel', d.id); }, true),
+      /* In-Person orders cancel with the same confirmation as the Cancel button on the In-Person order page. */
+      ...(d.qr
+        ? [item('Cancel Order', 'Cancel this In-Person order', 'bi bi-x-circle', () => { patch({ menu: null }); this.askCancelOrder(() => this.cancelInPersonOrder(d)); }, true)]
+        : [item('Cancel', 'Cancel this paid draft and start the refund process', 'bi bi-x-circle', () => { patch({ menu: null }); this.openOrderAct('cancel', d.id); }, true)]),
     ] : [
-      ...(d.bucket === 'Mail-In' ? [item('Bulk Processing', 'Process the sub-orders together as documents arrive', 'bi bi-collection', () => { patch({ menu: null }); this.openMailInOrder(d, true); })] : []),
-      item('View Draft', 'Open the draft and continue from the last saved step', 'bi bi-eye', () => { patch({ menu: null }); this.openDraft(d); }),
-      item('Resend Receipt', 'Email an order summary for this draft', 'bi bi-envelope-arrow-up', () => { patch({ menu: null }); this.openResend(d.id); }),
-      item('Continue Editing', 'Resume ' + (d.step === 'pay' ? 'Payment Summary' : 'Add Order Information'), 'bi bi-pencil-square', () => { patch({ menu: null }); this.openDraft(d); }),
-      item('Delete Draft', 'Permanently delete this saved draft', 'bi bi-trash', () => {
-        patch({ menu: null });
-        this.setState((st) => ({ drafts: (st.drafts || []).filter((x) => x.id !== d.id) }));
-        this.flash(d.id + ' deleted.', 'Draft deleted');
-      }, true),
+      /* Mail-In orders are paid: View Order, Assign Processor, Refund and Cancel Order. */
+      ...(d.bucket === 'Mail-In' ? [
+        item('View Order', 'Open the order overview for this paid order', 'bi bi-list-ul', () => { patch({ menu: null }); this.openMailInOrder(d, false); }),
+        item('Assign Processor', 'Assign or reassign the processor for this paid order', 'bi bi-person-check', () => { patch({ menu: null }); this.setState({ omAssign: { ids: [d.id], q: '', pick: '', err: '', confirm: false } }); }),
+        item('Refund', 'Refund against this paid order — the status does not change', 'bi bi-cash-coin', () => { patch({ menu: null }); this.withMailInOrder(d, (id) => this.openRefund(id)); }),
+        item('Cancel Order', 'Cancel selected child orders', 'bi bi-x-circle', () => { patch({ menu: null }); this.withMailInOrder(d, (id) => this.openOrderAct('cancel', id)); }, true),
+      ] : [
+        item('View Draft', 'Open the draft and continue from the last saved step', 'bi bi-eye', () => { patch({ menu: null }); this.openDraft(d); }),
+        item('Resend Receipt', 'Email an order summary for this draft', 'bi bi-envelope-arrow-up', () => { patch({ menu: null }); this.openResend(d.id); }),
+        item('Continue Editing', 'Resume ' + (d.step === 'pay' ? 'Payment Summary' : 'Add Order Information'), 'bi bi-pencil-square', () => { patch({ menu: null }); this.openDraft(d); }),
+        item('Delete Draft', 'Permanently delete this saved draft', 'bi bi-trash', () => {
+          patch({ menu: null });
+          this.setState((st) => ({ drafts: (st.drafts || []).filter((x) => x.id !== d.id) }));
+          this.flash(d.id + ' deleted.', 'Draft deleted');
+        }, true),
+      ]),
     ]);
 
     /* Print Queue is paper-only and pre-print: re-queueing a printed apostille happens

@@ -7003,7 +7003,7 @@ class Component extends DCLogic {
       omRr: null,
       ov: null,
       om: { tab: 'orders', queueSub: 'Pending Print', views: { orders: this.omView({ sum: 'All Orders', sortKey: 'when' }), drafts: this.omView({ sortKey: 'when' }), hold: this.omView({ sortKey: 'when' }), queue: this.omView({ sortKey: 'when', sortDir: 'asc' }) } },
-      orders: ((dataSaved && dataSaved.orders) ? (dataSaved.orders.some((o) => o.dummy) ? dataSaved.orders : dataSaved.orders.concat(this.seedOrders().filter((o) => o.dummy))) : this.seedOrders()).map((o) => { if (o.dummy && !o.pmix && o.status === 'New' && o.type === 'Online') { const fx = this.seedOrders().filter((x) => x.id === o.id && x.dummy)[0]; if (fx) o = fx; } const was = o.pnorm; this.normPaper(o); if (!was) o.status = this.parentStatus(o); return o; }),
+      orders: ((dataSaved && dataSaved.orders) ? (dataSaved.orders.some((o) => o.dummy) ? dataSaved.orders : dataSaved.orders.concat(this.seedOrders().filter((o) => o.dummy))) : this.seedOrders()).map((o) => { if (o.dummy && !o.pmix && o.status === 'New' && o.type === 'Online') { const fx = this.seedOrders().filter((x) => x.id === o.id && x.dummy)[0]; if (fx) o = fx; } o = this.repairCanceledQr(o); const was = o.pnorm; this.normPaper(o); if (!was) o.status = this.parentStatus(o); return o; }),
       drafts: this.fixDraftIds(dataSaved && dataSaved.drafts
         ? (() => { const sq = this.seedQrDrafts(); const fresh = (x) => x.qr && !x.payment && x.step === 'info' && (x.docs || []).length === 1; const seedB = {}; this.seedDrafts().forEach((x) => { seedB[x.id] = x.bucket; }); const ds = dataSaved.drafts.filter((x) => !x.wo).map((x) => (!x.qr && x.bucket === 'Saved' && seedB[x.id] === 'Mail-In' ? { ...x, bucket: 'Mail-In' } : x)).map((x) => (x.status === 'Draft/Unfinished' ? { ...x, status: 'Draft' } : x)).map((x) => (fresh(x) ? (sq.filter((q) => q.id === x.id)[0] || x) : x)); return sq.filter((q) => !ds.some((x) => x.id === q.id) && !(dataSaved.orders || []).some((o) => o.id === q.id)).concat(ds); })()
         : this.seedDrafts()),
@@ -10343,6 +10343,11 @@ class Component extends DCLogic {
      (Orders tab + Order Overview), keeps every document as a Canceled child order and the In-Person label. */
   cancelInPersonOrder(paid) {
     if (!paid) return;
+    /* The Duplicated Order page only carries the order id, so merge the saved draft back in:
+       its documents, requestor and contact details belong on the Canceled order. */
+    const src = (this.state.drafts || []).filter((x) => x.id === paid.id)[0] || {};
+    paid = { ...src, ...paid, docs: (paid.docs && paid.docs.length) ? paid.docs : src.docs };
+    if (!paid.requestor) { const r = (this.state.co && this.state.co.r) || {}; paid.requestor = (String(r.first || '') + ' ' + String(r.last || '')).trim() || 'Unnamed requestor'; paid.email = paid.email || r.email || ''; }
     const at = new Date().toISOString();
     const items = (this.state.dup && this.state.dup.items) || [];
     const docs = (paid.docs && paid.docs.length) ? paid.docs : items.map((x, i) => ({
@@ -10362,6 +10367,15 @@ class Component extends DCLogic {
       orders: [order].concat((st.orders || []).filter((x) => x.id !== order.id)),
       om: { ...(st.om || {}), tab: 'orders' },
     }), () => { try { this.persistData(true); } catch (e) {} });
+  }
+
+  /* Canceled In-Person orders saved before the document fix have no documents: restore them from the seed appointment. */
+  repairCanceledQr(o) {
+    if (!o || !o.qr || o.status !== 'Canceled' || (o.docs || []).length) return o;
+    const seed = this.seedQrDrafts().filter((x) => x.id === o.id)[0];
+    if (!seed) return o;
+    return { ...seed, ...o, requestor: o.requestor || seed.requestor, email: o.email || seed.email, org: o.org || seed.org,
+      docs: seed.docs.map((k) => ({ ...k, sub: k.id, docType: k.name, status: 'Canceled', cancellation: { reason: 'Canceled before the appointment', notes: '', refunded: false } })) };
   }
 
   asNewOrder(d) {

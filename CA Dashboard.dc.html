@@ -11466,7 +11466,7 @@ class Component extends DCLogic {
 
       plrIsFull: max <= 0 && !rf.noPayment,
       plrCanRefund: max > 0,
-      plrReasons: ['Customer request', 'Duplicate payment', 'Service not delivered in SLA', 'Document ineligible', 'Processing error', 'Rejected apostille request', 'Other'],
+      plrReasons: ['Change in customer requirements', 'Customer Chargeback', 'Customer requested cancellation', 'Customer requires consular legalization instead', 'Customer switching to walk-in or courier submission', 'Document ineligible for apostille', 'Duplicate order', 'Illegible submission', 'Incorrect information provided', 'Submitted to wrong State / wrong jurisdiction', 'Submitted wrong document', 'Other'],
       plrReason: a.reason,
       plrSetReason: (e) => this.plrPatch({ reason: e.target.value }),
       plrAmount: typed ? m(amt) : '',
@@ -12769,7 +12769,7 @@ class Component extends DCLogic {
       omActCashOk: !!a.cashOk,
       omActToggleCash: () => this.actPatch({ cashOk: !a.cashOk }),
 
-      omActReasons: ['Customer request', 'Document ineligible', 'Duplicate order', 'Fraud suspected', 'Payment issue', 'Other'],
+      omActReasons: ['Change in customer requirements', 'Customer Chargeback', 'Customer requested cancellation', 'Customer requires consular legalization instead', 'Customer switching to walk-in or courier submission', 'Document ineligible for apostille', 'Duplicate order', 'Illegible submission', 'Incorrect information provided', 'Submitted to wrong State / wrong jurisdiction', 'Submitted wrong document', 'Other'],
       omActReason: a.reason,
       omActSetReason: (e) => this.actPatch({ reason: e.target.value }),
       omActOtherOpen: a.reason === 'Other',

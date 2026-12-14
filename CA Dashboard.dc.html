@@ -3557,7 +3557,7 @@ a:hover{color:#005A60;text-decoration:underline}
                     </div>
                     <p style="margin:var(--ax-space-1) 0 0;font-size:0.8438rem;color:var(--ax-text-secondary)">Pulled from the details you entered in Add Order Information.</p>
                   </div>
-                  <button type="button" onClick="{{ pvAddApostille }}" style="display:inline-flex;align-items:center;gap:var(--ax-space-2);height:2.375rem;padding:0 0.875rem;border:var(--ax-border-width) solid #848B92;border-radius:var(--ax-radius-md);background:#fff;box-shadow:var(--ax-shadow-xs);font-family:inherit;font-size:var(--ax-text-sm);font-weight:600;color:var(--ax-text-primary);cursor:pointer" style-hover="background:var(--ax-gray-50)"><i class="bi bi-plus-lg" aria-hidden="true"></i>Add New Apostille</button>
+                  <sc-if value="{{ pvCanAddApostille }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ pvAddApostille }}" style="display:inline-flex;align-items:center;gap:var(--ax-space-2);height:2.375rem;padding:0 0.875rem;border:var(--ax-border-width) solid #848B92;border-radius:var(--ax-radius-md);background:#fff;box-shadow:var(--ax-shadow-xs);font-family:inherit;font-size:var(--ax-text-sm);font-weight:600;color:var(--ax-text-primary);cursor:pointer" style-hover="background:var(--ax-gray-50)"><i class="bi bi-plus-lg" aria-hidden="true"></i>Add New Apostille</button></sc-if>
                 </div>
 
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--ax-space-3);margin-top:0.875rem;padding:0.625rem 0.875rem;border-radius:var(--ax-radius-md);background:var(--ax-gray-100);font-size:var(--ax-text-sm);color:var(--ax-text-secondary)">
@@ -13754,6 +13754,8 @@ class Component extends DCLogic {
       pvItems: items,
       pvCount: items.length,
       pvCountLabel: items.length + '/35 Apostilles',
+      /* In-Person (QR) orders can't add child orders from checkout; copies are added on the order page. */
+      pvCanAddApostille: !(this.state.dup && this.state.dup.paid && this.state.dup.paid.qr),
       pvAddApostille: () => {
         this.setState((st) => {
           const b = Component.blankCo(), c = st.co || {};
@@ -14491,17 +14493,21 @@ pcPrint: () => window.print(),
       cpAtMax: items.length >= MAX || !!this.state.cpHit,
       cpRoom: MAX - items.length,
       ...(() => {
-        const extra = Math.max(0, items.length - 1), cap = MAX - 1;
+        /* In-Person (QR) orders count copies added on top of the documents the order already has, so the counter starts at 0. */
+        const qrB = !!(paid && paid.qr);
+        if (qrB && dup.cpbBase == null) setTimeout(() => this.setState((st) => (st.dup && st.dup.cpbBase == null ? { dup: { ...st.dup, cpbBase: st.dup.items.length } } : null)), 0);
+        const base = qrB ? Math.max(1, Math.min(dup.cpbBase != null ? dup.cpbBase : items.length, items.length)) : 1;
+        const extra = Math.max(0, items.length - base), cap = MAX - base;
         const setN = (req) => {
           const n = Math.max(0, Math.min(cap, req));
           this.setState((st) => {
             const list = st.dup.items.slice();
-            if (n + 1 > list.length) {
+            if (n + base > list.length) {
               const src = list[list.length - 1];
-              while (list.length < n + 1) list.push(this.cloneItem(src));
-            } else list.length = n + 1;
+              while (list.length < n + base) list.push(this.cloneItem(src));
+            } else list.length = n + base;
             return { cpHit: req > cap, dup: { ...st.dup, items: list, open: list.length > st.dup.items.length ? list.length - 1 : Math.min(st.dup.open, list.length - 1) } };
-          }, () => { if (n + 1 > extra + 1) this.cpScrollNewest(); });
+          }, () => { if (n > extra) this.cpScrollNewest(); });
         };
         return {
           cpbN: extra, cpbMinusOff: extra <= 0, cpbPlusOff: extra >= cap, cpbPlusTip: extra >= cap ? 'Maximum copies reached' : 'More copies',

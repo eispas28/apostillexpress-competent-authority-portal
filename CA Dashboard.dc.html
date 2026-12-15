@@ -11679,7 +11679,7 @@ class Component extends DCLogic {
         orderType: d.qr ? 'appt' : d.type === 'Walk-In' ? 'walk' : 'mail',
         doc: { type: '', desc: '', country: '', notes: '' },
       },
-      dup: { items, open: 0, paid: { id: d.id, placed: d.modified, qr: !!d.qr, status: d.origStatus || d.status } },
+      dup: { items, open: 0, paid: { id: d.id, placed: d.modified, qr: !!d.qr, inPerson: !!d.inPerson, status: d.origStatus || d.status } },
     }));
   }
 
@@ -14310,7 +14310,8 @@ pcPrint: () => window.print(),
     const missingFor = (it) => {
       const dg = it.delivery === 'electronic' || it.delivery === 'both', pp = it.delivery !== 'electronic', m = [];
       if (blank(co.r.first) || blank(co.r.last) || blank(co.r.email)) m.push('Requestor information');
-      const qrPaper = !!(paid && paid.qr) && !dg;
+      /* In-Person paper documents (unpaid, or paid and waiting in Drop-Off) need nothing more — paper is usually ready. */
+      const qrPaper = !!(paid && (paid.qr || paid.inPerson)) && !dg;
       if (!qrPaper && !docDescDone(it.doc.type, it.doc.desc, it.doc.descOther)) m.push('Document type and description');
       if (!qrPaper && blank(it.doc.country)) m.push('Destination country');
       if (dg && !it.files.length) m.push('Documents not uploaded');

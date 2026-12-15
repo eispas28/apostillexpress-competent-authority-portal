@@ -9768,11 +9768,15 @@ class Component extends DCLogic {
      any New mixed → Pending Print → mixed active → same terminal → Printed → Completed). */
   /* Online paper (mail-in) documents wait for the physical original: the sub-order is Incomplete and so is the parent, even when other sub-orders are digital and New. */
   normPaper(o) {
-    if (!o || o.pnorm || /^Walk-In/.test(o.type || '')) return o;
+    if (!o || o.pnorm || !this.isPortalOrder(o)) return o;
     o.pnorm = true;
     (o.docs || []).forEach((k) => { if (/Paper/i.test(k.delivery || '') && (k.status || 'New') === 'New') k.status = 'Incomplete'; });
     return o;
   }
+
+  /* Orders from the Universal Portal (Online, or a portal Mail-In draft opened here) wait for mailed paper originals.
+     Orders a CA enters for Mail-In or Walk-In already have the documents in hand. */
+  isPortalOrder(o) { return !!o && (o.type === 'Online' || !!o.portal); }
 
   parentStatus(o) {
     const kids = o.docs || [];
@@ -9787,6 +9791,18 @@ class Component extends DCLogic {
        shared child status → Printed → Completed. A flag is never hidden. */
     if (some('Incomplete')) return 'Incomplete';
     if (some('Flagged')) return 'Flagged';
+    /* Mixed paper + digital, paper all processed (Pending Print / Printed):
+       digital still New → In Review; every digital Issued → Completed. */
+    {
+      const isP = (k) => /Paper/i.test(k.delivery || ''), OFF = ['Canceled', 'Rejected', 'Revoked & Canceled'], DONE_P = ['Pending Print', 'Printed'];
+      const pk = kids.filter(isP), dk = kids.filter((k) => !isP(k));
+      /* Mail-In / Online paper still being worked (received or processing started, not yet processed) keeps the order Incomplete. */
+      if (this.isPortalOrder(o) && pk.some((k) => ['In Process', 'Approved'].indexOf(k.status) >= 0)) return 'Incomplete';
+      if (pk.length && dk.length && pk.every((k) => DONE_P.concat(OFF).indexOf(k.status) >= 0) && pk.some((k) => DONE_P.indexOf(k.status) >= 0)) {
+        if (dk.some((k) => k.status === 'New')) return 'In Review';
+        if (dk.every((k) => ['Issued'].concat(OFF).indexOf(k.status) >= 0) && dk.some((k) => k.status === 'Issued')) return 'Completed';
+      }
+    }
     if (all('New')) return 'New';
     if (all('In Process')) return 'In Process';
     if (some('New') || some('Approved') || some('Revoked')) return 'In Process';
@@ -9888,9 +9904,27 @@ class Component extends DCLogic {
         modified: new Date(now - (i * 7 + 2) * 36e5).toISOString(), by: 'E. Rodriguez',
         status: 'Draft', step: 'info', bucket: 'Paid', qr: true, payment: null,
         apptAck: true, docMethod: p[4], est: +((digital ? 74.95 : 89.95) * names.length).toFixed(2), purgeDays: 90,
-        docs: names.map((n, k) => ({ id: id + '_' + String(k + 1).padStart(4, '0'), name: n, delivery: digital ? 'Electronic Delivery (e-Apostille)' : 'Traditional Delivery (Paper)', service: 'Same-Day', request: 'Regular Documents', status: 'Draft' })),
+        docs: names.map((n, k) => ({ id: id + '_' + String(k + 1).padStart(4, '0'), name: n, delivery: digital ? 'Electronic Delivery (e-Apostille)' : 'Traditional Delivery (Paper)', service: 'Same-Day', request: 'Regular Documents', status: 'Incomplete' })),
       };
-    }).concat(this.seedMixedDrafts());
+    }).concat(this.seedMixedFormatDrafts(), this.seedMixedDrafts());
+  }
+
+  /* In-Person orders that mix paper and digital (e-Apostille) documents. */
+  seedMixedFormatDrafts() {
+    const now = Date.now();
+    const E = 'Electronic Delivery (e-Apostille)', P = 'Traditional Delivery (Paper)';
+    const M = [
+      ['#1788451-601911', 'Priya Raman', '\u2014', 'priya.raman@gmail.com', 5, [['Birth Certificate', E], ['Marriage Certificate', P], ['Diploma', E]]],
+      ['#1788451-601912', 'Jonathan Price', 'Atlas Document Services', 'j.price@atlasdocs.com', 9, [['Power of Attorney', P], ['Articles of Incorporation', E], ['Transcript', P], ['Background Check', E]]],
+      ['#1788451-601913', 'Sofia Alvarez', 'Harbor Adoption Alliance', 's.alvarez@harboraa.org', 14, [['Death Certificate', E], ['Birth Certificate', P]]],
+    ];
+    return M.map(([id, who, org, email, hrs, docs]) => ({
+      id, requestor: who, org, email, type: 'Walk-In', service: 'Same-Day',
+      modified: new Date(now - hrs * 36e5).toISOString(), by: 'E. Rodriguez',
+      status: 'Draft', step: 'info', bucket: 'Paid', qr: true, payment: null,
+      apptAck: true, docMethod: 'originals', est: +docs.reduce((t, d) => t + (d[1] === P ? 89.95 : 74.95), 0).toFixed(2), purgeDays: 90,
+      docs: docs.map((d, k) => ({ id: id + '_' + String(k + 1).padStart(4, '0'), name: d[0], delivery: d[1], service: 'Same-Day', request: 'Regular Documents', status: 'Incomplete' })),
+    }));
   }
 
   /* Mixed Walk-In (Appointment) order: some documents paid online, the rest due at the appointment. */
@@ -9906,7 +9940,7 @@ class Component extends DCLogic {
       id, requestor: 'Marisol Duarte', org: '\u2014', email: 'marisol.duarte@gmail.com', type: 'Walk-In', service: 'Same-Day',
       modified: new Date(now - 3 * 36e5).toISOString(), by: 'E. Rodriguez', status: 'Draft', step: 'info', bucket: 'Paid', qr: true, mix: true,
       payment: null, apptAck: true, docMethod: 'originals', est: +D.reduce((t, d) => t + d[3], 0).toFixed(2), purgeDays: 90,
-      docs: D.map((d, k) => ({ id: id + '_' + String(k + 1).padStart(4, '0'), name: d[0], delivery: d[4], service: 'Same-Day', request: 'Regular Documents', status: 'Draft', ful: d[1], paidOnline: d[2], fee: d[3] })),
+      docs: D.map((d, k) => ({ id: id + '_' + String(k + 1).padStart(4, '0'), name: d[0], delivery: d[4], service: 'Same-Day', request: 'Regular Documents', status: 'Incomplete', ful: d[1], paidOnline: d[2], fee: d[3] })),
     }];
   }
 
@@ -10386,7 +10420,7 @@ class Component extends DCLogic {
     if ((this.state.orders || []).some((o) => o.id === d.id)) { fn(d.id); return; }
     const at = d.modified || new Date().toISOString(), parts = String(d.requestor || '').split(' ');
     const order = {
-      id: d.id, requestor: d.requestor, email: d.email, org: d.org === '\u2014' ? '' : d.org, type: 'Mail-In', service: d.service || 'Same-Day',
+      id: d.id, portal: true, requestor: d.requestor, email: d.email, org: d.org === '\u2014' ? '' : d.org, type: 'Mail-In', service: d.service || 'Same-Day',
       submitted: at, processor: d.by || '', status: 'Incomplete', total: 0,
       fees: { state: 0, ax: 0, service: 0, discounts: 0 }, payment: { method: 'check', at }, refunds: [],
       docs: (d.docs || []).map((k) => ({ ...k, sub: k.id, docType: k.name, status: /Paper/i.test(k.delivery || '') ? 'Incomplete' : 'New', mailIn: false })),
@@ -10402,7 +10436,7 @@ class Component extends DCLogic {
     if (exists) { go(d.id); return; }
     const at = d.modified || new Date().toISOString(), parts = String(d.requestor || '').split(' ');
     const order = {
-      id: d.id, requestor: d.requestor, email: d.email, org: d.org === '—' ? '' : d.org, type: 'Mail-In', service: d.service || 'Same-Day',
+      id: d.id, portal: true, requestor: d.requestor, email: d.email, org: d.org === '—' ? '' : d.org, type: 'Mail-In', service: d.service || 'Same-Day',
       submitted: at, processor: d.by || '', status: 'Incomplete', total: 0,
       fees: { state: 0, ax: 0, service: 0, discounts: 0 }, payment: { method: 'check', at }, refunds: [],
       docs: (d.docs || []).map((k) => ({ ...k, sub: k.id, docType: k.name, status: /Paper/i.test(k.delivery || '') ? 'Incomplete' : 'New', mailIn: false })),
@@ -11281,12 +11315,12 @@ class Component extends DCLogic {
   /* ── Single source of truth for statuses ─────────────────────────────── */
   STATUS_COLOR = {
     Draft: 'gray', 'Paid Draft': 'gray', Incomplete: 'gray', 
-    New: 'info', 'In Process': 'warning', Flagged: 'danger', Approved: 'brand',
+    New: 'info', 'In Review': 'warning', 'In Process': 'warning', Flagged: 'danger', Approved: 'brand',
     'Pending Print': 'warning', Issued: 'success', Printed: 'success', Completed: 'success',
     Rejected: 'danger', Canceled: 'danger', Revoked: 'danger', 'Revoked & Canceled': 'danger',
     Refunded: 'success', 'Partially Refunded': 'warning',
   };
-  STATUS_ACTIVE = ['Incomplete', 'New', 'In Process', 'Flagged', 'Approved', 'Pending Print'];
+  STATUS_ACTIVE = ['Incomplete', 'New', 'In Review', 'In Process', 'Flagged', 'Approved', 'Pending Print'];
   STATUS_TERMINAL = ['Issued', 'Printed', 'Canceled', 'Rejected', 'Revoked', 'Revoked & Canceled', 'Completed'];
   STATUS_TRANSITIONS = {
     Draft: ['New'], 'Paid Draft': ['New', 'Canceled'],
@@ -12923,8 +12957,20 @@ class Component extends DCLogic {
     const draftSub = 'Saved';
     const holdSub = om.holdSub || 'Paid';
     const isMailD = (d) => d.bucket === 'Mail-In';
-    const holdAll = drafts.filter((d) => d.bucket === 'Paid' && !d.qr && !isMailD(d)).map((d) => ({ ...d, type: d.type === 'Walk-In' ? 'Walk-In' : 'Mail-In', when: d.modified, person: d.by, status: 'Incomplete' }));
-    const holdAwait = drafts.filter(isMailD).map((d) => ({ ...d, when: d.modified, person: d.by, status: 'Incomplete' }));
+    const holdAll = drafts.filter((d) => d.bucket === 'Paid' && !d.qr && !d.mailSkip && !isMailD(d)).map((d) => ({ ...d, type: /^Walk-In/.test(d.type || '') ? 'Walk-In' : 'Mail-In', when: d.modified, person: d.by, status: 'Incomplete' }));
+    const PAPER_DONE = ['Pending Print', 'Printed', 'Canceled', 'Rejected', 'Revoked & Canceled'];
+    const mailInLive = (o) => {
+      const ks = o.docs || [], pk = ks.filter((k) => /Paper/i.test(k.delivery || '')), dk = ks.filter((k) => !/Paper/i.test(k.delivery || ''));
+      if (!pk.length || ['Canceled', 'Rejected', 'Revoked & Canceled'].indexOf(o.status) >= 0) return false;
+      if (pk.some((k) => PAPER_DONE.indexOf(k.status || 'Incomplete') < 0)) return true;
+      return !dk.length && pk.some((k) => ['Pending Print', 'Printed'].indexOf(k.status) >= 0);
+    };
+    const ordById = {}; (s.orders || []).forEach((o) => { ordById[o.id] = o; });
+    const holdAwait = drafts.filter(isMailD).filter((d) => !ordById[d.id] || mailInLive(ordById[d.id]))
+      .map((d) => ({ ...d, when: d.modified, person: d.by, status: ordById[d.id] ? ordById[d.id].status : 'Incomplete' }))
+      .concat(drafts.filter((d) => d.bucket === 'Paid' && d.mailSkip).map((d) => ({ ...d, type: 'Mail-In', when: d.modified, person: d.by, status: 'Incomplete' })))
+      .concat((s.orders || []).filter((o) => this.isPortalOrder(o) && !drafts.some((d) => isMailD(d) && d.id === o.id) && mailInLive(o))
+        .map((o) => ({ ...o, bucket: 'Mail-In', modified: o.submitted, by: o.processor, when: o.submitted, person: o.processor })));
 
     const holdQr = drafts.filter((d) => d.qr).map((d) => ({ ...d, origStatus: d.status, status: 'Incomplete', when: d.modified, person: d.by }));
     let base, cfg;
@@ -12933,7 +12979,7 @@ class Component extends DCLogic {
       base = inP ? holdQr : holdSub === 'Awaiting Documents' ? holdAwait : holdAll;
       cfg = {
         idLabel: 'Order ID', dateLabel: 'Submitted', personLabel: 'Processor',
-        noun: 'order', nouns: 'orders', Nouns: 'Orders', statuses: inP ? ['Incomplete'] : holdSub === 'Awaiting Documents' ? ['Incomplete', 'New'] : ['Incomplete'],
+        noun: 'order', nouns: 'orders', Nouns: 'Orders', statuses: inP ? ['Incomplete'] : holdSub === 'Awaiting Documents' ? ['Incomplete', 'New', 'Pending Print', 'Printed'] : ['Incomplete'],
         placeholder: 'Search order #, requester, document, email, organization…',
         emptyTitle: inP ? 'No in-person orders match your filters' : holdSub === 'Awaiting Documents' ? 'No orders awaiting documents match your filters' : 'No paid orders on hold match your filters',
         emptyBody: inP ? 'In-Person orders waiting for the customer’s appointment appear here.' : holdSub === 'Awaiting Documents' ? 'Paid Universal Portal orders that need physical documents appear here.' : 'Paid orders created with Skip to Payment that still have required fields missing appear here.',
@@ -12964,7 +13010,7 @@ class Component extends DCLogic {
         emptyBody: 'Paper apostilles issued with “Issue and Print Later” appear here until they are printed.',
       };
     } else {
-      base = (s.orders || []).filter((o) => o.status !== 'Incomplete' && o.status !== 'Draft').concat((s.drafts || []).filter((d) => this.mixedOnline(d) && !(s.orders || []).some((o) => o.id === d.id)).map((d) => this.asNewOrder(d))).map((o) => ({ ...o, status: !o.entered && (o.type === 'Online' || o.bucket === 'Mail-In') && (o.docs || []).some((k) => /Paper/i.test(k.delivery || '')) && TERMINAL.indexOf(o.status) < 0 ? 'Incomplete' : o.status, when: o.submitted || o.placed || o.modified || o.canceledAt, person: o.processor }));
+      base = (s.orders || []).filter((o) => o.status !== 'Draft' && (o.status !== 'Incomplete' || (o.docs || []).some((k) => !/Paper/i.test(k.delivery || '') && (k.status || 'New') === 'New'))).concat((s.drafts || []).filter((d) => this.mixedOnline(d) && !(s.orders || []).some((o) => o.id === d.id)).map((d) => this.asNewOrder(d))).map((o) => ({ ...o, status: !o.entered && (o.type === 'Online' || o.bucket === 'Mail-In') && (o.docs || []).some((k) => /Paper/i.test(k.delivery || '') && ['Pending Print', 'Printed', 'Canceled', 'Rejected', 'Revoked & Canceled'].indexOf(k.status) < 0) && TERMINAL.indexOf(o.status) < 0 ? 'Incomplete' : o.status, when: o.submitted || o.placed || o.modified || o.canceledAt, person: o.processor }));
       cfg = {
         idLabel: 'Order ID', dateLabel: 'Submitted', personLabel: 'Processor',
         noun: 'order', nouns: 'orders', Nouns: 'Orders', statuses: ORDER_STATUS,
@@ -12990,8 +13036,10 @@ class Component extends DCLogic {
     if (tab === 'orders') {
       const rushPick = V.rush || 'All Rush';
       const hit = (label, o) => label === 'All Orders' ? true
-        : label === 'New' ? o.status === 'New'
-        : label === 'In Review' ? ['Flagged', 'In Process'].indexOf(o.status) >= 0
+        /* New: any digital child order still New (mixed orders show here and on Pending › Mail-In). */
+        : label === 'New' ? (TERMINAL.indexOf(o.status) < 0 && o.status !== 'Canceled' && ((o.docs || []).length ? (o.docs || []).some((k) => !/Paper/i.test(k.delivery || '') && (k.status || 'New') === 'New') : o.status === 'New'))
+        : label === 'In Review' ? ['Flagged', 'In Process', 'In Review'].indexOf(o.status) >= 0
+        : label === 'Completed' ? (TERMINAL.indexOf(o.status) >= 0 || o.status === 'Pending Print')
         : label === 'Rush' ? (ACTIVE.indexOf(o.status) >= 0 && RUSH.indexOf(o.service) >= 0
             && (rushPick === 'All Rush' || o.service === rushPick))
         : TERMINAL.indexOf(o.status) >= 0;
@@ -13272,7 +13320,7 @@ class Component extends DCLogic {
     const TERMINAL_CHILD = ['Issued', 'Printed', 'Canceled', 'Rejected', 'Revoked', 'Revoked & Canceled'];
     const hasActiveChild = (o) => (o.docs || []).some((k) => TERMINAL_CHILD.indexOf(k.status) < 0);
     const REFUNDABLE = ['New', 'In Process', 'Flagged', 'Approved', 'Issued', 'Pending Print', 'Printed'];
-    const CANCELLABLE = ['New', 'In Process', 'Flagged', 'Approved', 'Incomplete'];
+    const CANCELLABLE = ['New', 'In Review', 'In Process', 'Flagged', 'Approved', 'Incomplete'];
     const BULKABLE = ['New', 'In Process', 'Flagged', 'Approved'];
     const item = (label, tip, icon, run, danger) => ({
       label, tip, icon, color: danger ? '#B42318' : '#212529', run,
@@ -13399,6 +13447,34 @@ class Component extends DCLogic {
         /* A handheld scanner types the AX Order Number (the QR value); an exact match opens that order. */
         const hit = dg.length >= 10 && /^[#\d-]+$/.test(raw) && (s.orders || []).concat(s.drafts || []).filter((o) => String(o.id).replace(/\D/g, '') === dg)[0];
         if (hit) { patch({ q: '', page: 1, sugOpen: false }); if (hit.qr) this.openPaidDraft(hit); else if ((s.drafts || []).indexOf(hit) >= 0) { patch({ q: raw, page: 1 }); } else this.openOverview(hit.id); return; }
+        /* Search follows the order: if nothing in this tab matches, jump to the tab (and order-type sub-tab) that has it, carrying the search along. */
+        const qq = raw.toLowerCase();
+        if (qq.length >= 2) {
+          const hay = (o) => [o.id, o.requestor, o.org, o.email, o.type, o.service].concat((o.docs || []).map((d) => [d.name, d.id].join(' '))).filter(Boolean).join(' ').toLowerCase();
+          const has = (list) => list.some((o) => hay(o).indexOf(qq) >= 0);
+          const ordersList = (s.orders || []).filter((o) => o.status !== 'Draft');
+          const savedDrafts = drafts.filter((d) => !d.qr && (d.bucket || 'Saved') === 'Saved');
+          const spots = [
+            { tab: 'orders', list: ordersList },
+            { tab: 'hold', sub: 'Paid', list: holdAll },
+            { tab: 'hold', sub: 'Awaiting Documents', list: holdAwait },
+            { tab: 'hold', sub: 'In-Person', list: holdQr },
+            { tab: 'drafts', list: savedDrafts },
+          ];
+          const here = spots.filter((x) => x.tab === tab && (tab !== 'hold' || x.sub === holdSub))[0];
+          if (!(here && has(here.list)) && tab !== 'queue') {
+            const go = spots.filter((x) => has(x.list))[0];
+            if (go) {
+              const v = e.target.value;
+              this.setState((st) => {
+                const vs = st.om.views || {};
+                const dest = { ...(vs[go.tab] || {}), q: v, page: 1, sugOpen: false, ...(go.tab === 'orders' ? { sum: 'All Orders' } : {}) };
+                return { om: { ...st.om, tab: go.tab, ...(go.sub ? { holdSub: go.sub } : {}), views: { ...vs, [tab]: { ...(vs[tab] || {}), q: '' }, [go.tab]: dest } } };
+              });
+              return;
+            }
+          }
+        }
         patch({ q: e.target.value, page: 1, sugOpen: String(e.target.value).trim().length >= 3 });
       },
       omSugOpen: !!V.sugOpen && String(V.q || '').trim().length >= 3
@@ -13659,13 +13735,19 @@ class Component extends DCLogic {
       const method = bypass || total === 0 ? 'none' : pm === 'card' ? cardTab : pm === 'cash' ? cashTab : 'reader';
       const orderNo = p.qrOrder || '#' + String(Date.now()).slice(-7) + '-' + String(Math.floor(Math.random() * 900000) + 100000);
       const payMethod = statePaid ? 'state' : noBill ? 'company' : total === 0 ? 'nobill' : pm === 'card' ? cardTab : pm === 'cash' ? cashTab : 'reader';
-      if ((items.some((x) => x.copied) && !p.qrOrder) || (p.qrOrder && !p.qrReady)) {
+      /* Skip to Payment: digital child orders still need their upload, so a Walk-In with any digital child goes to
+         Pending › Drop-Off and a Mail-In with any digital child to Pending › Mail-In (Incomplete). Paper-only goes to Orders › New. */
+      const skipped = (co.aps || []).length > 0 && !p.qrOrder;
+      const skipDigital = skipped && items.some((x) => x.delivery !== 'paper');
+      const skipMail = skipDigital && co.orderType !== 'walk' && co.orderType !== 'appt';
+      if ((items.some((x) => x.copied) && !p.qrOrder) || (p.qrOrder && !p.qrReady) || skipDigital) {
         const dd = (this.state.dup && this.state.dup.items) || [], rr = co.r || {};
         const draft = {
           id: orderNo, requestor: (String(rr.first || '') + ' ' + String(rr.last || '')).trim() || 'Unnamed requestor', org: rr.org || '\u2014', email: rr.email || '\u2014',
-          type: co.orderType === 'walk' ? 'Walk-In' : co.orderType === 'appt' ? 'Walk-In (Appointment)' : 'Mail-In', service: (items[0] && items[0].service) || 'Same-Day', modified: now.toISOString(), by: 'You', status: 'Incomplete', step: 'pay', bucket: 'Paid',
-          payment: { method: payMethod },
-          dupItems: dd.map((x) => ({ ...x, files: (x.files || []).slice(), doc: { ...x.doc } })),
+          /* A paid In-Person order that moves to Pending › Drop-Off defaults to Order Type Walk-In. */
+          type: p.qrOrder || co.orderType === 'walk' || co.orderType === 'appt' ? 'Walk-In' : 'Mail-In', service: (items[0] && items[0].service) || 'Same-Day', modified: now.toISOString(), by: 'You', status: 'Incomplete', step: 'pay', bucket: 'Paid',
+          payment: { method: payMethod }, mailSkip: skipMail || undefined,
+          dupItems: dd.length ? dd.map((x) => ({ ...x, files: (x.files || []).slice(), doc: { ...x.doc } })) : undefined,
           coSnap: { r: { ...co.r }, c: { ...co.c }, rAddr: { ...co.rAddr }, cAddr: { ...co.cAddr }, mail: { ...co.mail }, recs: (co.recs || []).map((x) => ({ ...x })) },
           docs: items.map((it) => ({ id: it.id, name: it.desc || it.doc || 'Document', delivery: it.delivery === 'electronic' ? 'Electronic Delivery (e-Apostille)' : 'Traditional Delivery (Paper)', service: it.service, request: it.request, status: 'Incomplete' })),
         };
@@ -14973,8 +15055,8 @@ pcPrint: () => window.print(),
       eoiBulkCount: apCount + ' apostilles',
       eoiPersonFields: personFields,
       eoiOrderType: d.orderType,
-      /* In-Person (QR) orders: Order Type isn't shown on Requestor Info. */
-      eoiShowOrderType: tab === 'req' && !(s.dup && s.dup.paid && s.dup.paid.qr),
+      /* In-Person (QR) and Drop-Off (paid draft) orders: Order Type isn't shown on Requestor Info. */
+      eoiShowOrderType: tab === 'req' && !(s.dup && s.dup.paid && (s.dup.paid.qr || !s.dup.paid.mailSkip)),
       eoiTypeMail: d.orderType === 'mail',
       eoiTypeWalk: d.orderType === 'walk' || d.orderType === 'appt', eoiTypeAppt: d.orderType === 'appt',
       eoiPickMail: () => this.eoiPut('orderType', 'mail'),

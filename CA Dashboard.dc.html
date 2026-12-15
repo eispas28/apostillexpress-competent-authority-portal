@@ -7202,7 +7202,7 @@ class Component extends DCLogic {
   }
   /* In-person orders that were checked out complete belong under New, not Drop-Off (one-time clean-up of earlier saves). */
   migrateInPerson() {
-    const bad = (d) => d.bucket === 'Paid' && !d.qr && !d.mix && d.type === 'Walk-In (Appointment)' && d.step === 'pay';
+    const bad = (d) => d.bucket === 'Paid' && !d.qr && !d.mix && !d.inPerson && d.type === 'Walk-In (Appointment)' && d.step === 'pay';
     if (!(this.state.drafts || []).some(bad)) return;
     const now = Date.now();
     this.setState((st) => {
@@ -12957,7 +12957,7 @@ class Component extends DCLogic {
     const draftSub = 'Saved';
     const holdSub = om.holdSub || 'Paid';
     const isMailD = (d) => d.bucket === 'Mail-In';
-    const holdAll = drafts.filter((d) => d.bucket === 'Paid' && !d.qr && !d.mailSkip && !isMailD(d)).map((d) => ({ ...d, type: /^Walk-In/.test(d.type || '') ? 'Walk-In' : 'Mail-In', when: d.modified, person: d.by, status: 'Incomplete' }));
+    const holdAll = drafts.filter((d) => d.bucket === 'Paid' && !d.qr && !d.mailSkip && !isMailD(d)).map((d) => ({ ...d, type: d.inPerson ? 'Walk-In (Appointment)' : /^Walk-In/.test(d.type || '') ? 'Walk-In' : 'Mail-In', when: d.modified, person: d.by, status: 'Incomplete' }));
     const PAPER_DONE = ['Pending Print', 'Printed', 'Canceled', 'Rejected', 'Revoked & Canceled'];
     const mailInLive = (o) => {
       const ks = o.docs || [], pk = ks.filter((k) => /Paper/i.test(k.delivery || '')), dk = ks.filter((k) => !/Paper/i.test(k.delivery || ''));
@@ -13037,7 +13037,9 @@ class Component extends DCLogic {
       const rushPick = V.rush || 'All Rush';
       const hit = (label, o) => label === 'All Orders' ? true
         /* New: any digital child order still New (mixed orders show here and on Pending › Mail-In). */
-        : label === 'New' ? (TERMINAL.indexOf(o.status) < 0 && o.status !== 'Canceled' && ((o.docs || []).length ? (o.docs || []).some((k) => !/Paper/i.test(k.delivery || '') && (k.status || 'New') === 'New') : o.status === 'New'))
+        : label === 'New' ? (TERMINAL.indexOf(o.status) < 0 && o.status !== 'Canceled' && ((o.docs || []).length ? ((o.docs || []).some((k) => !/Paper/i.test(k.delivery || '') && (k.status || 'New') === 'New')
+            /* Paid In-Person orders with only paper documents go straight to New. */
+            || (o.type === 'Walk-In (Appointment)' && o.status === 'New' && (o.docs || []).every((k) => /Paper/i.test(k.delivery || '')))) : o.status === 'New'))
         : label === 'In Review' ? ['Flagged', 'In Process', 'In Review'].indexOf(o.status) >= 0
         : label === 'Completed' ? (TERMINAL.indexOf(o.status) >= 0 || o.status === 'Pending Print')
         : label === 'Rush' ? (ACTIVE.indexOf(o.status) >= 0 && RUSH.indexOf(o.service) >= 0
@@ -13744,15 +13746,15 @@ class Component extends DCLogic {
         const dd = (this.state.dup && this.state.dup.items) || [], rr = co.r || {};
         const draft = {
           id: orderNo, requestor: (String(rr.first || '') + ' ' + String(rr.last || '')).trim() || 'Unnamed requestor', org: rr.org || '\u2014', email: rr.email || '\u2014',
-          /* A paid In-Person order that moves to Pending › Drop-Off defaults to Order Type Walk-In. */
-          type: p.qrOrder || co.orderType === 'walk' || co.orderType === 'appt' ? 'Walk-In' : 'Mail-In', service: (items[0] && items[0].service) || 'Same-Day', modified: now.toISOString(), by: 'You', status: 'Incomplete', step: 'pay', bucket: 'Paid',
+          /* A paid In-Person order with digital documents still to upload moves to Pending › Drop-Off (Incomplete) and keeps Order Type In-Person. */
+          type: p.qrOrder ? 'Walk-In (Appointment)' : co.orderType === 'walk' || co.orderType === 'appt' ? 'Walk-In' : 'Mail-In', inPerson: p.qrOrder ? true : undefined, service: (items[0] && items[0].service) || 'Same-Day', modified: now.toISOString(), by: 'You', status: 'Incomplete', step: 'pay', bucket: 'Paid',
           payment: { method: payMethod }, mailSkip: skipMail || undefined,
           dupItems: dd.length ? dd.map((x) => ({ ...x, files: (x.files || []).slice(), doc: { ...x.doc } })) : undefined,
           coSnap: { r: { ...co.r }, c: { ...co.c }, rAddr: { ...co.rAddr }, cAddr: { ...co.cAddr }, mail: { ...co.mail }, recs: (co.recs || []).map((x) => ({ ...x })) },
           docs: items.map((it) => ({ id: it.id, name: it.desc || it.doc || 'Document', delivery: it.delivery === 'electronic' ? 'Electronic Delivery (e-Apostille)' : 'Traditional Delivery (Paper)', service: it.service, request: it.request, status: 'Incomplete' })),
         };
         this.setState((st) => ({ drafts: [draft].concat(st.drafts || []) }));
-      } else this.recordOrder(co, items, { orderNo, total, zeroDue: bypass || total === 0, method: payMethod, promo: p.promo || '' });
+      } else this.recordOrder(p.qrOrder ? { ...co, orderType: 'appt' } : co, items, { orderNo, total, zeroDue: bypass || total === 0, method: payMethod, promo: p.promo || '' });
       if (p.qrOrder) this.setState((st) => ({ drafts: (st.drafts || []).filter((x) => x.id !== p.qrOrder || !x.qr) }));
       setPay({
         stage: 'confirm',
@@ -14673,7 +14675,7 @@ pcPrint: () => window.print(),
           file: it.file || (it.files || [])[0] || null, country: it.doc.country,
         }));
         const pay0 = draft.payment || {};
-        const order = this.recordOrder(co, recItems, {
+        const order = this.recordOrder(draft.inPerson ? { ...co, orderType: 'appt' } : co, recItems, {
           orderNo: id, total: pay0.collected, method: pay0.method || (draft.type === 'Walk-In' ? 'cash' : 'card'),
           promo: pay0.promo || '', paidAt: pay0.paidAt || draft.modified,
           history: (draft.history || []).concat([{ type: 'finalized', text: 'Paid draft completed', by: 'E. Rodriguez', at: new Date().toISOString() }]),
@@ -14733,7 +14735,7 @@ pcPrint: () => window.print(),
       },
       dupCheckout: () => {
         if (!allReady && !copy && !this.streamOn() && !(paid && paid.qr)) { this.flash('Upload the missing documents before checking out.', 'Cannot check out yet'); return; }
-        this.setState((st) => ({ pay: { ...st.pay, qrOrder: paid && paid.qr ? paid.id : '', qrReady: missingCount === 0 && !items.some((x) => (x.delivery === 'electronic' || x.delivery === 'both') && !(x.files || []).length), stage: 'pay', carried: null, items: this.mergeItems(st.pay.carried, this.dupPayItems((copy || this.streamOn()) ? st.dup.items.map((x) => ({ ...x, _copy: true })) : st.dup.items)) } }));
+        this.setState((st) => ({ pay: { ...st.pay, qrOrder: paid && paid.qr ? paid.id : '', qrReady: !(st.dup.items || []).some((x) => (x.delivery === 'electronic' || x.delivery === 'both') && !(x.files || []).length), stage: 'pay', carried: null, items: this.mergeItems(st.pay.carried, this.dupPayItems((copy || this.streamOn()) ? st.dup.items.map((x) => ({ ...x, _copy: true })) : st.dup.items)) } }));
       },
       dupGoOrders: () => this.setState((st) => ({ pay: { ...st.pay, stage: 'info' }, dup: null, screen: 'orders' })),
       dupCancel: () => this.askCancelOrder(() => this.setState((st) => ({ pay: { ...st.pay, stage: 'info' }, dup: null }))),

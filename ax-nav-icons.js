@@ -15,6 +15,18 @@
   };
   var cache = {};
   window.axNavIcon = function (name) {
+    /* Signature Administration: pen-and-signature line glyph (stroke artwork, 20px box). */
+    if (name === 'pen' && window.React) {
+      if (!cache.pen) cache.pen = window.React.createElement('svg', { width: 20, height: 20, viewBox: '0 0 20 20', fill: 'none', stroke: 'currentColor', 'aria-hidden': 'true', focusable: 'false', style: { display: 'block' } },
+        window.React.createElement('path', { d: 'M17.5 15L16.6666 15.9117C16.2245 16.3951 15.6251 16.6667 15.0001 16.6667C14.3751 16.6667 13.7757 16.3951 13.3337 15.9117C12.891 15.4293 12.2916 15.1584 11.6668 15.1584C11.042 15.1584 10.4426 15.4293 9.99998 15.9117M2.5 16.6667H3.89545C4.3031 16.6667 4.50693 16.6667 4.69874 16.6206C4.8688 16.5798 5.03138 16.5125 5.1805 16.4211C5.34869 16.318 5.49282 16.1739 5.78107 15.8856L16.25 5.41669C16.9404 4.72634 16.9404 3.60705 16.25 2.91669C15.5597 2.22634 14.4404 2.22634 13.75 2.91669L3.28105 13.3856C2.9928 13.6739 2.84867 13.818 2.7456 13.9862C2.65422 14.1353 2.58688 14.2979 2.54605 14.468C2.5 14.6598 2.5 14.8636 2.5 15.2713V16.6667Z', strokeWidth: 1.39167, strokeLinecap: 'round', strokeLinejoin: 'round' }));
+      return cache.pen;
+    }
+    /* Agency Orders for QII: inbox tray (stroke artwork, 20px box, same style as the pen glyph). */
+    if (name === 'qii-inbox' && window.React) {
+      if (!cache.qii) cache.qii = window.React.createElement('svg', { width: 20, height: 20, viewBox: '0 0 20 20', fill: 'none', stroke: 'currentColor', 'aria-hidden': 'true', focusable: 'false', style: { display: 'block' } },
+        window.React.createElement('path', { d: 'M2.5 11.25H6.25L7.5 13.75H12.5L13.75 11.25H17.5M5.2 4.17H14.8C15.18 4.17 15.5 4.42 15.6 4.79L17.5 11.25V15C17.5 15.92 16.75 16.67 15.83 16.67H4.17C3.25 16.67 2.5 15.92 2.5 15V11.25L4.4 4.79C4.5 4.42 4.82 4.17 5.2 4.17Z', strokeWidth: 1.39167, strokeLinecap: 'round', strokeLinejoin: 'round' }));
+      return cache.qii;
+    }
     var paths = P[name];
     if (!paths || !window.React) return name;
     if (cache[name]) return cache[name];

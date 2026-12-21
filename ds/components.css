@@ -1,3 +1,4 @@
+
 /* ApostilleXpress — component interaction states.
    Components render their base look via inline styles (so they work even
    without this file); this layer adds hover/active/focus polish keyed to
@@ -6,14 +7,16 @@
 /* ---- Buttons ----------------------------------------------------- */
 .ax-btn { -webkit-tap-highlight-color: transparent; }
 .ax-btn:active { transform: translateY(0.5px); }
-.ax-btn:focus-visible { outline: none; box-shadow: var(--ax-ring) !important; }
+/* Button focus (Buttons.fig): 2px white gap + 2px #087990 ring, kept on top of the button's own shadows.
+   The React Button draws it in its box-shadow; this outline covers plain .ax-btn markup. */
+.ax-btn:focus-visible { outline: 2px solid var(--ax-cyan-700); outline-offset: 2px; }
 
-.ax-btn--primary:hover:not(:disabled) { background: var(--ax-teal-700) !important; border-color: var(--ax-teal-700) !important; }
+.ax-btn--primary:hover:not(:disabled) { background: #083D41 !important; border-color: #083D41 !important; }
 .ax-btn--danger:hover:not(:disabled) { background: var(--ax-danger-700) !important; border-color: var(--ax-danger-700) !important; }
-.ax-btn--secondary:hover:not(:disabled) { background: var(--ax-gray-50) !important; border-color: #848B92 !important; }
+.ax-btn--secondary:hover:not(:disabled) { background: #F2F2F2 !important; border-color: var(--ax-border-button) !important; }
 .ax-btn--outline:hover:not(:disabled) { background: var(--ax-teal-50) !important; }
-.ax-btn--tertiary:hover:not(:disabled) { background: var(--ax-gray-100) !important; color: var(--ax-text-primary) !important; }
-.ax-btn--link:hover:not(:disabled) { color: var(--ax-teal-700) !important; }
+.ax-btn--tertiary:hover:not(:disabled) { background: #F2F2F2 !important; color: #343A40 !important; }
+.ax-btn--link:hover:not(:disabled) { color: #064B50 !important; }
 
 /* ---- Inputs ------------------------------------------------------ */
 .ax-input:focus, .ax-textarea:focus, .ax-select:focus,
@@ -22,11 +25,11 @@
   border-color: var(--ax-focus-control) !important;
   box-shadow: var(--ax-focus-ring-control) !important;
 }
-/* invalid: #F1AEB5 at rest, #F04438 on focus */
+/* invalid: --ax-border-error (#DC3545) border at rest and on focus, + red focus ring */
 .ax-input.ax-invalid:focus, .ax-textarea.ax-invalid:focus, .ax-select.ax-invalid:focus,
 .ax-input-wrap.ax-invalid:focus-within {
-  border-color: #F04438 !important;
-  box-shadow: 0 0 0 4px rgba(240, 68, 56, 0.25) !important;
+  border-color: var(--ax-border-error) !important;
+  box-shadow: var(--ax-ring-error) !important;
 }
 /* the inner <input> of an adorned field is borderless — the wrapper owns the ring */
 .ax-input-wrap .ax-input:focus, .ax-input-wrap .ax-input.ax-invalid:focus {
@@ -34,12 +37,16 @@
   box-shadow: none !important;
 }
 .ax-input, .ax-textarea, .ax-select, .ax-input-wrap { transition: border-color .12s ease, box-shadow .12s ease; }
-.ax-input::placeholder, .ax-textarea::placeholder { color: var(--ax-gray-600); }
+.ax-input::placeholder, .ax-textarea::placeholder { color: var(--ax-text-placeholder); opacity: 1; }
+.ax-select:has(> option[value=""]:checked) { color: var(--ax-text-placeholder) !important; }
 
 /* ---- Interactive rows / list items ------------------------------ */
 .ax-row--hover:hover { background: var(--ax-gray-50); }
 .ax-tab:hover:not(.ax-tab--active) { color: var(--ax-text-primary); }
-.ax-page-num:hover:not(.ax-page-num--active) { background: var(--ax-gray-100); }
+.ax-page-item:hover:not(:disabled):not(.ax-page-num--active):not(.ax-page-item--ellipsis) { background: #F8F9FA !important; color: #212529 !important; }
+.ax-page-group > :first-child { border-radius: var(--ax-radius-md) 0 0 var(--ax-radius-md); }
+.ax-page-group > :last-child { border-radius: 0 var(--ax-radius-md) var(--ax-radius-md) 0; }
+.ax-page-item:focus-visible, .ax-page-size:focus-visible { position: relative; z-index: 1; outline: none; box-shadow: var(--ax-focus-ring-control); }
 .ax-dropdown-item:hover { background: var(--ax-gray-50); }
 
 /* ---- Switch / checkbox focus ------------------------------------ */
@@ -48,3 +55,43 @@
 /* ---- Links in tables/cards -------------------------------------- */
 .ax-link { color: var(--ax-text-link); cursor: pointer; }
 .ax-link:hover { color: var(--ax-teal-700); text-decoration: underline; }
+
+
+
+/* ---- Keyboard focus for components without their own focus style (WCAG 2.4.7) ---- */
+.ax-tab:focus-visible,
+.ax-carousel-dot:focus-visible,
+.ax-sidenav-item:focus-visible { outline: 2px solid var(--ax-focus-control) !important; outline-offset: 2px; }
+/* Dropdown: visible keyboard focus on the trigger and on menu items */
+.ax-dd-trigger:focus-visible { outline: 2px solid var(--ax-focus-control) !important; outline-offset: 2px; }
+.ax-dd-item:focus-visible { outline: 2px solid var(--ax-focus-control) !important; outline-offset: -2px; background: #F2F2F2 !important; }
+.ax-list-item[role="button"]:focus-visible,
+.ax-notification[role="button"]:focus-visible { outline: 2px solid var(--ax-focus-control) !important; outline-offset: -2px; }
+.ax-upload-zone:focus-visible { outline: 2px solid var(--ax-focus-control) !important; outline-offset: 2px; }
+/* Datepicker: the trigger takes the field focus (blue border + ring) on keyboard focus and while the calendar is open */
+.ax-datepicker-trigger { transition: border-color .12s ease, box-shadow .12s ease; }
+.ax-datepicker-trigger:focus-visible,
+.ax-datepicker-trigger[aria-expanded="true"] { outline: none; border-color: var(--ax-focus-control) !important; box-shadow: var(--ax-focus-ring-control) !important; }
+.ax-datepicker-nav:focus-visible { outline: none; box-shadow: var(--ax-focus-ring-control); }
+.ax-datepicker-day:focus-visible { outline: 2px solid var(--ax-focus-control) !important; outline-offset: 1px; }
+
+.ax-table-scroll:focus-visible { outline: 2px solid var(--ax-focus-control); outline-offset: -2px; }
+.ax-table tbody tr.ax-table-row--click { cursor: pointer; }
+.ax-table tbody tr.ax-table-row--click:hover > td { background: #F8F9FA; }
+.ax-table-sort { all: unset; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; border-radius: 4px; }
+.ax-table-sort:hover { color: #212529; }
+.ax-table-sort:focus-visible { outline: 2px solid var(--ax-focus-control); outline-offset: 2px; }
+.ax-table-link { all: unset; cursor: pointer; font: 600 14px/20px var(--ax-font-base); color: #495057; border-radius: 4px; }
+.ax-table-link:hover { color: #212529; text-decoration: underline; }
+.ax-table-link:focus-visible { outline: 2px solid var(--ax-focus-control); outline-offset: 2px; }
+.ax-table-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media (max-width: 767.98px) { .ax-table .ax-table-hide-mobile { display: none; } }
+
+/* Breadcrumb (Figma Breadcrumbs 1802:8995): text with chevrons */
+.ax-breadcrumb-list, .ax-breadcrumb-li { gap: 8px; }
+@media (max-width: 575.98px) { .ax-breadcrumb-list, .ax-breadcrumb-li { gap: 6px; } }
+.ax-breadcrumb-item { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 24px; margin: 0; padding: 0; border: 0; border-radius: 4px; background: transparent; font: 600 14px/normal var(--ax-font-base); color: #495057; text-decoration: none; white-space: nowrap; cursor: pointer; }
+a.ax-breadcrumb-item:hover, button.ax-breadcrumb-item:hover { color: #343A40; text-decoration: underline; }
+.ax-breadcrumb-item--current { color: #064B50; cursor: default; }
+.ax-breadcrumb-item:focus-visible { outline: none; box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #087990; }
+.ax-breadcrumb-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }

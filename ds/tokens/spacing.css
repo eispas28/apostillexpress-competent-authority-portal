@@ -29,11 +29,11 @@
   --ax-sp-5: 3rem;    /* 48px */
 
   /* Named spacing aliases */
-  --ax-gap-xs: var(--ax-space-1);
-  --ax-gap-sm: var(--ax-space-2);
-  --ax-gap-md: var(--ax-space-4);
-  --ax-gap-lg: var(--ax-space-6);
-  --ax-gap-xl: var(--ax-space-8);
+  --ax-gap-xs: 0.25rem;
+  --ax-gap-sm: 0.5rem;
+  --ax-gap-md: 1rem;
+  --ax-gap-lg: 1.5rem;
+  --ax-gap-xl: 2rem;
 
   /* Radius */
   --ax-radius-none: 0;

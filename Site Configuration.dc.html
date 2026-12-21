@@ -29,7 +29,7 @@
 html,body{margin:0;padding:0}
 body{font-family:Roboto,system-ui,sans-serif;background:#F8F9FA;color:#212529}
 a{color:#0D5257;text-decoration:none}
-a:hover{color:#005A60;text-decoration:underline}
+a:hover{color:#00B6BD;text-decoration:underline}
 @keyframes caIn{from{opacity:0;transform:translateY(0.375rem)}to{opacity:1;transform:none}}
 @keyframes caSpin{to{transform:rotate(360deg)}}
 .sc-scroll{overflow:auto}
@@ -81,11 +81,7 @@ a:hover{color:#005A60;text-decoration:underline}
     <main style="flex:1;min-width:0;width:100%;padding:{{ mainPad }};background-color:{{ mainBg }}">
       <div data-screen-label="Site Configuration" style="display:flex;flex-direction:column;gap:var(--ax-space-5);width:100%;min-width:0">
 
-        <nav aria-label="Breadcrumb" style="display:flex;align-items:center;gap:var(--ax-space-2);font-size:0.8438rem">
-          <a href="CA Dashboard.dc.html" style="font-weight:500;color:var(--ax-sea-depths)">Platform Settings</a>
-          <i class="bi bi-chevron-right" aria-hidden="true" style="font-size:0.6875rem;color:var(--ax-text-tertiary)"></i>
-          <span style="padding:var(--ax-space-0-5) var(--ax-space-2);border-radius:var(--ax-radius-sm);background:var(--ax-gray-100);font-weight:500;color:var(--ax-text-secondary)">Site Configuration</span>
-        </nav>
+        <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Breadcrumb" items="{{ bcSite }}" hint-size="auto,24px"></x-import>
 
         <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:var(--ax-space-4)">
           <div style="min-width:17.5rem">
@@ -98,11 +94,7 @@ a:hover{color:#005A60;text-decoration:underline}
         </div>
 
         <div class="sc-scroll" style="border-bottom:1px solid var(--ax-gray-200)">
-          <div role="tablist" aria-label="Site configuration sections" style="display:flex;gap:var(--ax-space-1);min-width:max-content">
-            <sc-for list="{{ sections }}" as="s" hint-placeholder-count="7">
-              <button type="button" role="tab" aria-selected="{{ s.active }}" onClick="{{ s.go }}" style="display:inline-flex;align-items:center;gap:var(--ax-space-2);padding:0.6875rem 0.875rem;border:none;border-bottom:2px solid {{ s.edge }};background:transparent;font:inherit;font-size:var(--ax-text-sm);font-weight:{{ s.weight }};color:{{ s.color }};white-space:nowrap;cursor:pointer;transition:color .12s ease,border-color .12s ease" style-hover="color:var(--ax-sea-depths)">{{ s.label }}</button>
-            </sc-for>
-          </div>
+          <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Tabs" tabs="{{ dsSecItems }}" value="{{ dsSecVal }}" onChange="{{ dsSecGo }}" variant="underline" size="md" hint-size="auto,44px"></x-import>
         </div>
 
         <sc-if value="{{ banner }}" hint-placeholder-val="{{ false }}">
@@ -117,19 +109,11 @@ a:hover{color:#005A60;text-decoration:underline}
         </sc-if>
 
         <sc-if value="{{ isUser }}" hint-placeholder-val="{{ true }}">
-          <div role="tablist" aria-label="User configuration collections" style="display:inline-flex;flex-wrap:wrap;gap:var(--ax-space-1);border-bottom:1px solid var(--ax-gray-200);align-self:flex-start">
-            <sc-for list="{{ userTabs }}" as="t" hint-placeholder-count="4">
-              <button type="button" role="tab" onClick="{{ t.go }}" aria-selected="{{ t.active }}" style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5);padding:0.625rem var(--ax-space-1);margin:0 var(--ax-space-2) -1px;border:none;border-bottom:2px solid {{ t.edge }};background:transparent;font:inherit;font-size:var(--ax-text-sm);font-weight:600;color:{{ t.color }};cursor:pointer;transition:color .12s ease,border-color .12s ease" style-hover="color:var(--ax-sea-depths)">{{ t.label }}<span style="margin-left:var(--ax-space-0-5);padding:1px 0.4375rem;border-radius:624.9375rem;background:{{ t.countBg }};font-size:var(--ax-text-xs);font-weight:500;color:{{ t.color }}">{{ t.count }}</span></button>
-            </sc-for>
-          </div>
+          <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.ButtonGroup" items="{{ dsUserItems }}" value="{{ dsUserVal }}" onChange="{{ dsUserGo }}" label="User configuration collections" size="md" hint-size="auto,40px"></x-import>
         </sc-if>
 
         <sc-if value="{{ isCertInfo }}" hint-placeholder-val="{{ false }}">
-          <div role="tablist" aria-label="Certificate profile view" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:var(--ax-space-1);padding:var(--ax-space-1);background:var(--ax-gray-100);border-radius:var(--ax-radius-lg);align-self:flex-start">
-            <sc-for list="{{ archiveTabs }}" as="t" hint-placeholder-count="2">
-              <button type="button" role="tab" onClick="{{ t.go }}" aria-selected="{{ t.active }}" style="padding:0.4375rem 0.875rem;border:none;border-radius:var(--ax-radius-md);background:{{ t.bg }};box-shadow:{{ t.shadow }};font:inherit;font-size:var(--ax-text-sm);font-weight:600;color:{{ t.color }};cursor:pointer;transition:color .12s ease,background .12s ease">{{ t.label }}</button>
-            </sc-for>
-          </div>
+          <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.ButtonGroup" items="{{ dsArchItems }}" value="{{ dsArchVal }}" onChange="{{ dsArchGo }}" label="Certificate profile view" size="md" hint-size="auto,40px"></x-import>
         </sc-if>
 
         <sc-if value="{{ showCollection }}" hint-placeholder-val="{{ true }}">
@@ -144,14 +128,13 @@ a:hover{color:#005A60;text-decoration:underline}
               </div>
               <div style="flex:1;min-width:0.75rem"></div>
               <div style="position:relative;flex:1;min-width:13.75rem;max-width:26.25rem">
-                <i class="bi bi-search" aria-hidden="true" style="position:absolute;left:0.875rem;top:50%;transform:translateY(-50%);font-size:var(--ax-text-sm);color:var(--ax-text-tertiary)"></i>
-                <input value="{{ colQuery }}" onChange="{{ setColQuery }}" placeholder="{{ colSearchHint }}" aria-label="Search {{ colTitle }}" style="width:100%;height:2.5rem;padding:0 0.875rem 0 var(--ax-space-10);font:inherit;font-size:0.9063rem;color:var(--ax-text-primary);background:#fff;border:1px solid var(--ax-border-input,#8D949B);border-radius:var(--ax-radius-md);box-shadow:0 1px 2px rgba(10,13,18,.05);outline:none" style-focus="border-color:#00B6BD;box-shadow:0 0 0 4px rgba(0,182,189,.35)">
+                <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Input" value="{{ colQuery }}" onChange="{{ setColQuery }}" placeholder="{{ colSearchHint }}" aria-label="Search {{ colTitle }}" leadingIcon="{{ iconSearchField }}" style="width:100%" hint-size="100%,44px"></x-import>
               </div>
-              <select value="{{ colStatus }}" onChange="{{ setColStatus }}" aria-label="Filter by status" style="height:2.5rem;padding:0 0.625rem;font:inherit;font-size:0.9063rem;color:var(--ax-text-primary);background:#fff;border:1px solid var(--ax-border-input,#8D949B);border-radius:var(--ax-radius-md);box-shadow:0 1px 2px rgba(10,13,18,.05);cursor:pointer">
+              <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Select" value="{{ colStatus }}" onChange="{{ setColStatus }}" aria-label="Filter by status" style="width:11rem" hint-size="100%,44px">
                 <sc-for list="{{ colStatusOpts }}" as="o" hint-placeholder-count="3">
                   <option value="{{ o }}">{{ o }}</option>
                 </sc-for>
-              </select>
+              </x-import>
               <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="primary" size="md" leading-icon="{{ iconPlus }}" onClick="{{ colCreate }}" hint-size="auto,40px">{{ colCreateLabel }}</x-import>
             </header>
 
@@ -172,7 +155,7 @@ a:hover{color:#005A60;text-decoration:underline}
                   <thead>
                     <tr>
                       <sc-if value="{{ colBulk }}" hint-placeholder-val="{{ false }}">
-                        <th class="sc-th" style="width:2.75rem"><span style="display:block;padding:0.625rem 0 0.625rem var(--ax-space-5)"><input type="checkbox" checked="{{ colAllSel }}" onChange="{{ colToggleAll }}" aria-label="Select all" style="width:1rem;height:1rem;accent-color:#0D5257;cursor:pointer"></span></th>
+                        <th class="sc-th" style="width:2.75rem"><span style="display:block;padding:0.625rem 0 0.625rem var(--ax-space-5)"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Checkbox" size="sm" checked="{{ colAllSel }}" onChange="{{ colToggleAll }}" aria-label="Select all" hint-size="16px,16px"></x-import></span></th>
                       </sc-if>
                       <sc-for list="{{ colCols }}" as="c" hint-placeholder-count="6">
                         <th class="sc-th" scope="col" aria-sort="{{ c.ariaSort }}"><span style="display:block;padding:0.625rem var(--ax-space-5)"><button type="button" onClick="{{ c.sort }}" title="{{ c.title }}">{{ c.label }}<i class="{{ c.icon }}" aria-hidden="true" style="font-size:0.6875rem;opacity:{{ c.iconOpacity }}"></i></button></span></th>
@@ -184,7 +167,7 @@ a:hover{color:#005A60;text-decoration:underline}
                     <sc-for list="{{ colRows }}" as="r" hint-placeholder-count="6">
                       <tr style="background:{{ r.rowBg }};transition:background .12s ease">
                         <sc-if value="{{ colBulk }}" hint-placeholder-val="{{ false }}">
-                          <td class="sc-td" style="padding-right:0"><input type="checkbox" checked="{{ r.sel }}" onChange="{{ r.toggle }}" aria-label="Select {{ r.name }}" style="width:1rem;height:1rem;accent-color:#0D5257;cursor:pointer"></td>
+                          <td class="sc-td" style="padding-right:0"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Checkbox" size="sm" checked="{{ r.sel }}" onChange="{{ r.toggle }}" aria-label="Select {{ r.name }}" hint-size="16px,16px"></x-import></td>
                         </sc-if>
                         <sc-for list="{{ r.cells }}" as="cell" hint-placeholder-count="6">
                           <td class="sc-td" style="white-space:{{ cell.wrap }}">
@@ -218,11 +201,11 @@ a:hover{color:#005A60;text-decoration:underline}
                   <button type="button" onClick="{{ pgNext }}" disabled="{{ pgNextDis }}" aria-label="Next page" style="display:inline-flex;align-items:center;justify-content:center;width:1.875rem;height:1.875rem;border:none;border-radius:var(--ax-radius-sm);background:transparent;color:var(--ax-text-primary);font-size:0.8125rem;cursor:pointer" style-hover="background:var(--ax-gray-100)"><i class="bi bi-caret-right-fill" aria-hidden="true"></i></button>
                   <button type="button" onClick="{{ pgLast }}" disabled="{{ pgLastDis }}" aria-label="Last page" style="display:inline-flex;align-items:center;justify-content:center;width:1.875rem;height:1.875rem;border:none;border-radius:var(--ax-radius-sm);background:transparent;color:var(--ax-text-primary);font-size:0.8125rem;cursor:pointer" style-hover="background:var(--ax-gray-100)"><i class="bi bi-skip-end-fill" aria-hidden="true"></i></button>
                 </div>
-                <select value="{{ pgPer }}" onChange="{{ setPgPer }}" aria-label="Items per page" style="height:2.25rem;padding:0 var(--ax-space-2) 0 var(--ax-space-3);margin-left:var(--ax-space-2);font:inherit;font-size:0.9375rem;color:var(--ax-text-primary);background:#fff;border:1px solid var(--ax-border-input,#8D949B);border-radius:var(--ax-radius-md);cursor:pointer">
+                <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Select" size="sm" value="{{ pgPer }}" onChange="{{ setPgPer }}" aria-label="Items per page" style="margin-left:var(--ax-space-2);width:5.5rem" hint-size="100%,44px">
                   <option value="10">10</option>
                   <option value="25">25</option>
                   <option value="50">50</option>
-                </select>
+                </x-import>
                 <span style="font-size:0.9375rem;color:var(--ax-text-secondary)">Items per page</span>
                 <div style="flex:1;min-width:0.5rem"></div>
                 <span style="font-size:0.9375rem;color:var(--ax-text-secondary)">{{ pgLabel }}</span>
@@ -258,25 +241,22 @@ a:hover{color:#005A60;text-decoration:underline}
                 </div>
                 <sc-if value="{{ c.isNumber }}" hint-placeholder-val="{{ false }}">
                   <div style="display:flex;align-items:center;gap:var(--ax-space-3)">
-                    <input type="number" value="{{ c.value }}" onChange="{{ c.set }}" min="{{ c.min }}" max="{{ c.max }}" aria-label="{{ c.title }}" style="width:7.5rem;height:2.5rem;padding:0 var(--ax-space-3);font:inherit;font-size:0.9375rem;color:var(--ax-text-primary);background:#fff;border:1px solid {{ c.border }};border-radius:var(--ax-radius-md);box-shadow:0 1px 2px rgba(10,13,18,.05);outline:none" style-focus="border-color:#00B6BD;box-shadow:0 0 0 4px rgba(0,182,189,.35)">
+                    <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Input" type="number" value="{{ c.value }}" onChange="{{ c.set }}" min="{{ c.min }}" max="{{ c.max }}" aria-label="{{ c.title }}" invalid="{{ c.bad }}" style="width:7.5rem" hint-size="100%,44px"></x-import>
                     <span style="font-size:0.8438rem;color:var(--ax-text-tertiary)">{{ c.hint }}</span>
                   </div>
                 </sc-if>
                 <sc-if value="{{ c.isSelect }}" hint-placeholder-val="{{ false }}">
-                  <select value="{{ c.value }}" onChange="{{ c.set }}" aria-label="{{ c.title }}" style="width:100%;height:2.5rem;padding:0 0.625rem;font:inherit;font-size:0.9375rem;color:var(--ax-text-primary);background:#fff;border:1px solid var(--ax-border-input,#8D949B);border-radius:var(--ax-radius-md);box-shadow:0 1px 2px rgba(10,13,18,.05);cursor:pointer">
+                  <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Select" value="{{ c.value }}" onChange="{{ c.set }}" aria-label="{{ c.title }}" style="width:100%" hint-size="100%,44px">
                     <sc-for list="{{ c.options }}" as="o" hint-placeholder-count="3">
                       <option value="{{ o }}">{{ o }}</option>
                     </sc-for>
-                  </select>
+                  </x-import>
                 </sc-if>
                 <sc-if value="{{ c.hasToggle }}" hint-placeholder-val="{{ false }}">
-                  <label style="display:flex;align-items:center;justify-content:space-between;gap:var(--ax-space-3);padding:var(--ax-space-3) 0.875rem;border:1px solid var(--ax-gray-200);border-radius:var(--ax-radius-lg);background:var(--ax-gray-50);cursor:pointer">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--ax-space-3);padding:var(--ax-space-3) 0.875rem;border:1px solid var(--ax-gray-200);border-radius:var(--ax-radius-lg);background:var(--ax-gray-50);cursor:pointer">
                     <span style="font-size:var(--ax-text-sm);font-weight:500;color:var(--ax-text-primary);text-wrap:pretty">{{ c.toggleLabel }}</span>
-                    <span style="display:inline-flex;align-items:center;flex-shrink:0;width:2.75rem;height:1.5rem;padding:var(--ax-space-0-5);border-radius:62.4375rem;background:{{ c.toggleBg }};transition:background .15s ease">
-                      <input type="checkbox" checked="{{ c.toggleOn }}" onChange="{{ c.toggle }}" style="position:absolute;opacity:0;width:0;height:0">
-                      <span style="width:1.25rem;height:1.25rem;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(10,13,18,.2);transform:translateX({{ c.toggleX }});transition:transform .15s ease"></span>
-                    </span>
-                  </label>
+                    <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Switch" checked="{{ c.toggleOn }}" onChange="{{ c.toggle }}" aria-label="{{ c.toggleLabel }}" hint-size="44px,24px"></x-import>
+                  </div>
                 </sc-if>
                 <sc-if value="{{ c.hasNote }}" hint-placeholder-val="{{ false }}">
                   <p style="margin:0;font-size:0.8125rem;color:var(--ax-text-tertiary);text-wrap:pretty">{{ c.note }}</p>
@@ -298,7 +278,7 @@ a:hover{color:#005A60;text-decoration:underline}
                 <p style="margin:0.1875rem 0 0;font-size:0.8438rem;line-height:1.5;color:var(--ax-text-secondary);text-wrap:pretty">How long submitted documents are retained before automatic deletion.</p>
               </div>
               <div style="display:flex;align-items:center;gap:var(--ax-space-3)">
-                <input type="number" value="{{ regRetention }}" onChange="{{ setRegRetention }}" min="1" max="3650" aria-label="Retention period in days" style="width:7.5rem;height:2.5rem;padding:0 var(--ax-space-3);font:inherit;font-size:0.9375rem;color:var(--ax-text-primary);background:#fff;border:1px solid var(--ax-border-input,#8D949B);border-radius:var(--ax-radius-md);box-shadow:0 1px 2px rgba(10,13,18,.05);outline:none" style-focus="border-color:#00B6BD;box-shadow:0 0 0 4px rgba(0,182,189,.35)">
+                <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Input" type="number" value="{{ regRetention }}" onChange="{{ setRegRetention }}" min="1" max="3650" aria-label="Retention period in days" style="width:7.5rem" hint-size="100%,44px"></x-import>
                 <span style="font-size:0.8438rem;color:var(--ax-text-tertiary)">days · default 45</span>
               </div>
             </section>
@@ -322,29 +302,29 @@ a:hover{color:#005A60;text-decoration:underline}
               <sc-if value="{{ regSplit }}" hint-placeholder-val="{{ false }}">
                 <div class="sc-grid2" style="padding-top:var(--ax-space-0-5)">
                   <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.FormField" label="Hague Certificate Type" required="{{ true }}" hint-size="100%,74px">
-                    <select value="{{ regHague }}" onChange="{{ setRegHague }}" aria-label="Hague certificate type" style="width:100%;height:2.625rem;padding:0 0.625rem;font:inherit;font-size:0.9375rem;color:var(--ax-text-primary);background:#fff;border:1px solid var(--ax-border-input,#8D949B);border-radius:var(--ax-radius-md);cursor:pointer">
+                    <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Select" value="{{ regHague }}" onChange="{{ setRegHague }}" aria-label="Hague certificate type" style="width:100%" hint-size="100%,44px">
                       <sc-for list="{{ certTypeNames }}" as="n" hint-placeholder-count="3">
                         <option value="{{ n }}">{{ n }}</option>
                       </sc-for>
-                    </select>
+                    </x-import>
                   </x-import>
                   <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.FormField" label="Non-Hague Certificate Type" required="{{ true }}" hint-size="100%,74px">
-                    <select value="{{ regNonHague }}" onChange="{{ setRegNonHague }}" aria-label="Non-Hague certificate type" style="width:100%;height:2.625rem;padding:0 0.625rem;font:inherit;font-size:0.9375rem;color:var(--ax-text-primary);background:#fff;border:1px solid var(--ax-border-input,#8D949B);border-radius:var(--ax-radius-md);cursor:pointer">
+                    <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Select" value="{{ regNonHague }}" onChange="{{ setRegNonHague }}" aria-label="Non-Hague certificate type" style="width:100%" hint-size="100%,44px">
                       <sc-for list="{{ certTypeNames }}" as="n" hint-placeholder-count="3">
                         <option value="{{ n }}">{{ n }}</option>
                       </sc-for>
-                    </select>
+                    </x-import>
                   </x-import>
                 </div>
               </sc-if>
               <sc-if value="{{ regSingle }}" hint-placeholder-val="{{ true }}">
                 <div style="max-width:26.25rem">
                   <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.FormField" label="Certificate Type" hint="Used for every destination country." hint-size="100%,74px">
-                    <select value="{{ regSingleType }}" onChange="{{ setRegSingleType }}" aria-label="Certificate type" style="width:100%;height:2.625rem;padding:0 0.625rem;font:inherit;font-size:0.9375rem;color:var(--ax-text-primary);background:#fff;border:1px solid var(--ax-border-input,#8D949B);border-radius:var(--ax-radius-md);cursor:pointer">
+                    <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Select" value="{{ regSingleType }}" onChange="{{ setRegSingleType }}" aria-label="Certificate type" style="width:100%" hint-size="100%,44px">
                       <sc-for list="{{ certTypeNames }}" as="n" hint-placeholder-count="3">
                         <option value="{{ n }}">{{ n }}</option>
                       </sc-for>
-                    </select>
+                    </x-import>
                   </x-import>
                 </div>
               </sc-if>
@@ -356,11 +336,7 @@ a:hover{color:#005A60;text-decoration:underline}
         </sc-if>
 
         <sc-if value="{{ isNotif }}" hint-placeholder-val="{{ false }}">
-          <div style="display:flex;flex-wrap:wrap;gap:var(--ax-space-2);padding:var(--ax-space-1-5);background:var(--ax-gray-100);border-radius:var(--ax-radius-lg);align-self:flex-start">
-            <sc-for list="{{ notifChannels }}" as="t" hint-placeholder-count="2">
-              <button type="button" onClick="{{ t.go }}" aria-pressed="{{ t.active }}" style="display:inline-flex;align-items:center;gap:var(--ax-space-2);padding:var(--ax-space-2) 0.875rem;border:1px solid {{ t.border }};border-radius:var(--ax-radius-md);background:{{ t.bg }};box-shadow:{{ t.shadow }};font:inherit;font-size:var(--ax-text-sm);font-weight:{{ t.weight }};color:{{ t.color }};cursor:pointer"><i class="{{ t.icon }}" aria-hidden="true"></i>{{ t.label }}</button>
-            </sc-for>
-          </div>
+          <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.ButtonGroup" items="{{ dsChanItems }}" value="{{ dsChanVal }}" onChange="{{ dsChanGo }}" label="Notification channel" size="md" hint-size="auto,40px"></x-import>
 
           <div class="sc-notif">
             <section style="background:#fff;border:1px solid var(--ax-gray-200);border-radius:var(--ax-radius-xl);box-shadow:0 1px 2px rgba(10,13,18,.05);overflow:hidden">
@@ -384,18 +360,14 @@ a:hover{color:#005A60;text-decoration:underline}
                 </div>
                 <div style="flex:1"></div>
                 <sc-if value="{{ edIsEmail }}" hint-placeholder-val="{{ true }}">
-                  <div style="display:flex;align-items:center;gap:var(--ax-space-2);padding:var(--ax-space-1);background:var(--ax-gray-100);border-radius:var(--ax-radius-md)">
-                    <sc-for list="{{ edModes }}" as="m" hint-placeholder-count="2">
-                      <button type="button" onClick="{{ m.go }}" aria-pressed="{{ m.active }}" style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5);padding:var(--ax-space-1-5) 0.625rem;border:1px solid {{ m.border }};border-radius:var(--ax-radius-sm);background:{{ m.bg }};font:inherit;font-size:0.8125rem;font-weight:{{ m.weight }};color:{{ m.color }};cursor:pointer"><i class="{{ m.icon }}" aria-hidden="true"></i>{{ m.label }}</button>
-                    </sc-for>
-                  </div>
+                  <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.ButtonGroup" items="{{ dsModeItems }}" value="{{ dsModeVal }}" onChange="{{ dsModeGo }}" label="Editor mode" size="sm" hint-size="auto,40px"></x-import>
                 </sc-if>
               </header>
 
               <div style="padding:var(--ax-space-5);display:flex;flex-direction:column;gap:var(--ax-space-4)">
                 <sc-if value="{{ edIsEmail }}" hint-placeholder-val="{{ true }}">
                   <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.FormField" label="Subject Line" required="{{ true }}" hint-size="100%,74px">
-                    <input value="{{ edSubject }}" onChange="{{ setEdSubject }}" placeholder="Enter subject" aria-label="Subject line" style="width:100%;height:2.625rem;padding:0 0.875rem;font:inherit;font-size:0.9375rem;color:var(--ax-text-primary);background:#fff;border:1px solid var(--ax-border-input,#8D949B);border-radius:var(--ax-radius-md);box-shadow:0 1px 2px rgba(10,13,18,.05);outline:none" style-focus="border-color:#00B6BD;box-shadow:0 0 0 4px rgba(0,182,189,.35)">
+                    <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Input" value="{{ edSubject }}" onChange="{{ setEdSubject }}" placeholder="Enter subject" aria-label="Subject line" style="width:100%" hint-size="100%,44px"></x-import>
                   </x-import>
                 </sc-if>
 
@@ -497,29 +469,29 @@ a:hover{color:#005A60;text-decoration:underline}
                   <div style="grid-column:{{ f.span }};min-width:0">
                     <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.FormField" label="{{ f.label }}" required="{{ f.required }}" hint="{{ f.hint }}" error="{{ f.error }}" hint-size="100%,80px">
                       <sc-if value="{{ f.isText }}" hint-placeholder-val="{{ true }}">
-                        <input value="{{ f.value }}" onChange="{{ f.set }}" placeholder="{{ f.placeholder }}" aria-label="{{ f.label }}" style="width:100%;height:2.625rem;padding:0 0.875rem;font:inherit;font-size:0.9375rem;color:var(--ax-text-primary);background:#fff;border:1px solid {{ f.border }};border-radius:var(--ax-radius-md);box-shadow:0 1px 2px rgba(10,13,18,.05);outline:none" style-focus="border-color:#00B6BD;box-shadow:0 0 0 4px rgba(0,182,189,.35)">
+                        <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Input" value="{{ f.value }}" onChange="{{ f.set }}" placeholder="{{ f.placeholder }}" aria-label="{{ f.label }}" invalid="{{ f.bad }}" style="width:100%" hint-size="100%,44px"></x-import>
                       </sc-if>
                       <sc-if value="{{ f.isNumber }}" hint-placeholder-val="{{ false }}">
-                        <input type="number" value="{{ f.value }}" onChange="{{ f.set }}" placeholder="{{ f.placeholder }}" step="{{ f.step }}" min="0" aria-label="{{ f.label }}" style="width:100%;height:2.625rem;padding:0 0.875rem;font:inherit;font-size:0.9375rem;color:var(--ax-text-primary);background:#fff;border:1px solid {{ f.border }};border-radius:var(--ax-radius-md);box-shadow:0 1px 2px rgba(10,13,18,.05);outline:none" style-focus="border-color:#00B6BD;box-shadow:0 0 0 4px rgba(0,182,189,.35)">
+                        <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Input" type="number" value="{{ f.value }}" onChange="{{ f.set }}" placeholder="{{ f.placeholder }}" step="{{ f.step }}" min="0" aria-label="{{ f.label }}" invalid="{{ f.bad }}" style="width:100%" hint-size="100%,44px"></x-import>
                       </sc-if>
                       <sc-if value="{{ f.isDate }}" hint-placeholder-val="{{ false }}">
-                        <input type="date" value="{{ f.value }}" onChange="{{ f.set }}" aria-label="{{ f.label }}" style="width:100%;height:2.625rem;padding:0 0.875rem;font:inherit;font-size:0.9375rem;color:var(--ax-text-primary);background:#fff;border:1px solid {{ f.border }};border-radius:var(--ax-radius-md);box-shadow:0 1px 2px rgba(10,13,18,.05);outline:none" style-focus="border-color:#00B6BD;box-shadow:0 0 0 4px rgba(0,182,189,.35)">
+                        <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Input" type="date" value="{{ f.value }}" onChange="{{ f.set }}" aria-label="{{ f.label }}" invalid="{{ f.bad }}" style="width:100%" hint-size="100%,44px"></x-import>
                       </sc-if>
                       <sc-if value="{{ f.isSelect }}" hint-placeholder-val="{{ false }}">
-                        <select value="{{ f.value }}" onChange="{{ f.set }}" aria-label="{{ f.label }}" style="width:100%;height:2.625rem;padding:0 0.625rem;font:inherit;font-size:0.9375rem;color:var(--ax-text-primary);background:#fff;border:1px solid {{ f.border }};border-radius:var(--ax-radius-md);cursor:pointer">
+                        <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Select" value="{{ f.value }}" onChange="{{ f.set }}" aria-label="{{ f.label }}" invalid="{{ f.bad }}" style="width:100%" hint-size="100%,44px">
                           <sc-for list="{{ f.options }}" as="o" hint-placeholder-count="3">
                             <option value="{{ o }}">{{ o }}</option>
                           </sc-for>
-                        </select>
+                        </x-import>
                       </sc-if>
                       <sc-if value="{{ f.isTextarea }}" hint-placeholder-val="{{ false }}">
-                        <textarea value="{{ f.value }}" onChange="{{ f.set }}" placeholder="{{ f.placeholder }}" aria-label="{{ f.label }}" style="width:100%;min-height:5.5rem;padding:var(--ax-space-3) 0.875rem;font-family:Roboto,system-ui,sans-serif;font-size:0.9375rem;line-height:1.55;color:var(--ax-text-primary);background:#fff;border:1px solid {{ f.border }};border-radius:var(--ax-radius-md);box-shadow:0 1px 2px rgba(10,13,18,.05);outline:none;resize:vertical" style-focus="border-color:#00B6BD;box-shadow:0 0 0 4px rgba(0,182,189,.35)"></textarea>
+                        <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Textarea" value="{{ f.value }}" onChange="{{ f.set }}" placeholder="{{ f.placeholder }}" aria-label="{{ f.label }}" invalid="{{ f.bad }}" style="width:100%" hint-size="100%,96px"></x-import>
                       </sc-if>
                       <sc-if value="{{ f.isPerms }}" hint-placeholder-val="{{ false }}">
                         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(13.75rem,1fr));gap:var(--ax-space-2);padding:var(--ax-space-3);border:1px solid var(--ax-gray-200);border-radius:var(--ax-radius-lg);background:var(--ax-gray-50)">
                           <sc-for list="{{ f.perms }}" as="p" hint-placeholder-count="6">
                             <label style="display:flex;align-items:flex-start;gap:var(--ax-space-2);font-size:var(--ax-text-sm);color:var(--ax-text-primary);cursor:pointer">
-                              <input type="checkbox" checked="{{ p.on }}" onChange="{{ p.toggle }}" style="margin-top:var(--ax-space-0-5);width:1rem;height:1rem;flex-shrink:0;accent-color:#0D5257;cursor:pointer">
+                              <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Checkbox" size="sm" checked="{{ p.on }}" onChange="{{ p.toggle }}" hint-size="16px,16px"></x-import>
                               <span style="min-width:0">{{ p.label }}</span>
                             </label>
                           </sc-for>
@@ -535,11 +507,11 @@ a:hover{color:#005A60;text-decoration:underline}
                             </div>
                             <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="secondary" size="sm" dc-props="{{ smallBtnProps }}" onClick="{{ f.upload }}" hint-size="auto,32px">{{ f.uploadLabel }}</x-import>
                             <sc-if value="{{ f.hasExisting }}" hint-placeholder-val="{{ false }}">
-                              <select value="{{ f.existing }}" onChange="{{ f.setExisting }}" aria-label="Select existing seal" style="height:2rem;padding:0 var(--ax-space-2);font:inherit;font-size:0.8125rem;color:var(--ax-text-primary);background:#fff;border:1px solid var(--ax-border-input,#8D949B);border-radius:var(--ax-radius-md);cursor:pointer">
+                              <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Select" size="sm" value="{{ f.existing }}" onChange="{{ f.setExisting }}" aria-label="Select existing seal" style="width:12rem" hint-size="100%,44px">
                                 <sc-for list="{{ f.existingOpts }}" as="o" hint-placeholder-count="3">
                                   <option value="{{ o }}">{{ o }}</option>
                                 </sc-for>
-                              </select>
+                              </x-import>
                             </sc-if>
                           </div>
                           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--ax-space-2)">
@@ -641,7 +613,7 @@ a:hover{color:#005A60;text-decoration:underline}
         <div style="padding:var(--ax-space-5)">
           <p style="margin:0 0 var(--ax-space-4);font-size:0.9375rem;line-height:1.55;color:var(--ax-text-secondary);text-wrap:pretty">We’ll send the current draft of “{{ edTitle }}” so you can check formatting and merge fields.</p>
           <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.FormField" label="Email Address" required="{{ true }}" error="{{ testError }}" hint-size="100%,80px">
-            <input value="{{ testEmail }}" onChange="{{ setTestEmail }}" placeholder="Enter email" aria-label="Email address" style="width:100%;height:2.625rem;padding:0 0.875rem;font:inherit;font-size:0.9375rem;color:var(--ax-text-primary);background:#fff;border:1px solid {{ testBorder }};border-radius:var(--ax-radius-md);box-shadow:0 1px 2px rgba(10,13,18,.05);outline:none" style-focus="border-color:#00B6BD;box-shadow:0 0 0 4px rgba(0,182,189,.35)">
+            <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Input" value="{{ testEmail }}" onChange="{{ setTestEmail }}" placeholder="Enter email" aria-label="Email address" invalid="{{ testBad }}" style="width:100%" hint-size="100%,44px"></x-import>
           </x-import>
         </div>
         <div style="display:flex;justify-content:flex-end;gap:0.625rem;padding:var(--ax-space-4) var(--ax-space-5);border-top:1px solid var(--ax-gray-200)">
@@ -1203,7 +1175,27 @@ class Component extends DCLogic {
   }
 
   /* ---------- render values ---------- */
+  /* Design-system controls: tab bars map to DS Tabs / ButtonGroup props; the breadcrumb is DS Breadcrumb. */
   renderVals() {
+    const v = this._renderVals();
+    const ds = (prefix, list, extra) => {
+      if (!Array.isArray(list)) return;
+      v[prefix + 'Items'] = list.map((t, i) => ({ value: String(i), label: t.label, ...(extra ? extra(t) : {}) }));
+      const on = list.findIndex((t) => t.active);
+      v[prefix + 'Val'] = String(on < 0 ? 0 : on);
+      v[prefix + 'Go'] = (val) => { const t = list[+val]; if (t && t.go) t.go(); };
+    };
+    ds('dsSec', v.sections);
+    ds('dsUser', v.userTabs, (t) => ({ badge: t.count }));
+    ds('dsArch', v.archiveTabs);
+    const ico = (c) => React.createElement('i', { className: c, 'aria-hidden': 'true' });
+    ds('dsChan', v.notifChannels, (t) => ({ icon: ico(t.icon) }));
+    ds('dsMode', v.edModes, (t) => ({ icon: ico(t.icon) }));
+    v.bcSite = [{ label: 'Platform Settings', href: 'CA Dashboard.dc.html' }, { label: 'Site Configuration' }];
+    v.iconSearchField = React.createElement('i', { className: 'bi bi-search', 'aria-hidden': 'true' });
+    return v;
+  }
+  _renderVals() {
     const s = this.state;
     const showAudit = this.props.showAuditColumns !== false;
     const key = this.activeKey();
@@ -1494,7 +1486,7 @@ class Component extends DCLogic {
           const base = {
             label: fd.label, required: !!fd.required, hint: fd.hint || '', error: err,
             span: fd.span || 'span 1', placeholder: fd.placeholder || '',
-            border: err ? '#F1AEB5' : 'var(--ax-border-input,#8D949B)',
+            border: err ? '#F1AEB5' : 'var(--ax-border-input,#8D949B)', bad: !!err,
             value: val === undefined || val === null ? '' : String(val),
             step: fd.step || '1',
             options: fd.options || [],
@@ -1614,7 +1606,7 @@ class Component extends DCLogic {
         { title: 'Digital Recipients', desc: 'Maximum digital recipients a customer can add to one order.', icon: 'bi bi-people', isNumber: true, isSelect: false, hasToggle: false, hasNote: true, note: 'Enter 0 for unlimited recipients.', value: String(sys.recipients), min: '0', max: '500', hint: 'default 10', border: 'var(--ax-border-input,#8D949B)', set: set('recipients') },
         { title: 'Requests Per Order', desc: 'Maximum document requests allowed in a single order.', icon: 'bi bi-file-earmark-text', isNumber: true, isSelect: false, hasToggle: false, hasNote: true, note: 'Enter 0 for unlimited requests.', value: String(sys.requests), min: '0', max: '999', hint: 'default 50', border: 'var(--ax-border-input,#8D949B)', set: set('requests') },
         { title: 'Time Zone', desc: 'Default time zone applied to timestamps in this office.', icon: 'bi bi-globe-americas', isNumber: false, isSelect: true, options: ['Eastern Time (ET)', 'Central Time (CT)', 'Mountain Time (MT)', 'Pacific Time (PT)', 'Alaska Time (AT)'], value: sys.tz, set: setStr('tz'), hasToggle: true, toggleLabel: 'Force this time zone for all users', toggleOn: sys.forceTz, toggleBg: sys.forceTz ? TEAL : 'var(--ax-gray-300)', toggleX: sys.forceTz ? '1.25rem' : '0', toggle: toggle('forceTz'), hasNote: false, note: '' },
-        { title: 'Session Timeout', desc: 'Sign users out automatically after a period of inactivity.', icon: 'bi bi-clock-history', isNumber: true, isSelect: false, hasToggle: false, hasNote: true, note: timeoutBad ? 'Enter a value between 1 and 60 minutes.' : 'Allowed range 1–60 minutes · default 15.', value: String(sys.timeout), min: '1', max: '60', hint: 'minutes', border: timeoutBad ? '#F1AEB5' : 'var(--ax-border-input,#8D949B)', set: set('timeout') },
+        { title: 'Session Timeout', desc: 'Sign users out automatically after a period of inactivity.', icon: 'bi bi-clock-history', isNumber: true, isSelect: false, hasToggle: false, hasNote: true, note: timeoutBad ? 'Enter a value between 1 and 60 minutes.' : 'Allowed range 1–60 minutes · default 15.', value: String(sys.timeout), min: '1', max: '60', hint: 'minutes', bad: timeoutBad, border: timeoutBad ? '#F1AEB5' : 'var(--ax-border-input,#8D949B)', set: set('timeout') },
         { title: 'Language', desc: 'Default language for the portal and customer notifications.', icon: 'bi bi-translate', isNumber: false, isSelect: true, options: ['English'], value: sys.language, set: setStr('language'), hasToggle: false, hasNote: true, note: 'Additional translations become available in a future release.' },
         { title: 'Physical to Digital', desc: 'Allow customers to submit physical documents for scanning into e-Apostilles.', icon: 'bi bi-arrow-left-right', isNumber: false, isSelect: false, hasToggle: true, toggleLabel: 'Enable physical to digital processing', toggleOn: sys.p2d, toggleBg: sys.p2d ? TEAL : 'var(--ax-gray-300)', toggleX: sys.p2d ? '1.25rem' : '0', toggle: toggle('p2d'), hasNote: false, note: '' },
       ],
@@ -1778,6 +1770,7 @@ class Component extends DCLogic {
       testEmail: s.testEmail,
       setTestEmail: (e) => this.setState({ testEmail: e.target.value }),
       testError: s.testTouched && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.testEmail.trim()) ? 'Enter a valid email address.' : '',
+      testBad: !!(s.testTouched && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.testEmail.trim())),
       testBorder: s.testTouched && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.testEmail.trim()) ? '#F1AEB5' : 'var(--ax-border-input,#8D949B)',
       testClose: () => this.setState({ testOpen: false }),
       testSend: () => {

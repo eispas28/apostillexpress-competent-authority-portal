@@ -15,5 +15,5 @@
 
   /* Focus ring (teal) */
   --ax-ring: 0 0 0 4px rgba(0, 182, 189, 0.35);
-  --ax-ring-error: 0 0 0 4px rgba(227, 59, 50, 0.24);
+  --ax-ring-error: 0 0 0 2px #ffffff, 0 0 0 4px #d92d20;
 }

@@ -419,7 +419,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
 .sg-om-docs{display:inline-flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;border:var(--ax-border-width) solid #0D5257;border-radius:999px;background:#F2FDFF;font-size:0.75rem;font-weight:600;color:#087990}
 .sg-om-type{display:inline-flex;align-items:center;padding:0.125rem 0.625rem;border:var(--ax-border-width) solid #A6E9D5;border-radius:999px;background:#EBFBFC;font-size:0.8125rem;font-weight:500;color:#094B50;white-space:nowrap}
 .sg-om-fmt{display:inline-flex;align-items:center;padding:0.125rem 0.625rem;border:var(--ax-border-width) solid #B9E6FE;border-radius:999px;background:#F0F9FF;font-size:0.8125rem;font-weight:500;color:#065986}
-</style>
+.ca-txt{font-size:var(--ax-text-sm);font-weight:400;color:var(--ax-text-primary);white-space:nowrap;line-height:1.4}.ca-txt-n{margin-left:var(--ax-space-1);font-weight:600}.ca-plain{background:transparent!important;border:0!important;padding:0!important;border-radius:0!important;height:auto!important;min-height:0!important;box-shadow:none!important;font-weight:400!important}.ca-plain,.ca-plain *{color:var(--ax-text-primary)!important}.ca-plain>span[aria-hidden="true"],.ca-plain>i{display:none!important}</style>
 </helmet>
 <div data-density="{{ density }}" style="min-height:100vh;display:flex;flex-direction:column;font-family:Roboto,system-ui,sans-serif;color:var(--ax-text-primary);background:var(--ax-gray-50)">
 
@@ -490,13 +490,9 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
           </div>
 
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--ax-space-3)">
-            <div style="display:flex;flex-wrap:wrap;gap:var(--ax-space-1);padding:var(--ax-space-1);background:#fff;border:var(--ax-border-width) solid var(--ax-gray-200);border-radius:var(--ax-radius-lg);box-shadow:var(--ax-shadow-xs)">
-              <sc-for list="{{ ranges }}" as="r" hint-placeholder-count="5">
-                <button type="button" onClick="{{ r.go }}" aria-pressed="{{ r.active }}" style="height:2.125rem;padding:0 0.875rem;border:none;border-radius:0.4375rem;background:{{ r.bg }};font-family:inherit;font-size:0.8438rem;font-weight:{{ r.weight }};color:{{ r.color }};cursor:pointer;transition:background .12s ease,color .12s ease" style-hover="background:var(--ax-gray-100)">{{ r.label }}</button>
-              </sc-for>
-            </div>
+            <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.ButtonGroup" items="{{ dsRangeTabs }}" value="{{ dsRangeVal }}" onChange="{{ dsRangeGo }}" label="Date range" size="md" hint-size="auto,40px"></x-import>
             <div style="display:flex;gap:var(--ax-space-2)">
-              <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="secondary" size="md" leading-icon="{{ iconFunnel }}" onClick="{{ openFilters }}" hint-size="auto,40px">Filters<sc-if value="{{ hasChips }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="brand" size="sm" pill="{{ true }}" solid="{{ true }}" style="margin-left:var(--ax-space-2)" hint-size="24px,20px">{{ chipCount }}</x-import></sc-if></x-import>
+              <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="secondary" size="md" leading-icon="{{ iconFunnel }}" onClick="{{ openFilters }}" hint-size="auto,40px">Filters<sc-if value="{{ hasChips }}" hint-placeholder-val="{{ false }}"><span class="ca-txt ca-txt-n">({{ chipCount }})</span></sc-if></x-import>
               <div style="position:relative">
                 <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.IconButton" variant="secondary" size="md" label="Dashboard actions" aria-haspopup="menu" aria-expanded="{{ dashMenuOpen }}" onClick="{{ toggleDashMenu }}" icon="{{ iconDots }}" hint-size="40px,40px"></x-import>
                 <sc-if value="{{ dashMenuOpen }}" hint-placeholder-val="{{ false }}">
@@ -693,7 +689,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                 <tbody>
                   <sc-for list="{{ rpRows }}" as="r" hint-placeholder-count="10">
                     <tr>
-                      <td class="s1"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="{{ r.typeColor }}" size="sm" pill="{{ true }}" hint-size="auto,24px">{{ r.type }}</x-import></td>
+                      <td class="s1"><span class="ca-txt">{{ r.type }}</span></td>
                       <td class="s2"><a href="#" onClick="{{ r.open }}" style="font-weight:500;color:var(--ax-sea-depths);text-decoration:underline;text-underline-offset:0.1875rem">{{ r.parent }}</a></td>
                       <sc-for list="{{ r.cells }}" as="cell" hint-placeholder-count="12">
                         <td style="text-align:{{ cell.align }};color:{{ cell.ink }};font-weight:{{ cell.weight }}">{{ cell.v }}</td>
@@ -751,12 +747,12 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
               <section style="background:#fff;border:var(--ax-border-width) solid var(--ax-gray-200);border-radius:var(--ax-radius-xl);box-shadow:var(--ax-shadow-xs);overflow:hidden">
                 <header style="padding:var(--ax-space-4) var(--ax-space-5);font-size:1.1875rem;font-weight:600;color:var(--ax-text-primary)">Active Team</header>
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--ax-space-4);width:100%;padding:0.9375rem var(--ax-space-5);border-top:var(--ax-border-width) solid var(--ax-gray-200);background:transparent"><span style="font-size:0.9375rem;color:var(--ax-text-secondary)">Issuing Authority</span><span style="font-size:0.9375rem;color:var(--ax-text-primary);text-align:right">{{ mtOrg }}</span></div>
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--ax-space-4);width:100%;padding:0.9375rem var(--ax-space-5);border-top:var(--ax-border-width) solid var(--ax-gray-200);background:transparent"><span style="font-size:0.9375rem;color:var(--ax-text-secondary)">Status</span><span style="font-size:0.9375rem;color:var(--ax-text-primary);text-align:right"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="success" size="sm" pill="{{ true }}" dot="{{ true }}" hint-size="auto,24px">Active</x-import></span></div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--ax-space-4);width:100%;padding:0.9375rem var(--ax-space-5);border-top:var(--ax-border-width) solid var(--ax-gray-200);background:transparent"><span style="font-size:0.9375rem;color:var(--ax-text-secondary)">Status</span><span style="font-size:0.9375rem;color:var(--ax-text-primary);text-align:right"><span class="ca-txt">Active</span></span></div>
               </section>
 
               <section style="background:#fff;border:var(--ax-border-width) solid var(--ax-gray-200);border-radius:var(--ax-radius-xl);box-shadow:var(--ax-shadow-xs);overflow:hidden">
                 <header style="padding:var(--ax-space-4) var(--ax-space-5);font-size:1.1875rem;font-weight:600;color:var(--ax-text-primary)">Your Membership</header>
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--ax-space-4);width:100%;padding:0.9375rem var(--ax-space-5);border-top:var(--ax-border-width) solid var(--ax-gray-200);background:transparent"><span style="font-size:0.9375rem;color:var(--ax-text-secondary)">Your Role</span><span style="font-size:0.9375rem;color:var(--ax-text-primary);text-align:right"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="gray" size="md" dc-props="{{ mtRoleProps }}" hint-size="auto,22px">{{ uMyRole }}</x-import></span></div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--ax-space-4);width:100%;padding:0.9375rem var(--ax-space-5);border-top:var(--ax-border-width) solid var(--ax-gray-200);background:transparent"><span style="font-size:0.9375rem;color:var(--ax-text-secondary)">Your Role</span><span style="font-size:0.9375rem;color:var(--ax-text-primary);text-align:right"><span class="ca-txt">{{ uMyRole }}</span></span></div>
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--ax-space-4);width:100%;padding:0.9375rem var(--ax-space-5);border-top:var(--ax-border-width) solid var(--ax-gray-200);background:transparent"><span style="font-size:0.9375rem;color:var(--ax-text-secondary)">Permissions</span><span style="font-size:0.9375rem;color:var(--ax-text-primary);text-align:right">{{ mtPerms }}</span></div>
               </section>
 
@@ -775,8 +771,8 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                     <sc-for list="{{ uRoleCards }}" as="r" hint-placeholder-count="4">
                       <div style="display:flex;flex-direction:column;gap:var(--ax-space-2);padding:0.875rem;background:#fff;border:var(--ax-border-width) solid {{ r.border }};border-radius:var(--ax-radius-lg)">
                         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--ax-space-2)">
-                          <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="gray" size="md" dc-props="{{ r.props }}" hint-size="auto,22px">{{ r.name }}</x-import>
-                          <sc-if value="{{ r.hasTag }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="{{ r.tagColor }}" size="sm" pill="{{ true }}" hint-size="auto,22px">{{ r.tag }}</x-import></sc-if>
+                          <span class="ca-txt">{{ r.name }}</span>
+                          <sc-if value="{{ r.hasTag }}" hint-placeholder-val="{{ false }}"><span class="ca-txt">{{ r.tag }}</span></sc-if>
                         </div>
                         <p style="margin:0;font-size:0.8438rem;line-height:1.5;color:var(--ax-text-secondary);text-wrap:pretty">{{ r.desc }}</p>
                         <div style="margin-top:auto;padding-top:var(--ax-space-1);font-size:0.8125rem;color:var(--ax-text-tertiary)">{{ r.countLabel }}</div>
@@ -824,7 +820,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
               <section style="background:#fff;border:var(--ax-border-width) solid var(--ax-gray-200);border-radius:var(--ax-radius-xl);box-shadow:var(--ax-shadow-xs);overflow:hidden">
                 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--ax-space-3);padding:var(--ax-space-4) var(--ax-space-5)">
                   <span style="font-size:1.1875rem;font-weight:600;color:var(--ax-text-primary)">Team Members</span>
-                  <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="gray" size="sm" pill="{{ true }}" dc-props="{{ countBadgeProps }}" hint-size="auto,22px">{{ uCount }}</x-import>
+                  <span class="ca-txt">{{ uCount }}</span>
                   <div style="flex:1;min-width:0.75rem"></div>
                   <div style="flex:1;min-width:15rem;max-width:32.5rem"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Input" size="md" leading-icon="{{ iconSearch }}" value="{{ uQuery }}" onChange="{{ setUQuery }}" placeholder="Search" aria-label="Search team members" hint-size="100%,44px"></x-import></div>
                   <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Select" size="md" value="{{ uRoleFilter }}" onChange="{{ setURoleFilter }}" aria-label="Filter by role" style="width:10.625rem" hint-size="170px,44px"><option value="All Roles">All Roles</option><option value="Administrator">Administrator</option><option value="Manager">Manager</option><option value="Standard">Standard</option><option value="Viewer">Viewer</option></x-import>
@@ -866,7 +862,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                               <div style="font-size:0.9063rem;font-weight:600;color:var(--ax-text-primary)">{{ u.name }}</div>
                               <div style="margin-top:var(--ax-space-0-5);font-size:0.8438rem;color:var(--ax-text-tertiary);overflow-wrap:anywhere">{{ u.email }}</div>
                             </td>
-                            <td class="ca-utd" style="white-space:nowrap"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="gray" size="md" dc-props="{{ u.permProps }}" hint-size="auto,22px">{{ u.perm }}</x-import></td>
+                            <td class="ca-utd" style="white-space:nowrap"><span class="ca-txt">{{ u.perm }}</span></td>
                             <td class="ca-utd">
                               <div style="font-size:0.9063rem;font-weight:600;color:var(--ax-text-primary)">{{ u.title }}</div>
                               <div style="margin-top:var(--ax-space-0-5);font-size:0.8438rem;color:var(--ax-text-tertiary)">{{ u.division }}</div>
@@ -943,7 +939,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                         <sc-for list="{{ invites }}" as="iv" hint-placeholder-count="8">
                           <tr onClick="{{ iv.open }}" tabIndex="0" data-row-link="true" style-focus="outline:none" style="background:#FFFFFF;cursor:pointer;transition:background .12s ease" style-hover="background:#F2F2F2">
                             <td class="ca-utd" style="font-size:0.9063rem;color:var(--ax-text-primary);overflow-wrap:anywhere">{{ iv.email }}</td>
-                            <td class="ca-utd" style="white-space:nowrap"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="gray" size="md" dc-props="{{ iv.roleProps }}" hint-size="auto,22px">{{ iv.role }}</x-import></td>
+                            <td class="ca-utd" style="white-space:nowrap"><span class="ca-txt">{{ iv.role }}</span></td>
                             <td class="ca-utd" style="white-space:nowrap;font-size:0.9063rem;color:var(--ax-text-primary)">{{ iv.by }}</td>
                             <td class="ca-utd" style="white-space:nowrap;font-size:var(--ax-text-sm);color:var(--ax-text-secondary)">{{ iv.date }}</td>
                             <td class="ca-utd" style="white-space:nowrap"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="{{ iv.statusColor }}" size="sm" pill="{{ true }}" dot="{{ true }}" hint-size="auto,24px">{{ iv.statusLabel }}</x-import></td>
@@ -1000,9 +996,9 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
             <section style="display:flex;flex-direction:column;align-items:center;gap:var(--ax-space-2);padding:var(--ax-space-5) var(--ax-space-4);background:#fff;border:var(--ax-border-width) solid var(--ax-gray-200);border-radius:var(--ax-radius-xl);box-shadow:var(--ax-shadow-xs);text-align:center">
               <span style="display: inline-flex; align-items: center; justify-content: center; width: 4rem; height: 4rem; border-radius: 624.9375rem; font-size: 1.375rem; font-weight: 600; color: #717680; background-color: #F5F5F51F; border-width: var(--ax-border-width); border-style: solid; border-color: #E9EAEBEB">{{ duInitials }}</span>
               <div style="font-size:var(--ax-text-lg);font-weight:600;color:var(--ax-text-primary)">{{ duName }}</div>
-              <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="gray" size="md" dc-props="{{ duPermProps }}" hint-size="auto,22px">{{ duPerm }}</x-import>
+              <span class="ca-txt">{{ duPerm }}</span>
               <div style="font-size:0.8125rem;color:var(--ax-text-tertiary)">{{ duTitleLine }}</div>
-              <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="{{ duStatusColor }}" size="sm" pill="{{ true }}" dot="{{ true }}" hint-size="auto,24px">{{ duStatus }}</x-import>
+              <span class="ca-txt">{{ duStatus }}</span>
               <div style="width:100%;height:0.0625rem;margin:var(--ax-space-3) 0 var(--ax-space-1);background:var(--ax-gray-200)"></div>
               <sc-if value="{{ duRevoked }}" hint-placeholder-val="{{ false }}">
                 <div style="width:100%;padding:0.875rem var(--ax-space-4);border:var(--ax-border-width) solid var(--ax-gray-200);border-radius:var(--ax-radius-md);background:#fff;text-align:left;font-size:var(--ax-text-sm);line-height:1.55;color:var(--ax-text-secondary);text-wrap:pretty">This invitation was revoked. The user can no longer use the original link. Send a new invitation to restore access.</div>
@@ -1155,7 +1151,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                   <article class="sg-aff" aria-label="{{ c.agency }}">
                     <div class="sg-aff-top">
                       <span class="sg-aff-name" title="{{ c.agency }}">{{ c.short }}</span>
-                      <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="{{ c.color }}" size="sm" pill="{{ true }}" dot="{{ true }}" hint-size="auto,22px">{{ c.badge }}</x-import>
+                      <span class="ca-txt">{{ c.badge }}</span>
                     </div>
                     <p class="sg-aff-line">{{ c.line }}</p>
                     <div class="sg-aff-foot">
@@ -1310,8 +1306,8 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                           <td><button type="button" class="sg-om-id" onClick="{{ o.open }}">{{ o.id }}</button></td>
                           <td><span class="sg-om-docs">1</span></td>
                           <td><div class="sg-strong">{{ o.agency }}</div><div class="sg-muted sg-small">{{ o.agencyFull }}</div></td>
-                          <td><span class="sg-om-type">Agency (QII)</span></td>
-                          <td><span class="sg-om-fmt">Digital</span></td>
+                          <td><span class="sg-om-type ca-plain">Online</span></td>
+                          <td><span class="sg-om-fmt ca-plain">Digital</span></td>
                           <td class="sg-nowrap">Same-Day</td>
                           <td class="sg-nowrap"><div>{{ o.subDate }}</div><div class="sg-muted sg-small">{{ o.subTime }}</div></td>
                           <td class="sg-nowrap"><div class="sg-mono">{{ o.underSig }}</div><div class="sg-muted sg-small">{{ o.underWhen }}</div></td>
@@ -1345,7 +1341,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
               <div>
                 <div class="sg-title-row">
                   <h1 class="sg-h1">Review Submission {{ sgCurId }}</h1>
-                  <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="{{ sgCurColor }}" size="md" pill="{{ true }}" dot="{{ true }}" hint-size="auto,24px">{{ sgCurStatus }}</x-import>
+                  <span class="ca-txt">{{ sgCurStatus }}</span>
                 </div>
                 <p class="sg-lead">{{ sgCurSub }}</p>
               </div>
@@ -1447,7 +1443,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
               <div>
                 <div class="sg-title-row">
                   <h1 class="sg-h1">{{ sgCurId }}</h1>
-                  <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="{{ sgCurColor }}" size="md" pill="{{ true }}" dot="{{ true }}" hint-size="auto,24px">{{ sgCurStatus }}</x-import>
+                  <span class="ca-txt">{{ sgCurStatus }}</span>
                 </div>
                 <p class="sg-lead">{{ sgCurSigner }}, {{ sgCurTitle }} · {{ sgCurAgency }}</p>
               </div>
@@ -1658,7 +1654,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                   <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.ButtonGroup" items="{{ dsOmSumTabs }}" value="{{ dsOmSumVal }}" onChange="{{ dsOmSumGo }}" label="Order views" size="md" hint-size="auto,40px"></x-import>
                 </sc-if>
                 <sc-if value="{{ omNoSumTabs }}" hint-placeholder-val="{{ false }}">
-                  <span style="display:inline-flex;align-items:center;gap:0.625rem;font-size:var(--ax-text-lg);font-weight:600;color:var(--ax-text-primary)">Saved Drafts<span style="display:inline-flex;align-items:center;justify-content:center;min-width:1.625rem;height:1.375rem;padding:0 var(--ax-space-2);border:var(--ax-border-width) solid var(--ax-gray-200);border-radius:624.9375rem;background:var(--ax-gray-50);font-size:var(--ax-text-xs);font-weight:600;color:var(--ax-text-secondary)">{{ omDraftCount }}</span></span>
+                  <span style="display:inline-flex;align-items:center;gap:0.625rem;font-size:var(--ax-text-lg);font-weight:600;color:var(--ax-text-primary)">Saved Drafts<span class="ca-plain" style="display:inline-flex;align-items:center;justify-content:center;min-width:1.625rem;height:1.375rem;padding:0 var(--ax-space-2);border:var(--ax-border-width) solid var(--ax-gray-200);border-radius:624.9375rem;background:var(--ax-gray-50);font-size:var(--ax-text-xs);font-weight:600;color:var(--ax-text-secondary)">{{ omDraftCount }}</span></span>
                 </sc-if>
                 <sc-if value="{{ omShowRush }}" hint-placeholder-val="{{ false }}">
                   
@@ -1690,7 +1686,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                   </sc-if>
                 </div>
                 <div style="display:flex;align-items:center;gap:1rem;flex-shrink:0">
-                  <button type="button" onClick="{{ omToggleFilters }}" aria-expanded="{{ omFiltersOpen }}" style="display:inline-flex;align-items:center;gap:var(--ax-space-2);height:2.5rem;padding:0 var(--ax-space-4);border:var(--ax-border-width) solid {{ omFilterEdge }};border-radius:var(--ax-radius-md);background:#fff;box-shadow:{{ omFilterRing }};font:inherit;font-size:var(--ax-text-sm);font-weight:600;color:var(--ax-text-primary);cursor:pointer;transition:background .12s ease,border-color .12s ease" style-hover="background:#F2F2F2"><i class="bi bi-filter" aria-hidden="true" style="font-size:var(--ax-text-md);color:var(--ax-text-secondary)"></i>Filters<sc-if value="{{ omHasChips }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;justify-content:center;min-width:1.25rem;height:1.25rem;padding:0 var(--ax-space-1-5);border-radius:624.9375rem;background:rgba(0,182,189,.14);font-size:var(--ax-text-xs);font-weight:700;color:var(--ax-sea-depths)">{{ omFilterCount }}</span></sc-if></button>
+                  <button type="button" onClick="{{ omToggleFilters }}" aria-expanded="{{ omFiltersOpen }}" style="display:inline-flex;align-items:center;gap:var(--ax-space-2);height:2.5rem;padding:0 var(--ax-space-4);border:var(--ax-border-width) solid {{ omFilterEdge }};border-radius:var(--ax-radius-md);background:#fff;box-shadow:{{ omFilterRing }};font:inherit;font-size:var(--ax-text-sm);font-weight:600;color:var(--ax-text-primary);cursor:pointer;transition:background .12s ease,border-color .12s ease" style-hover="background:#F2F2F2"><i class="bi bi-filter" aria-hidden="true" style="font-size:var(--ax-text-md);color:var(--ax-text-secondary)"></i>Filters<sc-if value="{{ omHasChips }}" hint-placeholder-val="{{ false }}"><span class="ca-plain" style="display:inline-flex;align-items:center;justify-content:center;min-width:1.25rem;height:1.25rem;padding:0 var(--ax-space-1-5);border-radius:624.9375rem;background:rgba(0,182,189,.14);font-size:var(--ax-text-xs);font-weight:700;color:var(--ax-sea-depths)">{{ omFilterCount }}</span></sc-if></button>
                   <sc-if value="{{ omCanClear }}" hint-placeholder-val="{{ false }}">
                     <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="tertiary" size="md" onClick="{{ omClearAll }}" hint-size="auto,40px">Clear</x-import>
                   </sc-if>
@@ -1839,10 +1835,10 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                           
                         </td>
                         <sc-if value="{{ o.showType }}" hint-placeholder-val="{{ true }}">
-                          <td class="ca-utd" style="white-space:nowrap;font-size:var(--ax-text-sm);color:var(--ax-text-secondary)"><sc-if value="{{ o.isAppt }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;padding:var(--ax-space-0-5) 0.625rem;border:var(--ax-border-width) solid #99D8CF;border-radius:var(--ax-radius-full);background:#E8F7F4;font-size:0.8125rem;font-weight:500;color:#0B5F54">In-Person</span></sc-if><sc-if value="{{ o.isOnline }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;padding:var(--ax-space-0-5) 0.625rem;border:var(--ax-border-width) solid #D5D9EB;border-radius:var(--ax-radius-full);background:#F8F9FC;font-size:0.8125rem;font-weight:500;color:#363F72">Online</span></sc-if><sc-if value="{{ o.isWalk }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;padding:var(--ax-space-0-5) 0.625rem;border:var(--ax-border-width) solid #B9E6FE;border-radius:var(--ax-radius-full);background:#F0F9FF;font-size:0.8125rem;font-weight:500;color:#065986">Walk-In</span></sc-if><sc-if value="{{ o.isMail }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;padding:var(--ax-space-0-5) 0.625rem;border:var(--ax-border-width) solid {{ o.mailBd }};border-radius:var(--ax-radius-full);background:{{ o.mailBg }};font-size:0.8125rem;font-weight:500;color:{{ o.mailInk }}">{{ o.mailLabel }}</span></sc-if><sc-if value="{{ o.notAppt }}" hint-placeholder-val="{{ true }}">{{ o.type }}</sc-if></td>
+                          <td class="ca-utd" style="white-space:nowrap;font-size:var(--ax-text-sm);color:var(--ax-text-secondary)"><sc-if value="{{ o.isAppt }}" hint-placeholder-val="{{ false }}"><span class="ca-plain" style="display:inline-flex;align-items:center;padding:var(--ax-space-0-5) 0.625rem;border:var(--ax-border-width) solid #99D8CF;border-radius:var(--ax-radius-full);background:#E8F7F4;font-size:0.8125rem;font-weight:500;color:#0B5F54">In-Person</span></sc-if><sc-if value="{{ o.isOnline }}" hint-placeholder-val="{{ false }}"><span class="ca-plain" style="display:inline-flex;align-items:center;padding:var(--ax-space-0-5) 0.625rem;border:var(--ax-border-width) solid #D5D9EB;border-radius:var(--ax-radius-full);background:#F8F9FC;font-size:0.8125rem;font-weight:500;color:#363F72">Online</span></sc-if><sc-if value="{{ o.isWalk }}" hint-placeholder-val="{{ false }}"><span class="ca-plain" style="display:inline-flex;align-items:center;padding:var(--ax-space-0-5) 0.625rem;border:var(--ax-border-width) solid #B9E6FE;border-radius:var(--ax-radius-full);background:#F0F9FF;font-size:0.8125rem;font-weight:500;color:#065986">Walk-In</span></sc-if><sc-if value="{{ o.isMail }}" hint-placeholder-val="{{ false }}"><span class="ca-plain" style="display:inline-flex;align-items:center;padding:var(--ax-space-0-5) 0.625rem;border:var(--ax-border-width) solid {{ o.mailBd }};border-radius:var(--ax-radius-full);background:{{ o.mailBg }};font-size:0.8125rem;font-weight:500;color:{{ o.mailInk }}">{{ o.mailLabel }}</span></sc-if><sc-if value="{{ o.notAppt }}" hint-placeholder-val="{{ true }}">{{ o.type }}</sc-if></td>
                         </sc-if>
                         <sc-if value="{{ o.showFormat }}" hint-placeholder-val="{{ true }}">
-                          <td class="ca-utd" style="white-space:nowrap;font-size:var(--ax-text-sm);color:var(--ax-text-secondary)"><sc-if value="{{ o.fmtDigital }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;padding:var(--ax-space-0-5) 0.625rem;border:var(--ax-border-width) solid #B9E6FE;border-radius:var(--ax-radius-full);background:#F0F9FF;font-size:0.8125rem;font-weight:500;color:#065986">Digital</span></sc-if><sc-if value="{{ o.fmtPaper }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;padding:var(--ax-space-0-5) 0.625rem;border:var(--ax-border-width) solid #FEDF89;border-radius:var(--ax-radius-full);background:#FFFAEB;font-size:0.8125rem;font-weight:500;color:#B54708">Paper</span></sc-if><sc-if value="{{ o.fmtMixed }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;gap:var(--ax-space-1-5)"><span style="display:inline-flex;align-items:center;padding:var(--ax-space-0-5) 0.625rem;border:var(--ax-border-width) solid #B9E6FE;border-radius:var(--ax-radius-full);background:#F0F9FF;font-size:0.8125rem;font-weight:500;color:#065986;gap:var(--ax-space-1);white-space:pre">{{ o.nDigital }} Digital</span><span style="display:inline-flex;align-items:center;padding:var(--ax-space-0-5) 0.625rem;border:var(--ax-border-width) solid #FEDF89;border-radius:var(--ax-radius-full);background:#FFFAEB;font-size:0.8125rem;font-weight:500;color:#B54708;gap:var(--ax-space-1);white-space:pre">{{ o.nPaper }} Paper</span></span></sc-if><sc-if value="{{ o.fmtNone }}" hint-placeholder-val="{{ false }}">—</sc-if></td>
+                          <td class="ca-utd" style="white-space:nowrap;font-size:var(--ax-text-sm);color:var(--ax-text-secondary)"><sc-if value="{{ o.fmtDigital }}" hint-placeholder-val="{{ false }}"><span class="ca-plain" style="display:inline-flex;align-items:center;padding:var(--ax-space-0-5) 0.625rem;border:var(--ax-border-width) solid #B9E6FE;border-radius:var(--ax-radius-full);background:#F0F9FF;font-size:0.8125rem;font-weight:500;color:#065986">Digital</span></sc-if><sc-if value="{{ o.fmtPaper }}" hint-placeholder-val="{{ false }}"><span class="ca-plain" style="display:inline-flex;align-items:center;padding:var(--ax-space-0-5) 0.625rem;border:var(--ax-border-width) solid #FEDF89;border-radius:var(--ax-radius-full);background:#FFFAEB;font-size:0.8125rem;font-weight:500;color:#B54708">Paper</span></sc-if><sc-if value="{{ o.fmtMixed }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;gap:var(--ax-space-1-5)"><span class="ca-plain" style="display:inline-flex;align-items:center;padding:var(--ax-space-0-5) 0.625rem;border:var(--ax-border-width) solid #B9E6FE;border-radius:var(--ax-radius-full);background:#F0F9FF;font-size:0.8125rem;font-weight:500;color:#065986;gap:var(--ax-space-1);white-space:pre">{{ o.nDigital }} Digital</span><span class="ca-plain" style="display:inline-flex;align-items:center;padding:var(--ax-space-0-5) 0.625rem;border:var(--ax-border-width) solid #FEDF89;border-radius:var(--ax-radius-full);background:#FFFAEB;font-size:0.8125rem;font-weight:500;color:#B54708;gap:var(--ax-space-1);white-space:pre">{{ o.nPaper }} Paper</span></span></sc-if><sc-if value="{{ o.fmtNone }}" hint-placeholder-val="{{ false }}">—</sc-if></td>
                         </sc-if>
                         <td class="ca-utd" style="white-space:nowrap;font-size:var(--ax-text-sm);color:var(--ax-text-secondary)">{{ o.service }}</td>
                         <sc-if value="{{ o.showIssued }}" hint-placeholder-val="{{ false }}">
@@ -1917,7 +1913,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--ax-space-3)">
               <h1 style="margin:0;font-size:1.5rem;font-weight:600;letter-spacing:-.01em;color:var(--ax-text-primary)">Review &amp; Issue {{ bpOrderId }}</h1>
               <sc-if value="{{ bpIsBulk }}" hint-placeholder-val="{{ true }}">
-                <span style="display:inline-flex;align-items:center;gap:0.4375rem;padding:var(--ax-space-1) var(--ax-space-3);border:var(--ax-border-width) solid #BEDBF7;border-radius:624.9375rem;background:#EFF6FE;font-size:0.8438rem;font-weight:600;color:#0074C2"><span aria-hidden="true" style="width:0.4375rem;height:0.4375rem;border-radius:50%;background:#0074C2"></span>Bulk Processing</span>
+                <span class="ca-plain" style="display:inline-flex;align-items:center;gap:0.4375rem;padding:var(--ax-space-1) var(--ax-space-3);border:var(--ax-border-width) solid #BEDBF7;border-radius:624.9375rem;background:#EFF6FE;font-size:0.8438rem;font-weight:600;color:#0074C2"><span aria-hidden="true" style="width:0.4375rem;height:0.4375rem;border-radius:50%;background:#0074C2"></span>Bulk Processing</span>
               </sc-if>
             </div>
             <p style="display:flex;flex-wrap:wrap;align-items:center;gap:0.625rem;margin:var(--ax-space-1-5) 0 0;font-size:var(--ax-text-sm);color:var(--ax-text-secondary)">
@@ -2162,7 +2158,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                   </div>
                   <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:0.625rem;column-gap:var(--ax-space-4);align-items:center;margin-top:0.875rem">
                     <span style="font-size:var(--ax-text-sm);color:var(--ax-text-secondary)">Product Type</span>
-                    <span style="justify-self:end"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="info" size="sm" pill="{{ true }}" hint-size="auto,24px">{{ bpProductType }}</x-import></span>
+                    <span style="justify-self:end"><span class="ca-txt">{{ bpProductType }}</span></span>
                     <span style="font-size:var(--ax-text-sm);color:var(--ax-text-secondary)">Customer Name</span><span style="justify-self:end;font-size:var(--ax-text-sm);font-weight:600;color:var(--ax-text-primary)">{{ bpCustomer }}</span>
                     <span style="font-size:var(--ax-text-sm);color:var(--ax-text-secondary)">Document Type</span><span style="justify-self:end;font-size:var(--ax-text-sm);font-weight:600;color:var(--ax-text-primary)">{{ bpDocType }}</span>
                     <span style="font-size:var(--ax-text-sm);color:var(--ax-text-secondary)">Document Description</span><span style="justify-self:end;font-size:var(--ax-text-sm);font-weight:600;color:var(--ax-text-primary)">{{ bpDocDesc }}</span>
@@ -2585,12 +2581,12 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
 
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--ax-space-3)">
             <h1 style="margin:0;font-size:1.5rem;font-weight:600;letter-spacing:-.01em;color:var(--ax-text-primary)">Order Details {{ childId }}</h1>
-            <sc-if value="{{ childIncomplete }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5);height:1.5rem;padding:0 0.625rem;border:var(--ax-border-width) solid #B9A3DC;border-radius:624.9375rem;background:#F5F1FB;font-size:var(--ax-text-xs);font-weight:500;color:#4C2A85"><span aria-hidden="true" style="width:0.375rem;height:0.375rem;border-radius:50%;background:#4C2A85"></span>{{ childStatus }}</span></sc-if>
+            <sc-if value="{{ childIncomplete }}" hint-placeholder-val="{{ false }}"><span class="ca-plain" style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5);height:1.5rem;padding:0 0.625rem;border:var(--ax-border-width) solid #B9A3DC;border-radius:624.9375rem;background:#F5F1FB;font-size:var(--ax-text-xs);font-weight:500;color:#4C2A85"><span aria-hidden="true" style="width:0.375rem;height:0.375rem;border-radius:50%;background:#4C2A85"></span>{{ childStatus }}</span></sc-if>
             <sc-if value="{{ childIncompleteNot }}" hint-placeholder-val="{{ true }}">
-            <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="{{ childStatusColor }}" size="sm" pill="{{ true }}" hint-size="auto,24px">{{ childStatus }}</x-import>
+            <span class="ca-txt">{{ childStatus }}</span>
             </sc-if>
             <sc-if value="{{ childRefunded }}" hint-placeholder-val="{{ false }}">
-              <span style="display:inline-flex;align-items:center;height:1.375rem;padding:0 var(--ax-space-2);border:var(--ax-border-width) solid var(--ax-gray-300);border-radius:624.9375rem;background:var(--ax-gray-50);font-size:0.7188rem;font-weight:600;color:var(--ax-text-secondary)">Refunded</span>
+              <span class="ca-plain" style="display:inline-flex;align-items:center;height:1.375rem;padding:0 var(--ax-space-2);border:var(--ax-border-width) solid var(--ax-gray-300);border-radius:624.9375rem;background:var(--ax-gray-50);font-size:0.7188rem;font-weight:600;color:var(--ax-text-secondary)">Refunded</span>
             </sc-if>
             <div style="flex:1;min-width:0.5rem"></div>
             <div style="display:flex;flex-wrap:wrap;gap:0.625rem">
@@ -2757,7 +2753,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
               </div>
               <div class="ca-kv">
                 <span style="font-size:var(--ax-text-sm);color:var(--ax-text-secondary)">Product Type</span>
-                <span style="display:inline-flex;align-items:center;gap:0.625rem;font-size:var(--ax-text-sm);color:var(--ax-text-primary)">{{ childProduct }}<span style="display:inline-flex;align-items:center;height:1.375rem;padding:0 0.5625rem;border:var(--ax-border-width) solid {{ childVariantBorder }};border-radius:624.9375rem;background:{{ childVariantBg }};font-size:var(--ax-text-xs);font-weight:600;color:{{ childVariantInk }}">{{ childVariant }}</span></span>
+                <span style="display:inline-flex;align-items:center;gap:0.625rem;font-size:var(--ax-text-sm);color:var(--ax-text-primary)">{{ childProduct }}<span class="ca-plain" style="display:inline-flex;align-items:center;height:1.375rem;padding:0 0.5625rem;border:var(--ax-border-width) solid {{ childVariantBorder }};border-radius:624.9375rem;background:{{ childVariantBg }};font-size:var(--ax-text-xs);font-weight:600;color:{{ childVariantInk }}">{{ childVariant }}</span></span>
                 <sc-for list="{{ childDocRows }}" as="row" hint-placeholder-count="6">
                   <span style="font-size:var(--ax-text-sm);color:var(--ax-text-secondary)">{{ row.k }}</span><span style="font-size:var(--ax-text-sm);color:var(--ax-text-primary);overflow-wrap:anywhere">{{ row.v }}</span>
                 </sc-for>
@@ -2898,11 +2894,11 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
             <div style="flex:1;min-width:16.25rem">
               <h1 style="margin:0;font-size:1.5rem;font-weight:600;letter-spacing:-.01em;color:var(--ax-text-primary)">Order Overview {{ ovId }}</h1>
               <div style="display:flex;align-items:center;gap:0.625rem;margin-top:var(--ax-space-2)">
-                <sc-if value="{{ ovIncomplete }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5);height:1.5rem;padding:0 0.625rem;border:var(--ax-border-width) solid #B9A3DC;border-radius:624.9375rem;background:#F5F1FB;font-size:var(--ax-text-xs);font-weight:500;color:#4C2A85"><span aria-hidden="true" style="width:0.375rem;height:0.375rem;border-radius:50%;background:#4C2A85"></span>{{ ovStatus }}</span></sc-if>
+                <sc-if value="{{ ovIncomplete }}" hint-placeholder-val="{{ false }}"><span class="ca-plain" style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5);height:1.5rem;padding:0 0.625rem;border:var(--ax-border-width) solid #B9A3DC;border-radius:624.9375rem;background:#F5F1FB;font-size:var(--ax-text-xs);font-weight:500;color:#4C2A85"><span aria-hidden="true" style="width:0.375rem;height:0.375rem;border-radius:50%;background:#4C2A85"></span>{{ ovStatus }}</span></sc-if>
                 <sc-if value="{{ ovIncompleteNot }}" hint-placeholder-val="{{ true }}">
-                <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="{{ ovStatusColor }}" size="sm" pill="{{ true }}" dot="{{ true }}" hint-size="auto,24px">{{ ovStatus }}</x-import>
+                <span class="ca-txt">{{ ovStatus }}</span>
                 </sc-if>
-                <sc-if value="{{ ovInPerson }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;padding:var(--ax-space-0-5) 0.625rem;border:var(--ax-border-width) solid #99D8CF;border-radius:var(--ax-radius-full);background:#E8F7F4;font-size:0.8125rem;font-weight:500;color:#0B5F54">In-Person</span></sc-if>
+                <sc-if value="{{ ovInPerson }}" hint-placeholder-val="{{ false }}"><span class="ca-plain" style="display:inline-flex;align-items:center;padding:var(--ax-space-0-5) 0.625rem;border:var(--ax-border-width) solid #99D8CF;border-radius:var(--ax-radius-full);background:#E8F7F4;font-size:0.8125rem;font-weight:500;color:#0B5F54">In-Person</span></sc-if>
                 <span style="font-size:var(--ax-text-sm);color:var(--ax-text-secondary)">Placed on <strong style="color:var(--ax-text-primary)">{{ ovPlaced }}</strong></span>
               </div>
             </div>
@@ -2947,7 +2943,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                 <span style="font-size:var(--ax-text-sm);color:var(--ax-text-secondary)">Payment Status</span><span style="font-size:var(--ax-text-sm);font-weight:600;color:{{ ovPayStatusColor }}">{{ ovPayStatus }}</span>
                 <sc-if value="{{ ovHasRefund }}" hint-placeholder-val="{{ false }}">
                   <span style="font-size:var(--ax-text-sm);color:var(--ax-text-secondary)">Refund Status</span>
-                  <span><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="{{ ovRefundColor }}" size="sm" pill="{{ true }}" hint-size="auto,24px">{{ ovRefundStatus }}</x-import></span>
+                  <span><span class="ca-txt">{{ ovRefundStatus }}</span></span>
                 </sc-if>
                 <span style="font-size:var(--ax-text-sm);color:var(--ax-text-secondary)">Payment Type</span><span style="font-size:var(--ax-text-sm);font-weight:600;color:var(--ax-text-primary)">{{ ovPayType }}</span>
               </div>
@@ -2979,10 +2975,10 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                     <div style="display:flex;align-items:center;gap:var(--ax-space-3);flex-wrap:wrap;flex:1;min-width:0">
                       <span style="font-size:var(--ax-text-lg);font-weight:600;color:var(--ax-text-primary);overflow-wrap:anywhere">{{ d.cTitle }}</span>
                       <span style="display:inline-flex;align-items:center;gap:var(--ax-space-2);flex-wrap:wrap">
-                        <sc-if value="{{ d.isIncomplete }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5);height:1.75rem;padding:0 var(--ax-space-3);border:var(--ax-border-width) solid #B9A3DC;border-radius:624.9375rem;background:#F5F1FB;font-size:0.8125rem;font-weight:500;color:#4C2A85">{{ d.status }}</span></sc-if>
-                        <sc-if value="{{ d.notIncomplete }}" hint-placeholder-val="{{ true }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="{{ d.statusColor }}" pill="{{ true }}" size="lg" dot="{{ true }}" hint-size="auto,28px">{{ d.status }}</x-import></sc-if>
-                        <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="{{ d.cFmtColor }}" pill="{{ true }}" size="lg" hint-size="auto,28px">{{ d.cFmt }}</x-import>
-                        <sc-if value="{{ d.cAdoption }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="info" pill="{{ true }}" size="lg" hint-size="auto,28px">Adoption</x-import></sc-if>
+                        <sc-if value="{{ d.isIncomplete }}" hint-placeholder-val="{{ false }}"><span class="ca-plain" style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5);height:1.75rem;padding:0 var(--ax-space-3);border:var(--ax-border-width) solid #B9A3DC;border-radius:624.9375rem;background:#F5F1FB;font-size:0.8125rem;font-weight:500;color:#4C2A85">{{ d.status }}</span></sc-if>
+                        <sc-if value="{{ d.notIncomplete }}" hint-placeholder-val="{{ true }}"><span class="ca-txt">{{ d.status }}</span></sc-if>
+                        <span class="ca-txt">{{ d.cFmt }}</span>
+                        <sc-if value="{{ d.cAdoption }}" hint-placeholder-val="{{ false }}"><span class="ca-txt">Adoption</span></sc-if>
                       </span>
                     </div>
                     <div onClick="{{ stopProp }}" style="display:flex;align-items:center;gap:var(--ax-space-1)">
@@ -3120,7 +3116,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                     <div><div style="font-size:0.7813rem;color:var(--ax-text-tertiary)">Company</div><div style="font-size:var(--ax-text-sm);font-weight:500">{{ coReqOrg }}</div></div>
                     <div><div style="font-size:0.7813rem;color:var(--ax-text-tertiary)">Order Type</div><div style="font-size:var(--ax-text-sm);font-weight:500">{{ coReqType }}</div></div>
                     <sc-if value="{{ coReqHasAddr }}" hint-placeholder-val="{{ false }}">
-                      <div><div style="display:flex;align-items:center;gap:var(--ax-space-2)"><span style="font-size:0.7813rem;color:var(--ax-text-tertiary)">Address</span><sc-if value="{{ coReqDelivery }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="brand" size="sm" pill="{{ true }}" hint-size="auto,20px">Delivery</x-import></sc-if></div><div style="font-size:var(--ax-text-sm);font-weight:500">{{ coReqAddrLine }}</div></div>
+                      <div><div style="display:flex;align-items:center;gap:var(--ax-space-2)"><span style="font-size:0.7813rem;color:var(--ax-text-tertiary)">Address</span><sc-if value="{{ coReqDelivery }}" hint-placeholder-val="{{ false }}"><span class="ca-txt">Delivery</span></sc-if></div><div style="font-size:var(--ax-text-sm);font-weight:500">{{ coReqAddrLine }}</div></div>
                     </sc-if>
                   </div>
                   <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="secondary" size="sm" leading-icon="{{ iconPencil }}" onClick="{{ coEditReq }}" hint-size="auto,32px">Edit</x-import>
@@ -3255,7 +3251,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                   <sc-if value="{{ coCustAddrSummary }}" hint-placeholder-val="{{ false }}">
                     <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:var(--ax-space-3);padding-top:var(--ax-space-2);border-top:var(--ax-border-width) solid var(--ax-gray-100)">
                       <div>
-                        <div style="display:flex;align-items:center;gap:var(--ax-space-2)"><span style="font-size:0.7813rem;color:var(--ax-text-tertiary)">Customer Address</span><sc-if value="{{ coCustDelivery }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="brand" size="sm" pill="{{ true }}" hint-size="auto,20px">Delivery</x-import></sc-if></div>
+                        <div style="display:flex;align-items:center;gap:var(--ax-space-2)"><span style="font-size:0.7813rem;color:var(--ax-text-tertiary)">Customer Address</span><sc-if value="{{ coCustDelivery }}" hint-placeholder-val="{{ false }}"><span class="ca-txt">Delivery</span></sc-if></div>
                         <div style="font-size:var(--ax-text-sm);font-weight:500">{{ coCustAddrLine }}</div>
                       </div>
                       <div style="display:flex;align-items:center;gap:0.875rem;flex-shrink:0">
@@ -3682,8 +3678,8 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
           </div>
           <sc-if value="{{ dupPaid }}" hint-placeholder-val="{{ false }}">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.625rem;margin:-0.5rem 0 var(--ax-space-4)">
-              <span style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5);height:1.5rem;padding:0 0.625rem;border:var(--ax-border-width) solid {{ dupStatusBorder }};border-radius:624.9375rem;background:{{ dupStatusBg }};font-size:var(--ax-text-xs);font-weight:500;color:{{ dupStatusInk }}">{{ dupStatusLabel }}</span>
-              <sc-if value="{{ dupQr }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;padding:var(--ax-space-0-5) 0.625rem;border:var(--ax-border-width) solid #99D8CF;border-radius:var(--ax-radius-full);background:#E8F7F4;font-size:0.8125rem;font-weight:500;color:#0B5F54">In-Person</span></sc-if>
+              <span class="ca-plain" style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5);height:1.5rem;padding:0 0.625rem;border:var(--ax-border-width) solid {{ dupStatusBorder }};border-radius:624.9375rem;background:{{ dupStatusBg }};font-size:var(--ax-text-xs);font-weight:500;color:{{ dupStatusInk }}">{{ dupStatusLabel }}</span>
+              <sc-if value="{{ dupQr }}" hint-placeholder-val="{{ false }}"><span class="ca-plain" style="display:inline-flex;align-items:center;padding:var(--ax-space-0-5) 0.625rem;border:var(--ax-border-width) solid #99D8CF;border-radius:var(--ax-radius-full);background:#E8F7F4;font-size:0.8125rem;font-weight:500;color:#0B5F54">In-Person</span></sc-if>
               <span aria-hidden="true" style="width:0.0625rem;height:0.875rem;background:var(--ax-gray-300)"></span>
               <span style="font-size:0.8438rem;color:var(--ax-text-secondary);font-weight:700">Placed on {{ dupPaidPlaced }}</span>
               <span aria-hidden="true" style="width:0.0625rem;height:0.875rem;background:var(--ax-gray-300)"></span><sc-if value="{{ dupQrIdle }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="link" size="sm" leading-icon="{{ iconPrint }}" onClick="{{ dupPrintForm }}" aria-label="Print Delivery Form" hint-size="auto,24px">Print Delivery Form</x-import></sc-if><sc-if value="{{ dupFormBusy }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="link" size="sm" disabled="{{ true }}" aria-busy="true" hint-size="auto,24px"><span style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5)"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Spinner" size="14" hint-size="14px,14px"></x-import>Preparing to print…</span></x-import></sc-if><span role="status" aria-live="polite" class="ca-sr">{{ dupFormStatus }}</span>
@@ -3705,8 +3701,8 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
               <span style="font-size:0.8438rem;color:var(--ax-text-tertiary)"><b style="font-weight:600;color:var(--ax-text-secondary)">{{ cpReadyCount }} of {{ cpTotal }}</b> ready</span>
             </div>
             <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:0.625rem">
-              <span style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5);padding:0.1875rem var(--ax-space-3);border:var(--ax-border-width) solid #B9E6FE;border-radius:var(--ax-radius-full);background:#F0F9FF;font-size:0.8125rem;font-weight:500;color:#065986"><b style="font-weight:600">{{ cpDigitalN }}</b> Digital</span>
-              <span style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5);padding:0.1875rem var(--ax-space-3);border:var(--ax-border-width) solid #FEDF89;border-radius:var(--ax-radius-full);background:#FFFAEB;font-size:0.8125rem;font-weight:500;color:#B54708"><b style="font-weight:600">{{ cpPaperN }}</b> Paper</span>
+              <span class="ca-plain" style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5);padding:0.1875rem var(--ax-space-3);border:var(--ax-border-width) solid #B9E6FE;border-radius:var(--ax-radius-full);background:#F0F9FF;font-size:0.8125rem;font-weight:500;color:#065986"><b style="font-weight:600">{{ cpDigitalN }}</b> Digital</span>
+              <span class="ca-plain" style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5);padding:0.1875rem var(--ax-space-3);border:var(--ax-border-width) solid #FEDF89;border-radius:var(--ax-radius-full);background:#FFFAEB;font-size:0.8125rem;font-weight:500;color:#B54708"><b style="font-weight:600">{{ cpPaperN }}</b> Paper</span>
               <span style="display:inline-flex;align-items:baseline;gap:var(--ax-space-0-5);line-height:1"><span style="font-size:1.75rem;font-weight:700;color:var(--ax-text-primary)">{{ cpTotal }}</span><span style="font-size:1.375rem;font-weight:400;color:var(--ax-text-tertiary)">/35</span></span>
             </div>
           </div>
@@ -3720,10 +3716,10 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                     <span onClick="{{ stopProp }}" style="display:{{ d.cpCbDisp }};align-items:center"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Checkbox" size="md" checked="{{ d.cpSelOn }}" onChange="{{ d.cpToggleSel }}" aria-label="{{ d.dsCbLabel }}" hint-size="20px,20px"></x-import></span>
                     <span style="font-size:var(--ax-text-lg);font-weight:600;color:var(--ax-text-primary);overflow-wrap:anywhere">{{ d.cpTitle }}</span>
                     <span style="display:inline-flex;align-items:center;gap:var(--ax-space-2);flex-wrap:wrap">
-                      <sc-if value="{{ d.cpReady }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="success" pill="{{ true }}" size="lg" hint-size="auto,28px"><i class="bi bi-check-circle-fill" aria-hidden="true"></i>Ready</x-import></sc-if>
-                      <sc-if value="{{ d.cpNotReady }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="danger" pill="{{ true }}" size="lg" hint-size="auto,28px"><i class="bi bi-x-circle-fill" aria-hidden="true"></i>{{ d.cpStatus }}</x-import></sc-if>
-                      <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="{{ d.cpFmtColor }}" pill="{{ true }}" size="lg" hint-size="auto,28px">{{ d.cpFmt }}</x-import>
-                      <sc-if value="{{ d.cpAdoption }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="info" pill="{{ true }}" size="lg" hint-size="auto,28px">Adoption</x-import></sc-if>
+                      <sc-if value="{{ d.cpReady }}" hint-placeholder-val="{{ false }}"><span class="ca-txt">Ready</span></sc-if>
+                      <sc-if value="{{ d.cpNotReady }}" hint-placeholder-val="{{ false }}"><span class="ca-txt">{{ d.cpStatus }}</span></sc-if>
+                      <span class="ca-txt">{{ d.cpFmt }}</span>
+                      <sc-if value="{{ d.cpAdoption }}" hint-placeholder-val="{{ false }}"><span class="ca-txt">Adoption</span></sc-if>
                     </span>
                   </div>
                   <div onClick="{{ stopProp }}" style="display:flex;align-items:center;gap:var(--ax-space-1)">
@@ -3818,8 +3814,8 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
               <p style="margin:var(--ax-space-1-5) 0 0;font-size:var(--ax-text-sm);color:var(--ax-text-secondary);text-wrap:pretty">{{ dupSubtitle }}</p>
               <sc-if value="{{ dupPaid }}" hint-placeholder-val="{{ false }}">
                 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.625rem;margin-top:0.625rem">
-                  <span style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5);height:1.5rem;padding:0 0.625rem;border:var(--ax-border-width) solid {{ dupStatusBorder }};border-radius:624.9375rem;background:{{ dupStatusBg }};font-size:var(--ax-text-xs);font-weight:500;color:{{ dupStatusInk }}">{{ dupStatusLabel }}</span>
-                  <sc-if value="{{ dupQr }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;padding:var(--ax-space-0-5) 0.625rem;border:var(--ax-border-width) solid #99D8CF;border-radius:var(--ax-radius-full);background:#E8F7F4;font-size:0.8125rem;font-weight:500;color:#0B5F54">In-Person</span></sc-if>
+                  <span class="ca-plain" style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5);height:1.5rem;padding:0 0.625rem;border:var(--ax-border-width) solid {{ dupStatusBorder }};border-radius:624.9375rem;background:{{ dupStatusBg }};font-size:var(--ax-text-xs);font-weight:500;color:{{ dupStatusInk }}">{{ dupStatusLabel }}</span>
+                  <sc-if value="{{ dupQr }}" hint-placeholder-val="{{ false }}"><span class="ca-plain" style="display:inline-flex;align-items:center;padding:var(--ax-space-0-5) 0.625rem;border:var(--ax-border-width) solid #99D8CF;border-radius:var(--ax-radius-full);background:#E8F7F4;font-size:0.8125rem;font-weight:500;color:#0B5F54">In-Person</span></sc-if>
                   
                   <span aria-hidden="true" style="width:0.0625rem;height:0.875rem;background:var(--ax-gray-300)"></span>
                   <span style="font-size: 0.8438rem; color: var(--ax-text-secondary); font-weight: 700">Placed on {{ dupPaidPlaced }}</span>
@@ -3867,8 +3863,8 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
               <span style="font-size:0.8438rem;color:var(--ax-text-tertiary)"><b style="font-weight:600;color:var(--ax-text-secondary)">{{ sxReadyCount }} of {{ cpTotal }}</b> ready · each copy needs its own uploaded document</span>
             </div>
             <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:0.625rem">
-              <span style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5);padding:0.1875rem var(--ax-space-3);border:var(--ax-border-width) solid #B9E6FE;border-radius:var(--ax-radius-full);background:#F0F9FF;font-size:0.8125rem;font-weight:500;color:#065986"><b style="font-weight:600">{{ cpDigitalN }}</b> Digital</span>
-              <span style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5);padding:0.1875rem var(--ax-space-3);border:var(--ax-border-width) solid #FEDF89;border-radius:var(--ax-radius-full);background:#FFFAEB;font-size:0.8125rem;font-weight:500;color:#B54708"><b style="font-weight:600">{{ cpPaperN }}</b> Paper</span>
+              <span class="ca-plain" style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5);padding:0.1875rem var(--ax-space-3);border:var(--ax-border-width) solid #B9E6FE;border-radius:var(--ax-radius-full);background:#F0F9FF;font-size:0.8125rem;font-weight:500;color:#065986"><b style="font-weight:600">{{ cpDigitalN }}</b> Digital</span>
+              <span class="ca-plain" style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5);padding:0.1875rem var(--ax-space-3);border:var(--ax-border-width) solid #FEDF89;border-radius:var(--ax-radius-full);background:#FFFAEB;font-size:0.8125rem;font-weight:500;color:#B54708"><b style="font-weight:600">{{ cpPaperN }}</b> Paper</span>
               <span style="display:inline-flex;align-items:baseline;gap:var(--ax-space-0-5);line-height:1"><span style="font-size:1.75rem;font-weight:700;color:var(--ax-text-primary)">{{ cpTotal }}</span><span style="font-size: 1.75rem; font-weight: 400; color: var(--ax-text-tertiary)">/35</span></span>
             </div>
           </div>
@@ -3889,13 +3885,13 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                     <sc-if value="{{ d.dsCb }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Checkbox" size="md" checked="{{ d.dsSelOn }}" onChange="{{ d.dsToggleSel }}" aria-label="{{ d.dsCbLabel }}" hint-size="20px,20px"></x-import></span></sc-if>
                     <button type="button" onClick="{{ d.toggle }}" aria-expanded="{{ d.open }}" style="display:flex;align-items:center;gap:var(--ax-space-3);flex:1;min-width:0;padding:0;border:none;background:transparent;font:inherit;text-align:left;cursor:pointer">
                       <span style="font-size:0.9375rem;font-weight:600;color:var(--ax-text-primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ d.title }}</span>
-                      <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="{{ d.cpFmtColor }}" pill="{{ true }}" size="lg" hint-size="auto,28px">{{ d.cpFmt }}</x-import>
+                      <span class="ca-txt">{{ d.cpFmt }}</span>
                       <sc-if value="{{ d.showStatus }}" hint-placeholder-val="{{ true }}">
-                        <span style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5);flex-shrink:0;padding:0.1875rem 0.625rem;border-radius:624.9375rem;background:{{ d.statusBg }};font-size:0.7813rem;font-weight:600;color:{{ d.statusInk }}"><i class="{{ d.statusIcon }}" aria-hidden="true" style="font-size:0.6875rem"></i>{{ d.statusLabel }}</span>
+                        <span class="ca-plain" style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5);flex-shrink:0;padding:0.1875rem 0.625rem;border-radius:624.9375rem;background:{{ d.statusBg }};font-size:0.7813rem;font-weight:600;color:{{ d.statusInk }}"><i class="{{ d.statusIcon }}" aria-hidden="true" style="font-size:0.6875rem"></i>{{ d.statusLabel }}</span>
                       </sc-if>
                       <sc-if value="{{ d.showMix }}" hint-placeholder-val="{{ false }}">
-                        <span style="display:inline-flex;align-items:center;flex-shrink:0;padding:var(--ax-space-0-5) 0.625rem;border:var(--ax-border-width) solid {{ d.mixFulBd }};border-radius:var(--ax-radius-full);background:{{ d.mixFulBg }};font-size:0.7813rem;font-weight:500;color:{{ d.mixFulInk }}">{{ d.mixFul }}</span>
-                        <span style="display:inline-flex;align-items:center;flex-shrink:0;padding:var(--ax-space-0-5) 0.625rem;border:var(--ax-border-width) solid {{ d.mixPayBd }};border-radius:var(--ax-radius-full);background:{{ d.mixPayBg }};font-size:0.7813rem;font-weight:500;color:{{ d.mixPayInk }}">{{ d.mixPay }}</span>
+                        <span class="ca-plain" style="display:inline-flex;align-items:center;flex-shrink:0;padding:var(--ax-space-0-5) 0.625rem;border:var(--ax-border-width) solid {{ d.mixFulBd }};border-radius:var(--ax-radius-full);background:{{ d.mixFulBg }};font-size:0.7813rem;font-weight:500;color:{{ d.mixFulInk }}">{{ d.mixFul }}</span>
+                        <span class="ca-plain" style="display:inline-flex;align-items:center;flex-shrink:0;padding:var(--ax-space-0-5) 0.625rem;border:var(--ax-border-width) solid {{ d.mixPayBd }};border-radius:var(--ax-radius-full);background:{{ d.mixPayBg }};font-size:0.7813rem;font-weight:500;color:{{ d.mixPayInk }}">{{ d.mixPay }}</span>
                       </sc-if>
                     </button>
                     <sc-if value="{{ d.copyMode }}" hint-placeholder-val="{{ false }}">
@@ -4057,7 +4053,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--ax-space-3);padding:0.875rem var(--ax-space-4);border-top:var(--ax-border-width) solid var(--ax-gray-200);border-bottom:var(--ax-border-width) solid var(--ax-gray-200)">
                         <span style="font-size:var(--ax-text-sm);font-weight:600;color:var(--ax-text-primary)">Document Information</span>
                         <sc-if value="{{ d.notReady }}" hint-placeholder-val="{{ false }}">
-                          <span style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5);padding:0.1875rem 0.625rem;border-radius:624.9375rem;background:#FEF3F2;font-size:0.7813rem;font-weight:600;color:#D92D20"><i class="bi bi-x-circle-fill" aria-hidden="true" style="font-size:0.6875rem"></i>{{ d.docBadgeLabel }}</span>
+                          <span class="ca-plain" style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5);padding:0.1875rem 0.625rem;border-radius:624.9375rem;background:#FEF3F2;font-size:0.7813rem;font-weight:600;color:#D92D20"><i class="bi bi-x-circle-fill" aria-hidden="true" style="font-size:0.6875rem"></i>{{ d.docBadgeLabel }}</span>
                         </sc-if>
                         <sc-if value="{{ d.docClosed }}" hint-placeholder-val="{{ false }}">
                           <span style="flex:1;min-width:0;font-size:0.8438rem;color:{{ d.docSumColor }};overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ d.docSummary }}</span>
@@ -4215,7 +4211,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                   <div>
                     <div style="display:flex;align-items:center;gap:0.625rem">
                       <h2 style="margin:0;font-size:1.0625rem;font-weight:600;color:var(--ax-text-primary)">Order Summary</h2>
-                      <span style="padding:var(--ax-space-0-5) 0.625rem;border-radius:var(--ax-radius-full);background:rgba(31,148,92,.12);font-size:0.7813rem;font-weight:600;color:#198754">{{ pvCountLabel }}</span>
+                      <span class="ca-plain" style="padding:var(--ax-space-0-5) 0.625rem;border-radius:var(--ax-radius-full);background:rgba(31,148,92,.12);font-size:0.7813rem;font-weight:600;color:#198754">{{ pvCountLabel }}</span>
                     </div>
                     <p style="margin:var(--ax-space-1) 0 0;font-size:0.8438rem;color:var(--ax-text-secondary)">Pulled from the details you entered in Add Order Information.</p>
                   </div>
@@ -4476,7 +4472,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                           <sc-for list="{{ pvDevices }}" as="d" hint-placeholder-count="3">
                             <button type="button" onClick="{{ d.pick }}" disabled="{{ d.offline }}" style="display:flex;align-items:center;justify-content:space-between;gap:var(--ax-space-3);padding:var(--ax-space-3) 0.875rem;border:0.0938rem solid {{ d.border }};border-radius:var(--ax-radius-md);background:{{ d.bg }};font-family:inherit;font-size:var(--ax-text-sm);font-weight:500;color:{{ d.ink }};cursor:{{ d.cursor }};text-align:left;transition:background .12s ease" style-hover="background:#FAFBFC">
                               {{ d.label }}
-                              <span style="padding:var(--ax-space-0-5) 0.625rem;border-radius:var(--ax-radius-full);background:{{ d.statusBg }};font-size:0.7813rem;font-weight:600;color:{{ d.statusInk }}">{{ d.statusLabel }}</span>
+                              <span class="ca-plain" style="padding:var(--ax-space-0-5) 0.625rem;border-radius:var(--ax-radius-full);background:{{ d.statusBg }};font-size:0.7813rem;font-weight:600;color:{{ d.statusInk }}">{{ d.statusLabel }}</span>
                             </button>
                           </sc-for>
                         </div>
@@ -4568,12 +4564,12 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                 </div>
                 <div style="display:flex;flex-direction:column;align-items:flex-end;gap:var(--ax-space-1-5)">
                   <sc-if value="{{ pcIsNoBill }}" hint-placeholder-val="{{ false }}">
-                    <span style="padding:0.1875rem var(--ax-space-3);border:var(--ax-border-width) solid #E9D7FE;border-radius:var(--ax-radius-full);background:#F9F5FF;font-size:var(--ax-text-xs);font-weight:600;letter-spacing:.04em;color:#6941C6;white-space:nowrap">PAID BY DELMARVA SECRETARY OF STATE</span>
+                    <span class="ca-plain" style="padding:0.1875rem var(--ax-space-3);border:var(--ax-border-width) solid #E9D7FE;border-radius:var(--ax-radius-full);background:#F9F5FF;font-size:var(--ax-text-xs);font-weight:600;letter-spacing:.04em;color:#6941C6;white-space:nowrap">PAID BY DELMARVA SECRETARY OF STATE</span>
                   </sc-if>
                   <sc-if value="{{ pcIsPaid }}" hint-placeholder-val="{{ true }}">
-                    <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="{{ pcStatusColor }}" size="sm" pill="{{ true }}" hint-size="auto,24px">{{ pcStatusBadge }}</x-import>
+                    <span class="ca-txt">{{ pcStatusBadge }}</span>
                   </sc-if>
-                  <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="{{ pcPaidColor }}" size="sm" pill="{{ true }}" hint-size="auto,24px">{{ pcPaidBadge }}</x-import>
+                  <span class="ca-txt">{{ pcPaidBadge }}</span>
                 </div>
               </section>
 
@@ -4729,7 +4725,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
 
                 <div style="display:flex;align-items:center;gap:0.625rem;margin-top:1.125rem">
                   <span style="font-size:var(--ax-text-sm);font-weight:500;color:var(--ax-text-secondary)">Language</span>
-                  <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="info" size="sm" hint-size="auto,22px">Coming Soon</x-import>
+                  <span class="ca-txt">Coming Soon</span>
                 </div>
                 <div style="margin-top:var(--ax-space-1-5)">
                   <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Select" size="md" value="English US (Default)" disabled="{{ true }}" readOnly="{{ true }}" hint-size="100%,44px">
@@ -5279,7 +5275,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                   <sc-for list="{{ invLevels }}" as="lv" hint-placeholder-count="2">
                     <button type="button" role="option" aria-selected="{{ lv.selected }}" onClick="{{ lv.pick }}" aria-disabled="{{ lv.locked }}" style="display:flex;align-items:flex-start;gap:0.625rem;width:100%;padding:0.625rem var(--ax-space-3);border:none;border-radius:var(--ax-radius-md);background:{{ lv.bg }};font-family:inherit;text-align:left;opacity:{{ lv.opacity }};cursor:{{ lv.cursor }}" style-hover="background:#F2F2F2">
                       <span style="flex:1;min-width:0">
-                        <span style="display:flex;align-items:center;gap:var(--ax-space-2)"><span style="font-size:var(--ax-text-sm);font-weight:600;color:var(--ax-text-primary)">{{ lv.label }}</span><sc-if value="{{ lv.hasTag }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="{{ lv.tagColor }}" size="sm" pill="{{ true }}" hint-size="auto,20px">{{ lv.tag }}</x-import></sc-if></span>
+                        <span style="display:flex;align-items:center;gap:var(--ax-space-2)"><span style="font-size:var(--ax-text-sm);font-weight:600;color:var(--ax-text-primary)">{{ lv.label }}</span><sc-if value="{{ lv.hasTag }}" hint-placeholder-val="{{ false }}"><span class="ca-txt">{{ lv.tag }}</span></sc-if></span>
                         <span style="display:block;margin-top:var(--ax-space-0-5);font-size:0.7813rem;color:var(--ax-text-secondary)">{{ lv.desc }}</span>
                       </span>
                       <sc-if value="{{ lv.selected }}" hint-placeholder-val="{{ false }}">
@@ -5488,7 +5484,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
               <div>
                 <div style="font-size:var(--ax-text-sm);color:var(--ax-text-secondary)">Permission</div>
                 <div style="display:flex;align-items:center;gap:var(--ax-space-2);margin-top:var(--ax-space-1-5);position:relative">
-                  <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="info" size="sm" pill="{{ true }}" hint-size="auto,24px">{{ onbLevel }}</x-import>
+                  <span class="ca-txt">{{ onbLevel }}</span>
                   <span tabIndex="0" role="button" aria-label="About this permission level" onMouseEnter="{{ onbTipOn }}" onMouseLeave="{{ onbTipOff }}" onFocus="{{ onbTipOn }}" onBlur="{{ onbTipOff }}" style="display:inline-flex;align-items:center;justify-content:center;color:var(--ax-text-tertiary);font-size:var(--ax-text-sm);cursor:help"><i class="bi bi-question-circle" aria-hidden="true"></i></span>
                   <sc-if value="{{ onbTip }}" hint-placeholder-val="{{ false }}">
                     <div role="tooltip" style="position:absolute;left:0;bottom:calc(100% + 0.5rem);z-index:5;max-width:20rem;padding:var(--ax-space-2) var(--ax-space-3);background:#101828;border-radius:var(--ax-radius-md);box-shadow:0 0.75rem 2rem rgba(10,13,18,.2);font-size:0.8125rem;line-height:1.45;color:#fff;text-wrap:pretty">{{ onbLevelDesc }}</div>
@@ -5703,7 +5699,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                   <div style="font-size:0.9375rem;font-weight:600;color:var(--ax-text-primary)">{{ d.name }}</div>
                   <div style="margin-top:var(--ax-space-0-5);font-family:'Roboto Condensed',Roboto,sans-serif;font-size:0.7813rem;letter-spacing:.03em;color:var(--ax-text-tertiary)">{{ d.id }}</div>
                 </div>
-                <sc-if value="{{ d.isIncomplete }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5);height:1.5rem;padding:0 0.625rem;border:var(--ax-border-width) solid #B9A3DC;border-radius:624.9375rem;background:#F5F1FB;font-size:var(--ax-text-xs);font-weight:500;color:#4C2A85;white-space:nowrap"><span aria-hidden="true" style="width:0.375rem;height:0.375rem;border-radius:50%;background:#4C2A85"></span>{{ d.status }}</span></sc-if><sc-if value="{{ d.notIncomplete }}" hint-placeholder-val="{{ true }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="{{ d.statusColor }}" size="sm" pill="{{ true }}" dot="{{ true }}" hint-size="auto,24px">{{ d.status }}</x-import></sc-if>
+                <sc-if value="{{ d.isIncomplete }}" hint-placeholder-val="{{ false }}"><span class="ca-plain" style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5);height:1.5rem;padding:0 0.625rem;border:var(--ax-border-width) solid #B9A3DC;border-radius:624.9375rem;background:#F5F1FB;font-size:var(--ax-text-xs);font-weight:500;color:#4C2A85;white-space:nowrap"><span aria-hidden="true" style="width:0.375rem;height:0.375rem;border-radius:50%;background:#4C2A85"></span>{{ d.status }}</span></sc-if><sc-if value="{{ d.notIncomplete }}" hint-placeholder-val="{{ true }}"><span class="ca-txt">{{ d.status }}</span></sc-if>
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:var(--ax-space-1-5)">
                 <span style="padding:0.1875rem 0.625rem;border-radius:var(--ax-radius-sm);background:var(--ax-gray-100);font-size:0.7813rem;font-weight:500;color:var(--ax-text-secondary)">{{ d.delivery }}</span>
@@ -5797,7 +5793,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                       <sc-for list="{{ rlChoices }}" as="c" hint-placeholder-count="4">
                         <button type="button" role="option" aria-selected="{{ c.selected }}" aria-disabled="{{ c.locked }}" onClick="{{ c.pick }}" style="display:flex;align-items:flex-start;gap:0.625rem;width:100%;padding:0.625rem var(--ax-space-3);border:none;border-radius:var(--ax-radius-md);background:{{ c.bg }};font-family:inherit;text-align:left;opacity:{{ c.opacity }};cursor:{{ c.cursor }}" style-hover="background:#F2F2F2">
                           <span style="flex:1;min-width:0">
-                            <span style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--ax-space-2)"><span style="font-size:var(--ax-text-sm);font-weight:600;color:var(--ax-text-primary)">{{ c.label }}</span><sc-if value="{{ c.hasTag }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="{{ c.tagColor }}" size="sm" pill="{{ true }}" hint-size="auto,20px">{{ c.tag }}</x-import></sc-if></span>
+                            <span style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--ax-space-2)"><span style="font-size:var(--ax-text-sm);font-weight:600;color:var(--ax-text-primary)">{{ c.label }}</span><sc-if value="{{ c.hasTag }}" hint-placeholder-val="{{ false }}"><span class="ca-txt">{{ c.tag }}</span></sc-if></span>
                             <span style="display:block;margin-top:var(--ax-space-0-5);font-size:0.7813rem;line-height:1.5;color:var(--ax-text-secondary)">{{ c.desc }}</span>
                           </span>
                           <sc-if value="{{ c.selected }}" hint-placeholder-val="{{ false }}">
@@ -6037,7 +6033,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
           <div style="display:flex;align-items:baseline;justify-content:space-between;gap:var(--ax-space-4)"><span style="font-size:0.9063rem;color:var(--ax-text-secondary)">Document</span><span style="font-size:0.9063rem;font-weight:600;color:var(--ax-text-primary)">{{ bpIssuedDoc }}</span></div>
           <div style="display:flex;align-items:baseline;justify-content:space-between;gap:var(--ax-space-4)"><span style="font-size:0.9063rem;color:var(--ax-text-secondary)">Certificate #</span><span style="font-size:0.9063rem;font-weight:600;color:var(--ax-text-primary);font-variant-numeric:tabular-nums">{{ bpIssuedCert }}</span></div>
           <div style="display:flex;align-items:baseline;justify-content:space-between;gap:var(--ax-space-4)"><span style="font-size:0.9063rem;color:var(--ax-text-secondary)">Apostille Type</span><span style="font-size:0.9063rem;font-weight:600;color:var(--ax-text-primary)">{{ bpIssuedType }}</span></div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--ax-space-4)"><span style="font-size:0.9063rem;color:var(--ax-text-secondary)">Status</span><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="success" size="sm" pill="{{ true }}" hint-size="auto,24px">{{ bpIssuedStatus }}</x-import></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--ax-space-4)"><span style="font-size:0.9063rem;color:var(--ax-text-secondary)">Status</span><span class="ca-txt">{{ bpIssuedStatus }}</span></div>
         </div>
         <sc-if value="{{ bpIssuedHasNext }}" hint-placeholder-val="{{ false }}">
           <div style="display:flex;flex-direction:column;gap:var(--ax-space-3);padding:1.125rem 1.75rem;border-top:var(--ax-border-width) solid var(--ax-gray-200)">
@@ -6607,7 +6603,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                         <td class="ca-utd" style="padding:var(--ax-space-1-5) 0.875rem;font-size:0.8438rem;color:var(--ax-text-primary)">{{ k.name }}</td>
                         <td class="ca-utd" style="padding:var(--ax-space-1-5) 0.875rem;white-space:nowrap;font-size:0.8438rem;color:var(--ax-text-primary)">{{ k.service }}</td>
                         <td class="ca-utd" style="padding:var(--ax-space-1-5) 0.875rem;white-space:nowrap">
-                          <sc-if value="{{ k.isIncomplete }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5);height:1.5rem;padding:0 0.625rem;border:var(--ax-border-width) solid #B9A3DC;border-radius:624.9375rem;background:#F5F1FB;font-size:var(--ax-text-xs);font-weight:500;color:#4C2A85;white-space:nowrap"><span aria-hidden="true" style="width:0.375rem;height:0.375rem;border-radius:50%;background:#4C2A85"></span>{{ k.status }}</span></sc-if><sc-if value="{{ k.notIncomplete }}" hint-placeholder-val="{{ true }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="{{ k.statusColor }}" size="sm" pill="{{ true }}" hint-size="auto,24px">{{ k.status }}</x-import></sc-if>
+                          <sc-if value="{{ k.isIncomplete }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5);height:1.5rem;padding:0 0.625rem;border:var(--ax-border-width) solid #B9A3DC;border-radius:624.9375rem;background:#F5F1FB;font-size:var(--ax-text-xs);font-weight:500;color:#4C2A85;white-space:nowrap"><span aria-hidden="true" style="width:0.375rem;height:0.375rem;border-radius:50%;background:#4C2A85"></span>{{ k.status }}</span></sc-if><sc-if value="{{ k.notIncomplete }}" hint-placeholder-val="{{ true }}"><span class="ca-txt">{{ k.status }}</span></sc-if>
                         </td>
                         <td class="ca-utd" style="padding:var(--ax-space-1-5) var(--ax-space-5) var(--ax-space-1-5) 0.875rem;white-space:nowrap;font-size:0.8438rem;color:var(--ax-text-primary);font-variant-numeric:tabular-nums">{{ k.fee }}</td>
                       </tr>
@@ -8479,9 +8475,9 @@ class Component extends DCLogic {
       sgQiiAgLabel: qiiAg === 'All agencies' ? 'All agencies' : short(qiiAg), sgAgAria: 'Switch agency, current: ' + qiiAg,
       sgQiiAgItems: ['All agencies'].concat(AG.map((a) => a.name)).map((v) => ({ label: v, sel: v === qiiAg, go: () => this.sgPatch({ qiiAg: v, menu: null }) })),
       sgTabs: [
-        { value: 'pending', label: 'Pending Review', badge: counts.pending },
-        { value: 'approved', label: 'Approved', badge: counts.approved },
-        { value: 'inactive', label: 'Inactive', badge: counts.inactive },
+        { value: 'pending', label: 'Pending Review (' + counts.pending + ')' },
+        { value: 'approved', label: 'Approved (' + counts.approved + ')' },
+        { value: 'inactive', label: 'Inactive (' + counts.inactive + ')' },
       ],
       sgTab: g.tab, sgSetTab: (v) => this.sgPatch({ tab: v, menu: null }),
       sgTabHint: g.tab === 'inactive' ? 'Rejected, deactivated, expired and withdrawn signatures.' : g.tab === 'pending' ? 'New and renewal submissions waiting for your decision.' : 'Signatures agencies can affirm for QII.',
@@ -9025,12 +9021,13 @@ class Component extends DCLogic {
     const v = this._renderVals();
     const ds = (prefix, list, isOn, extra) => {
       if (!Array.isArray(list)) return;
-      v[prefix + 'Tabs'] = list.map((t, i) => ({ value: String(i), label: t.label, ...(extra ? extra(t) : {}) }));
+      v[prefix + 'Tabs'] = list.map((t, i) => { const x = extra ? { ...extra(t) } : {}; const lab = x.badge != null && x.badge !== '' ? t.label + ' (' + x.badge + ')' : t.label; delete x.badge; return { value: String(i), label: lab, ...x }; });
       const on = list.findIndex(isOn);
       v[prefix + 'Val'] = String(on < 0 ? 0 : on);
       v[prefix + 'Go'] = (val) => { const t = list[+val]; if (t && (t.go || t.pick)) (t.go || t.pick)(); };
     };
     const errIcon = React.createElement('i', { className: 'bi bi-exclamation-circle-fill', 'aria-hidden': 'true', style: { color: '#E33B32' } });
+    ds('dsRange', v.ranges, (t) => t.active);
     ds('dsU', v.uTabs, (t) => t.active, (t) => (t.hasCount ? { badge: t.count } : {}));
     ds('dsOm', v.omTabs, (t) => t.active);
     ds('dsOmSum', v.omSumTabs, (t) => t.active, (t) => (t.hasCount ? { badge: t.count } : {}));

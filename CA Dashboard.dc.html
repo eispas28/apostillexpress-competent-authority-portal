@@ -31,6 +31,34 @@
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
 <script src="./image-slot.js"></script>
 <script src="./ax-typeahead.js"></script>
+<style>
+.ca-navtip{position:fixed;z-index:1080;pointer-events:none;padding:0.5rem 0.75rem;border-radius:var(--ax-radius-md,0.5rem);background:#212529;color:#fff;font:500 0.8125rem/1.3 Roboto,system-ui,sans-serif;white-space:nowrap;box-shadow:0 12px 16px -4px rgba(10,13,18,.08),0 4px 6px -2px rgba(10,13,18,.03);opacity:0;transform:translate(0,-50%);transition:opacity .12s ease}
+.ca-navtip[data-on="1"]{opacity:1}
+.ca-navtip::before{content:"";position:absolute;left:-0.3125rem;top:50%;width:0.625rem;height:0.625rem;background:#212529;border-radius:0.125rem;transform:translateY(-50%) rotate(45deg)}
+</style>
+<script>
+(function(){
+  if(window.__caNavTip)return;window.__caNavTip=1;
+  var tip=null,cur=null;
+  function item(t){return t&&t.closest?t.closest('.ax-sidenav-item'):null}
+  function collapsed(a){var n=a.closest('.ax-sidenav');return n&&n.getBoundingClientRect().width<120}
+  function label(a){var t=a.getAttribute('title');if(t){a.setAttribute('data-tip',t);a.removeAttribute('title');}return a.getAttribute('data-tip')||''}
+  function show(a){
+    if(!collapsed(a)){hide();return}
+    var t=label(a);if(!t)return;
+    if(!tip){tip=document.createElement('div');tip.className='ca-navtip';tip.setAttribute('aria-hidden','true');document.body.appendChild(tip)}
+    cur=a;tip.textContent=t;var r=a.getBoundingClientRect();
+    tip.style.left=(r.right+10)+'px';tip.style.top=(r.top+r.height/2)+'px';tip.setAttribute('data-on','1');
+  }
+  function hide(){cur=null;if(tip)tip.removeAttribute('data-on')}
+  document.addEventListener('mouseover',function(e){var a=item(e.target);if(a){if(a!==cur)show(a)}else if(cur)hide()},true);
+  document.addEventListener('focusin',function(e){var a=item(e.target);if(a)show(a);else hide()},true);
+  document.addEventListener('focusout',function(e){if(item(e.target))hide()},true);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&cur)hide()},true);
+  document.addEventListener('click',function(e){if(item(e.target))hide()},true);
+  window.addEventListener('scroll',hide,true);
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
 
 <style>
@@ -84,6 +112,10 @@ a:hover{color:#00B6BD;text-decoration:underline}
 .ca-side{position:fixed;top:4rem;bottom:0;left:0;z-index:60;overflow-y:auto;transform:translateX(-100%);transition:transform .2s ease;display:block;background:var(--ax-surface-card,#fff);border-right:var(--ax-border-width) solid var(--ax-border-subtle,#E9ECEF);scrollbar-width:none;-ms-overflow-style:none}
 .ca-side::-webkit-scrollbar{width:0;height:0}
 .ca-side > .sc-host-x,.ca-side .ax-sidenav{min-height:100%;box-sizing:border-box}
+.ax-sidenav-item{transition:background-color .12s ease,color .12s ease}
+.ax-sidenav-item[style*="background: transparent"]:hover{background:#F2F2F2!important;color:var(--ax-text-primary)!important}
+.ax-sidenav button[aria-label$="navigation"]{border-radius:0.25rem;transition:background-color .12s ease,box-shadow .12s ease}
+.ax-sidenav button[aria-label$="navigation"]:hover{background:#F2F2F2!important;box-shadow:0 0 0 0.25rem #F2F2F2}
 .ca-side[data-open="1"]{transform:none;box-shadow:0 1rem 3rem rgba(10,13,18,.18)}
 .ca-main{margin-left:0}
 .ca-hide-sm{display:none}
@@ -270,6 +302,9 @@ a:hover{color:#00B6BD;text-decoration:underline}
 .sg-switch-btn i{font-size:1rem;color:var(--ax-gray-500)}
 .sg-switch-btn:hover{background:#F2F2F2}
 .sg-switch-btn:focus-visible{outline:none;box-shadow:var(--ax-focus-ring)}
+.sg-switch-inbar .sg-switch-btn{height:2.75rem;font-size:var(--ax-text-sm);font-weight:600;border-color:#848B92;border-radius:var(--ax-radius-md)}
+.sg-switch-inbar .sg-switch-btn:hover{background:#F2F2F2}
+.sg-switch-inbar .sg-switch-menu{width:17rem;min-width:17rem;z-index:70}
 .sg-switch-menu{top:calc(100% + 0.375rem);right:0;min-width:16rem}
 .sg-switch-check{display:inline-flex;width:1rem;color:var(--ax-sea-depths)}
 .sg-head-act{display:flex;align-items:center;gap:var(--ax-space-3)}
@@ -285,13 +320,15 @@ a:hover{color:#00B6BD;text-decoration:underline}
 .sg-toolbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--ax-space-3);padding:var(--ax-space-4) var(--ax-space-5) 0}
 .sg-count{font-size:0.8125rem;color:var(--ax-text-secondary);padding-bottom:0.75rem;white-space:nowrap}
 .sg-tabhint{margin:var(--ax-space-2) var(--ax-space-5) var(--ax-space-3);font-size:0.8125rem;color:var(--ax-text-tertiary)}
-.sg-tablewrap{margin:var(--ax-space-3) var(--ax-space-5) var(--ax-space-5);border:var(--ax-border-width) solid var(--ax-gray-200);border-radius:var(--ax-radius-lg);overflow-x:auto}
-.sg-tablewrap.sg-flush{margin:var(--ax-space-3) var(--ax-space-5) 0}
+.sg-tablewrap{margin:var(--ax-space-3) 0 0;border:none;border-top:var(--ax-border-width) solid var(--ax-gray-200);border-radius:0 0 var(--ax-radius-xl) var(--ax-radius-xl);overflow-x:auto}
+.sg-tablewrap.sg-flush{margin:var(--ax-space-3) 0 0}
 .sg-table{width:100%;border-collapse:collapse;font-size:var(--ax-text-sm);color:var(--ax-text-primary)}
-.sg-table th{text-align:left;font-size:0.75rem;font-weight:600;letter-spacing:.02em;color:var(--ax-text-secondary);background:var(--ax-gray-50);padding:0.625rem var(--ax-space-3);border-bottom:var(--ax-border-width) solid var(--ax-gray-200);white-space:nowrap}
-.sg-table td{padding:0.75rem var(--ax-space-3);border-bottom:var(--ax-border-width) solid var(--ax-gray-100);vertical-align:top}
+.sg-table th{text-align:left;font-size:0.8125rem;font-weight:600;color:#495057;background:#F8F9FA;padding:0.75rem var(--ax-space-3);border-bottom:var(--ax-border-width) solid var(--ax-gray-200);white-space:nowrap}
+.sg-table th:first-child,.sg-table td:first-child{padding-left:var(--ax-space-5)}
+.sg-table th:last-child,.sg-table td:last-child{padding-right:var(--ax-space-5)}
+.sg-table td{height:4rem;padding:var(--ax-space-3);border-bottom:var(--ax-border-width) solid #E9EAEB;vertical-align:middle}
 .sg-table tbody tr:last-child td{border-bottom:none}
-.sg-table tbody tr:hover td{background:var(--ax-gray-25,#FCFCFD)}
+.sg-table tbody tr:hover td{background:#F2F2F2}
 .sg-table-sig td{vertical-align:middle}
 .sg-signer{min-width:9rem;max-width:11rem}
 .sg-table-sig{font-size:0.8125rem}
@@ -332,10 +369,16 @@ a:hover{color:#00B6BD;text-decoration:underline}
 .sg-review-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(18rem,1fr);gap:var(--ax-space-5);align-items:start}
 @media (max-width:1100px){.sg-review-grid{grid-template-columns:1fr}}
 .sg-col{display:flex;flex-direction:column;gap:var(--ax-space-5);min-width:0}
-.sg-viewer-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--ax-space-3);padding:var(--ax-space-3) var(--ax-space-4);border-bottom:var(--ax-border-width) solid var(--ax-gray-100)}
+.sg-viewer-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--ax-space-3);padding:var(--ax-space-3) var(--ax-space-4);border-bottom:var(--ax-border-width) solid var(--ax-gray-400)}
 .sg-viewer-title{display:flex;align-items:baseline;gap:var(--ax-space-3)}
 .sg-viewer-tools{display:flex;align-items:center;gap:var(--ax-space-1-5)}
 .sg-divider{width:1px;height:1.25rem;background:var(--ax-gray-200);margin:0 var(--ax-space-1)}
+.sg-full-scrim{position:fixed;inset:0;z-index:1050;background:rgba(9,16,29,.55);backdrop-filter:blur(2px)}
+.sg-full{position:fixed;inset:var(--ax-space-6);z-index:1055;display:flex;flex-direction:column;background:#fff;border-radius:var(--ax-radius-xl);box-shadow:var(--ax-shadow-2xl);overflow:hidden}
+.sg-full-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--ax-space-3);padding:var(--ax-space-3) var(--ax-space-4);border-bottom:var(--ax-border-width) solid var(--ax-gray-100)}
+.sg-full-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:var(--ax-space-6);overflow:auto;background-color:var(--ax-gray-50);background-image:radial-gradient(rgba(13,82,87,.10) 1px,transparent 1px);background-size:1rem 1rem}
+.sg-full-stage img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+@media (max-width:600px){.sg-full{inset:var(--ax-space-2)}}
 .sg-zoom{min-width:3rem;text-align:center;font-size:0.8125rem;font-weight:600;color:var(--ax-text-secondary);font-variant-numeric:tabular-nums}
 .sg-stage{display:flex;align-items:center;justify-content:center;height:24rem;overflow:auto;padding:var(--ax-space-6);background-color:var(--ax-gray-50);background-image:radial-gradient(rgba(13,82,87,.10) 1px,transparent 1px);background-size:1rem 1rem}
 .sg-stage img{display:block;height:auto;transition:width .15s ease}
@@ -358,8 +401,9 @@ a:hover{color:#00B6BD;text-decoration:underline}
 .sg-cmp-seals-row{margin-top:var(--ax-space-1)}
 .sg-compare-modal{padding:0}
 .sg-details{position:sticky;top:5.5rem}
+.sg-details .sg-card-head,.sg-card-head.sg-head-strong{border-bottom-color:var(--ax-gray-300)}
 .sg-dl{margin:0;padding:var(--ax-space-2) var(--ax-space-5) var(--ax-space-4);display:flex;flex-direction:column}
-.sg-dl > div{display:flex;flex-direction:column;gap:0.125rem;padding:var(--ax-space-2-5,0.625rem) 0;border-bottom:var(--ax-border-width) solid var(--ax-gray-100)}
+.sg-dl > div{display:flex;flex-direction:column;gap:0.125rem;padding:var(--ax-space-2-5,0.625rem) 0}
 .sg-dl > div:last-child{border-bottom:none}
 .sg-dl dt{font-size:0.75rem;font-weight:500;color:var(--ax-text-secondary)}
 .sg-dl dd{margin:0;font-size:var(--ax-text-sm);color:var(--ax-text-primary)}
@@ -376,6 +420,15 @@ a:hover{color:#00B6BD;text-decoration:underline}
 .sg-tile{margin:0;display:flex;flex-direction:column;gap:var(--ax-space-2)}
 .sg-tile-img{display:flex;align-items:center;justify-content:center;height:8rem;padding:var(--ax-space-2);border:var(--ax-border-width) solid var(--ax-gray-200);border-radius:var(--ax-radius-md);background:#fff}
 .sg-tile-img img{max-width:100%;max-height:100%;object-fit:contain}
+.sg-tile-btn{padding:0;border:none;background:none;font:inherit;cursor:zoom-in;text-align:center}
+.sg-tile-btn .sg-tile-img{position:relative;transition:border-color .12s ease,background .12s ease}
+.sg-tile-btn:hover .sg-tile-img{border-color:#848B92;background:#F8F9FA}
+.sg-tile-btn:focus-visible{outline:none}
+.sg-tile-btn:focus-visible .sg-tile-img{box-shadow:0 0 0 0.25rem rgba(0,182,189,.35);border-color:#00B6BD}
+.sg-tile-zoom{position:absolute;top:0.375rem;right:0.375rem;font-size:0.75rem;color:var(--ax-text-secondary);opacity:0;transition:opacity .12s ease}
+.sg-tile-btn:hover .sg-tile-zoom,.sg-tile-btn:focus-visible .sg-tile-zoom{opacity:1}
+@media (hover:none){.sg-tile-zoom{opacity:1}}
+.sg-tile-cap{font-size:0.75rem;font-weight:500;color:var(--ax-text-secondary);text-align:center}
 .sg-tile figcaption{font-size:0.75rem;font-weight:500;color:var(--ax-text-secondary);text-align:center}
 .sg-bignum{font-size:1.75rem;font-weight:600;color:var(--ax-sea-depths);font-variant-numeric:tabular-nums}
 .sg-timeline{list-style:none;margin:0;padding:var(--ax-space-4) var(--ax-space-5) var(--ax-space-5);display:flex;flex-direction:column}
@@ -404,16 +457,40 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
 <style>
 .sg-qii-bar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ax-space-3);padding:var(--ax-space-4) var(--ax-space-5)}
 .sg-qii-count{padding:0}
+.sg-rowcell{cursor:pointer}
 .sg-qii-search{flex:0 1 22rem;min-width:14rem}
 .sg-qii-filters{position:absolute;right:0;top:calc(100% + 0.5rem);z-index:40;width:18rem;display:flex;flex-direction:column;gap:var(--ax-space-3);padding:var(--ax-space-4);background:#fff;border-radius:var(--ax-radius-md);box-shadow:0 0 0 1px rgba(0,0,0,0.08),0 12px 16px -4px rgba(10,13,18,0.08),0 4px 6px -2px rgba(10,13,18,0.03)}
+.sg-om-frow th{padding:0.625rem var(--ax-space-1-5) 0.625rem var(--ax-space-3);background:#fff;vertical-align:top;font-weight:400}
+.sg-om-fpill{display:flex;align-items:center;justify-content:space-between;gap:var(--ax-space-2);width:100%;min-width:0;height:2.25rem;padding:0 0.625rem;border:var(--ax-border-width) solid #D5D7DA;border-radius:var(--ax-radius-md);background:#fff;font:inherit;font-size:0.8438rem;font-weight:500;text-align:left;white-space:nowrap;cursor:pointer;transition:border-color .12s ease,background .12s ease}
+.sg-om-fpill:hover{background:#F2F2F2}
+.sg-om-fpill:focus-visible{outline:none;border-color:#00B6BD;box-shadow:0 0 0 0.25rem rgba(0,182,189,.35)!important}
+.sg-om-fpill-t{overflow:hidden;text-overflow:ellipsis}
+.sg-om-fpill i{font-size:0.625rem;color:var(--ax-text-tertiary)}
+.sg-om-fpop{position:absolute;z-index:60;top:calc(100% + 0.375rem);width:16.375rem;padding:0.625rem;background:#fff;border:var(--ax-border-width) solid var(--ax-gray-200);border-radius:var(--ax-radius-lg);box-shadow:0 0.75rem 2rem rgba(10,13,18,.14);text-align:left;white-space:normal}
+.sg-om-fopts{display:flex;flex-direction:column;gap:var(--ax-space-0-5);max-height:13.75rem;overflow:auto}
+.sg-om-fopt{display:flex;align-items:center;gap:0.5625rem;padding:var(--ax-space-1-5);border-radius:var(--ax-radius-sm);font-size:0.8438rem;font-weight:400;color:var(--ax-text-primary);cursor:pointer}
+.sg-om-fopt:hover{background:#F2F2F2}
+.sg-om-ffoot{display:flex;align-items:center;justify-content:space-between;gap:var(--ax-space-2);margin-top:var(--ax-space-2);padding-top:var(--ax-space-2);border-top:var(--ax-border-width) solid var(--ax-gray-200)}
+.sg-om-fclear{padding:0;border:none;background:none;font:inherit;font-size:0.8125rem;font-weight:600;color:var(--ax-sea-depths);cursor:pointer}
+.sg-om-fclear:hover{text-decoration:underline}
+.sg-om-fdone{height:1.875rem;padding:0 var(--ax-space-3);border:var(--ax-border-width) solid #848B92;border-radius:var(--ax-radius-md);background:#fff;font:inherit;font-size:0.8125rem;font-weight:600;color:var(--ax-text-primary);cursor:pointer}
+.sg-om-fdone:hover{background:#F2F2F2}
 .sg-qii-fbtns{display:flex;justify-content:flex-end;gap:var(--ax-space-2)}
-.sg-om-wrap{overflow-x:auto;border-top:var(--ax-border-width) solid var(--ax-gray-200)}
+.sg-om-wrap{overflow:visible;border-top:var(--ax-border-width) solid var(--ax-gray-200)}
 .sg-om{width:100%;border-collapse:collapse;font-size:var(--ax-text-sm);color:var(--ax-text-primary)}
 .sg-om th{text-align:left;padding:0.75rem var(--ax-space-3);background:#F8F9FA;border-bottom:var(--ax-border-width) solid var(--ax-gray-200);font-size:0.8125rem;font-weight:600;color:#495057;white-space:nowrap}
 .sg-om th:first-child,.sg-om td:first-child{padding-left:var(--ax-space-5)}
 .sg-om td{height:4rem;padding:var(--ax-space-3);border-bottom:var(--ax-border-width) solid #E9EAEB;vertical-align:middle}
 .sg-om tbody tr:hover td{background:#F2F2F2}
 .sg-om tbody tr:last-child td{border-bottom:none}
+.sg-om-sig td{font-size:0.8125rem}
+.sg-om-sig th,.sg-om-sig td{padding-left:0.5rem;padding-right:0.5rem}
+.sg-om-sig th:first-child,.sg-om-sig td:first-child{padding-left:var(--ax-space-5)}
+.sg-om-sig th:last-child,.sg-om-sig td:last-child{padding-right:var(--ax-space-4)}
+.sg-om-sig .sg-om-fpill{padding:0 0.5rem}
+.sg-om-sig .sg-sigbox{width:5.5rem}
+.sg-om-sig .sg-seals img{width:1.875rem;height:1.875rem}
+.sg-om-sig .sg-small{font-size:0.75rem}
 .sg-om-id{padding:0;border:none;background:none;font:inherit;font-size:0.9375rem;font-weight:600;color:var(--ax-text-primary);cursor:pointer;white-space:nowrap}
 .sg-om-id:hover{color:var(--ax-sea-depths);text-decoration:underline}
 .sg-om-docs{display:inline-flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;border:var(--ax-border-width) solid #0D5257;border-radius:999px;background:#F2FDFF;font-size:0.75rem;font-weight:600;color:#087990}
@@ -1118,7 +1195,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
             <div class="sg-head">
               <div style="min-width:17.5rem">
                 <h1 class="sg-h1">Signature Administration</h1>
-                <p class="sg-lead">Approve agency signatures and seals, and verify each day’s affirmation before Qualified Instant Issuance (QII) opens.</p>
+                <p class="sg-lead">Review, approve and reject the signatures and seals agencies submit for Qualified Instant Issuance (QII).</p>
               </div>
             </div>
 
@@ -1138,92 +1215,92 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
               </div>
             </sc-if>
 
-            <section class="sg-card" aria-labelledby="sg-aff-h">
-              <header class="sg-card-head sg-aff-head">
-                <div>
-                  <h2 id="sg-aff-h" class="sg-h2">Today’s affirmations</h2>
-                  <p class="sg-sub">{{ sgToday }} · Resets at 11:59 PM</p>
-                </div>
-                <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="secondary" size="sm" onClick="{{ sgGoQii }}" hint-size="auto,32px">View Agency Orders</x-import>
-              </header>
-              <div class="sg-aff-grid">
-                <sc-for list="{{ sgAffCards }}" as="c" hint-placeholder-count="3">
-                  <article class="sg-aff" aria-label="{{ c.agency }}">
-                    <div class="sg-aff-top">
-                      <span class="sg-aff-name" title="{{ c.agency }}">{{ c.short }}</span>
-                      <span class="ca-txt">{{ c.badge }}</span>
-                    </div>
-                    <p class="sg-aff-line">{{ c.line }}</p>
-                    <div class="sg-aff-foot">
-                      <span class="sg-aff-qii" style="color:{{ c.qiiInk }}"><i class="{{ c.qiiIcon }}" aria-hidden="true"></i>{{ c.qii }}</span>
-                      <sc-if value="{{ c.isPending }}" hint-placeholder-val="{{ true }}">
-                        <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="primary" size="sm" onClick="{{ c.go }}" hint-size="auto,32px">{{ c.cta }}</x-import>
-                      </sc-if>
-                      <sc-if value="{{ c.hasLink }}" hint-placeholder-val="{{ false }}">
-                        <button type="button" class="sg-link sg-aff-link" onClick="{{ c.go }}" aria-label="{{ c.ctaLabel }}">{{ c.cta }}</button>
-                      </sc-if>
-                    </div>
-                  </article>
-                </sc-for>
-              </div>
-            </section>
 
             <section class="sg-card" aria-labelledby="sg-list-h">
-              <header class="sg-card-head sg-card-head-tight">
-                <div>
-                  <h2 id="sg-list-h" class="sg-h2">Signatures</h2>
-                  <p class="sg-sub">Agencies submit signatures and seals through ORX. You approve, reject and verify them here.</p>
-                </div>
-              </header>
-              <div class="sg-tabs">
+              <h2 id="sg-list-h" class="ca-sr">Signatures</h2>
+              <div class="sg-qii-bar">
                 <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.ButtonGroup" items="{{ sgTabs }}" value="{{ sgTab }}" onChange="{{ sgSetTab }}" label="Signature status" size="md" hint-size="auto,40px"></x-import>
+                <span class="ca-sr" role="status" aria-live="polite">{{ sgCountLabel }}</span>
+                <span style="flex:1"></span>
+                <div class="sg-qii-search">
+                  <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Input" size="md" type="search" value="{{ sgQ }}" onChange="{{ sgSetQ }}" leadingIcon="{{ sgIconSearch }}" placeholder="Search signature ID, signer or agency…" aria-label="Search signatures" style="width:100%" hint-size="100%,44px"></x-import>
+                </div>
+                <div class="sg-switch sg-switch-inbar">
+                  <button type="button" class="sg-switch-btn" aria-haspopup="listbox" aria-expanded="{{ sgSigAgOpen }}" aria-label="{{ sgSigAgAria }}" onClick="{{ sgToggleSigAg }}"><i class="bi bi-chevron-expand" aria-hidden="true"></i><span>{{ sgSigAgLabel }}</span></button>
+                  <sc-if value="{{ sgSigAgOpen }}" hint-placeholder-val="{{ false }}">
+                    <div role="listbox" aria-label="Agency" class="sg-menu sg-switch-menu">
+                      <sc-for list="{{ sgSigAgItems }}" as="m" hint-placeholder-count="4">
+                        <button type="button" role="option" aria-selected="{{ m.sel }}" class="sg-menu-item" onClick="{{ m.go }}"><span class="sg-switch-check"><sc-if value="{{ m.sel }}" hint-placeholder-val="{{ false }}"><i class="bi bi-check2" aria-hidden="true"></i></sc-if></span>{{ m.label }}</button>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                </div>
+                <div style="display:flex;align-items:center;gap:1rem;flex-shrink:0">
+                  <button type="button" onClick="{{ sgToggleSigF }}" aria-expanded="{{ sgSigFOpen }}" style="display:inline-flex;align-items:center;gap:var(--ax-space-2);height:2.5rem;padding:0 var(--ax-space-4);border:var(--ax-border-width) solid {{ sgSigFEdge }};border-radius:var(--ax-radius-md);background:#fff;box-shadow:{{ sgSigFRing }};font:inherit;font-size:var(--ax-text-sm);font-weight:600;color:var(--ax-text-primary);cursor:pointer;transition:background .12s ease,border-color .12s ease" style-hover="background:#F2F2F2"><i class="bi bi-filter" aria-hidden="true" style="font-size:var(--ax-text-md);color:var(--ax-text-secondary)"></i>Filters<sc-if value="{{ sgSigHasF }}" hint-placeholder-val="{{ false }}"><span class="ca-txt ca-txt-n">({{ sgSigNF }})</span></sc-if></button>
+                  <sc-if value="{{ sgSigAnyF }}" hint-placeholder-val="{{ false }}">
+                    <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="tertiary" size="md" onClick="{{ sgClearSigF }}" hint-size="auto,40px">Clear</x-import>
+                  </sc-if>
+                </div>
               </div>
-              <div class="sg-toolbar">
-                <label class="sg-field">
-                  <span class="sg-label">Agency</span>
-                  <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Select" size="md" value="{{ sgAgency }}" onChange="{{ sgSetAgency }}" aria-label="Filter by agency" style="min-width:16rem" hint-size="256px,44px">
-                    <sc-for list="{{ sgAgencyOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o }}">{{ o }}</option></sc-for>
-                  </x-import>
-                </label>
-                <label class="sg-field sg-grow">
-                  <span class="sg-label">Search</span>
-                  <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Input" size="md" type="search" value="{{ sgQ }}" onChange="{{ sgSetQ }}" leadingIcon="{{ sgIconSearch }}" placeholder="Search by signature ID, signer or agency" aria-label="Search signatures" hint-size="100%,44px"></x-import>
-                </label>
-                <span class="sg-count" role="status" aria-live="polite">{{ sgCountLabel }}</span>
-              </div>
-              <p class="sg-tabhint">{{ sgTabHint }}</p>
 
               <sc-if value="{{ sgEmpty }}" hint-placeholder-val="{{ false }}">
                 <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.EmptyState" icon="{{ sgEmptyIcon }}" title="{{ sgEmptyTitle }}" description="{{ sgEmptyBody }}" hint-size="100%,220px"></x-import>
               </sc-if>
               <sc-if value="{{ sgNotEmpty }}" hint-placeholder-val="{{ true }}">
-                <div class="sg-tablewrap">
-                  <table class="sg-table sg-table-sig">
+                <div class="sg-om-wrap">
+                  <table class="sg-om sg-om-sig">
                     <thead>
                       <tr>
                         <th scope="col">Signature ID</th><th scope="col">Agency</th><th scope="col">Signer / Acting Capacity</th><th scope="col">Signature</th><th scope="col">Seals</th>
                         <th scope="col">Submitted</th><th scope="col">Valid From–Until</th><th scope="col">Status</th><th scope="col">Last Affirmed</th><th scope="col"><span class="ca-sr">Actions</span></th>
                       </tr>
+                    <sc-if value="{{ sgSigFOpen }}" hint-placeholder-val="{{ false }}">
+                      <tr class="sg-om-frow">
+                        <sc-for list="{{ sgSigCols }}" as="c" hint-placeholder-count="10">
+                          <th>
+                            <sc-if value="{{ c.has }}" hint-placeholder-val="{{ true }}">
+                              <div style="position:relative">
+                                <button type="button" onClick="{{ c.toggle }}" aria-label="Filter by {{ c.label }}" title="Filter by {{ c.label }}" aria-expanded="{{ c.open }}" class="sg-om-fpill" style="border-color:{{ c.edge }};box-shadow:{{ c.ring }};color:{{ c.ink }}"><span class="sg-om-fpill-t">{{ c.pill }}</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+                                <sc-if value="{{ c.open }}" hint-placeholder-val="{{ false }}">
+                                  <div role="dialog" aria-label="Filter by {{ c.label }}" class="sg-om-fpop" style="{{ c.popSide }}">
+                                    <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Input" size="sm" value="{{ c.search }}" onChange="{{ c.setSearch }}" placeholder="Search" aria-label="Search {{ c.label }} values" style="width:100%;margin-bottom:var(--ax-space-2)" hint-size="100%,36px"></x-import>
+                                    <div class="ca-scroll sg-om-fopts">
+                                      <sc-for list="{{ c.options }}" as="o" hint-placeholder-count="4">
+                                        <label class="sg-om-fopt"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Checkbox" size="sm" checked="{{ o.checked }}" onChange="{{ o.toggle }}" hint-size="16px,16px"></x-import>{{ o.label }}</label>
+                                      </sc-for>
+                                    </div>
+                                    <div class="sg-om-ffoot">
+                                      <button type="button" onClick="{{ c.clear }}" class="sg-om-fclear">Clear</button>
+                                      <button type="button" onClick="{{ sgCloseSigCol }}" class="sg-om-fdone">Done</button>
+                                    </div>
+                                  </div>
+                                </sc-if>
+                              </div>
+                            </sc-if>
+                          </th>
+                        </sc-for>
+                      </tr>
+                    </sc-if>
                     </thead>
                     <tbody>
                       <sc-for list="{{ sgRows }}" as="r" hint-placeholder-count="5">
                         <tr>
-                          <td><button type="button" class="sg-link sg-mono" onClick="{{ r.open }}">{{ r.id }}</button></td>
-                          <td class="sg-nowrap">{{ r.agency }}</td>
-                          <td class="sg-signer"><div class="sg-strong">{{ r.signer }}</div><div class="sg-muted sg-small">{{ r.capacity }}</div></td>
-                          <td><span class="sg-sigbox"><img src="{{ r.img }}" alt="{{ r.imgAlt }}" /></span></td>
-                          <td class="sg-nowrap"><span class="sg-seals"><img src="{{ r.county }}" alt="County Seal" title="County Seal" /><img src="{{ r.clerk }}" alt="Clerk Seal" title="Clerk Seal" /></span></td>
-                          <td class="sg-nowrap"><div>{{ r.submitted }}</div><div class="sg-muted sg-small">{{ r.submittedBy }}</div></td>
-                          <td class="sg-nowrap">
+                          <td class="sg-rowcell" onClick="{{ r.open }}"><button type="button" class="sg-link sg-mono" onClick="{{ r.open }}">{{ r.id }}</button></td>
+                          <td class="sg-nowrap sg-rowcell" onClick="{{ r.open }}">{{ r.agency }}</td>
+                          <td class="sg-signer sg-rowcell" onClick="{{ r.open }}"><div class="sg-strong">{{ r.signer }}</div><div class="sg-muted sg-small">{{ r.capacity }}</div></td>
+                          <td class="sg-rowcell" onClick="{{ r.open }}"><span class="sg-sigbox"><img src="{{ r.img }}" alt="{{ r.imgAlt }}"></span></td>
+                          <td class="sg-nowrap sg-rowcell" onClick="{{ r.open }}"><span class="sg-seals"><img src="{{ r.county }}" alt="County Seal" title="County Seal"><img src="{{ r.clerk }}" alt="Clerk Seal" title="Clerk Seal"></span></td>
+                          <td class="sg-nowrap sg-rowcell" onClick="{{ r.open }}"><div>{{ r.submitted }}</div><div class="sg-muted sg-small">{{ r.submittedBy }}</div></td>
+                          <td class="sg-nowrap sg-rowcell" onClick="{{ r.open }}">
                             <div>{{ r.validFrom }}</div><div>{{ r.validUntil }}</div>
                             <sc-if value="{{ r.soon }}" hint-placeholder-val="{{ false }}"><div class="sg-warn"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>{{ r.soonText }}</div></sc-if>
                             <sc-if value="{{ r.hasRenewal }}" hint-placeholder-val="{{ false }}"><div class="sg-renew"><i class="bi bi-arrow-repeat" aria-hidden="true"></i>{{ r.renewalText }}</div></sc-if>
                           </td>
-                          <td>
+                          <td class="sg-nowrap sg-rowcell" onClick="{{ r.open }}">
                             <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="{{ r.color }}" size="sm" pill="{{ true }}" dot="{{ true }}" hint-size="auto,22px">{{ r.status }}</x-import>
                             <sc-if value="{{ r.hasReason }}" hint-placeholder-val="{{ false }}"><div class="sg-reason">{{ r.reason }}</div></sc-if>
                           </td>
-                          <td class="sg-nowrap">{{ r.lastAff }}</td>
+                          <td class="sg-nowrap sg-rowcell" onClick="{{ r.open }}">{{ r.lastAff }}</td>
                           <td class="sg-actions">
                             <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.IconButton" variant="tertiary" size="sm" label="{{ r.menuLabel }}" aria-haspopup="menu" aria-expanded="{{ r.menuOpen }}" onClick="{{ r.toggleMenu }}" icon="{{ sgIconDots }}" hint-size="32px,32px"></x-import>
                             <sc-if value="{{ r.menuOpen }}" hint-placeholder-val="{{ false }}">
@@ -1248,10 +1325,20 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
           <sc-if value="{{ sgIsQii }}" hint-placeholder-val="{{ false }}">
             <div class="sg-head">
               <div>
-                <h1 class="sg-h1">Agency Orders for QII</h1>
+                <h1 class="sg-h1">QII Orders</h1>
                 <p class="sg-lead">Orders agencies sent for Qualified Instant Issuance, kept separate from public orders. An agency can send orders only after it affirms its signature and you confirm it, so every order here is ready to process.</p>
               </div>
-              <div class="sg-switch">
+            </div>
+            <section class="sg-card" aria-labelledby="sg-qii-h">
+              <h2 id="sg-qii-h" class="ca-sr">QII orders</h2>
+              <div class="sg-qii-bar">
+                <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.ButtonGroup" items="{{ dsQiiTabs }}" value="{{ dsQiiVal }}" onChange="{{ dsQiiGo }}" label="Order views" size="md" hint-size="auto,40px"></x-import>
+                <span class="ca-sr" role="status" aria-live="polite">{{ sgQiiSummary }}</span>
+                <span style="flex:1"></span>
+                <div class="sg-qii-search">
+                  <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Input" size="md" type="search" value="{{ sgQiiQ }}" onChange="{{ sgSetQiiQ }}" leadingIcon="{{ sgIconSearch }}" placeholder="Search order #, agency, document…" aria-label="Search agency orders" style="width:100%" hint-size="100%,44px"></x-import>
+                </div>
+              <div class="sg-switch sg-switch-inbar">
                 <button type="button" class="sg-switch-btn" aria-haspopup="listbox" aria-expanded="{{ sgAgOpen }}" aria-label="{{ sgAgAria }}" onClick="{{ sgToggleAg }}"><i class="bi bi-chevron-expand" aria-hidden="true"></i><span>{{ sgQiiAgLabel }}</span></button>
                 <sc-if value="{{ sgAgOpen }}" hint-placeholder-val="{{ false }}">
                   <div role="listbox" aria-label="Agency" class="sg-menu sg-switch-menu">
@@ -1261,33 +1348,10 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                   </div>
                 </sc-if>
               </div>
-            </div>
-            <section class="sg-card" aria-labelledby="sg-qii-h">
-              <h2 id="sg-qii-h" class="ca-sr">Agency orders</h2>
-              <div class="sg-qii-bar">
-                <span class="sg-summary sg-qii-count" role="status" aria-live="polite">{{ sgQiiSummary }}</span>
-                <span style="flex:1"></span>
-                <div class="sg-qii-search">
-                  <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Input" size="md" type="search" value="{{ sgQiiQ }}" onChange="{{ sgSetQiiQ }}" leadingIcon="{{ sgIconSearch }}" placeholder="Search order #, agency, document…" aria-label="Search agency orders" style="width:100%" hint-size="100%,44px"></x-import>
-                </div>
-                <div style="position:relative">
-                  <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="secondary" size="md" leading-icon="{{ sgIcoFunnel }}" onClick="{{ sgToggleQiiF }}" aria-expanded="{{ sgQiiFOpen }}" hint-size="auto,44px">{{ sgQiiFLabel }}</x-import>
-                  <sc-if value="{{ sgQiiFOpen }}" hint-placeholder-val="{{ false }}">
-                    <div role="dialog" aria-label="Filter agency orders" class="sg-qii-filters">
-                      <label class="sg-field"><span class="sg-label">Status</span>
-                        <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Select" size="md" value="{{ sgQiiFStatus }}" onChange="{{ sgSetQiiFStatus }}" style="width:100%" hint-size="100%,44px"><sc-for list="{{ sgQiiStatusOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for></x-import>
-                      </label>
-                      <label class="sg-field"><span class="sg-label">Document</span>
-                        <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Select" size="md" value="{{ sgQiiFDoc }}" onChange="{{ sgSetQiiFDoc }}" style="width:100%" hint-size="100%,44px"><sc-for list="{{ sgQiiDocOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for></x-import>
-                      </label>
-                      <label class="sg-field"><span class="sg-label">Affirmed under</span>
-                        <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Select" size="md" value="{{ sgQiiFSig }}" onChange="{{ sgSetQiiFSig }}" style="width:100%" hint-size="100%,44px"><sc-for list="{{ sgQiiSigOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for></x-import>
-                      </label>
-                      <div class="sg-qii-fbtns">
-                        <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="tertiary" size="sm" onClick="{{ sgClearQiiF }}" hint-size="auto,32px">Clear All</x-import>
-                        <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="primary" size="sm" onClick="{{ sgToggleQiiF }}" hint-size="auto,32px">Done</x-import>
-                      </div>
-                    </div>
+                <div style="display:flex;align-items:center;gap:1rem;flex-shrink:0">
+                  <button type="button" onClick="{{ sgToggleQiiF }}" aria-expanded="{{ sgQiiFOpen }}" style="display:inline-flex;align-items:center;gap:var(--ax-space-2);height:2.5rem;padding:0 var(--ax-space-4);border:var(--ax-border-width) solid {{ sgQiiFEdge }};border-radius:var(--ax-radius-md);background:#fff;box-shadow:{{ sgQiiFRing }};font:inherit;font-size:var(--ax-text-sm);font-weight:600;color:var(--ax-text-primary);cursor:pointer;transition:background .12s ease,border-color .12s ease" style-hover="background:#F2F2F2"><i class="bi bi-filter" aria-hidden="true" style="font-size:var(--ax-text-md);color:var(--ax-text-secondary)"></i>Filters<sc-if value="{{ sgQiiHasF }}" hint-placeholder-val="{{ false }}"><span class="ca-txt ca-txt-n">({{ sgQiiNF }})</span></sc-if></button>
+                  <sc-if value="{{ sgQiiAnyF }}" hint-placeholder-val="{{ false }}">
+                    <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="tertiary" size="md" onClick="{{ sgClearQiiF }}" hint-size="auto,40px">Clear</x-import>
                   </sc-if>
                 </div>
               </div>
@@ -1299,20 +1363,48 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                   <table class="sg-om">
                     <thead><tr>
                       <th scope="col">Order ID</th><th scope="col">Docs #</th><th scope="col">Requester</th><th scope="col">Order Type</th><th scope="col">Format</th><th scope="col">Service Type</th><th scope="col">Submitted</th><th scope="col">Affirmed Under</th><th scope="col">Processor</th><th scope="col">Status</th><th scope="col"><span class="ca-sr">Actions</span></th>
-                    </tr></thead>
+                    </tr>
+                    <sc-if value="{{ sgQiiFOpen }}" hint-placeholder-val="{{ false }}">
+                      <tr class="sg-om-frow">
+                        <sc-for list="{{ sgQiiCols }}" as="c" hint-placeholder-count="10">
+                          <th>
+                            <sc-if value="{{ c.has }}" hint-placeholder-val="{{ true }}">
+                              <div style="position:relative">
+                                <button type="button" onClick="{{ c.toggle }}" aria-label="Filter by {{ c.label }}" title="Filter by {{ c.label }}" aria-expanded="{{ c.open }}" class="sg-om-fpill" style="border-color:{{ c.edge }};box-shadow:{{ c.ring }};color:{{ c.ink }}"><span class="sg-om-fpill-t">{{ c.pill }}</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+                                <sc-if value="{{ c.open }}" hint-placeholder-val="{{ false }}">
+                                  <div role="dialog" aria-label="Filter by {{ c.label }}" class="sg-om-fpop" style="{{ c.popSide }}">
+                                    <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Input" size="sm" value="{{ c.search }}" onChange="{{ c.setSearch }}" placeholder="Search" aria-label="Search {{ c.label }} values" style="width:100%;margin-bottom:var(--ax-space-2)" hint-size="100%,36px"></x-import>
+                                    <div class="ca-scroll sg-om-fopts">
+                                      <sc-for list="{{ c.options }}" as="o" hint-placeholder-count="4">
+                                        <label class="sg-om-fopt"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Checkbox" size="sm" checked="{{ o.checked }}" onChange="{{ o.toggle }}" hint-size="16px,16px"></x-import>{{ o.label }}</label>
+                                      </sc-for>
+                                    </div>
+                                    <div class="sg-om-ffoot">
+                                      <button type="button" onClick="{{ c.clear }}" class="sg-om-fclear">Clear</button>
+                                      <button type="button" onClick="{{ sgCloseQiiCol }}" class="sg-om-fdone">Done</button>
+                                    </div>
+                                  </div>
+                                </sc-if>
+                              </div>
+                            </sc-if>
+                          </th>
+                        </sc-for>
+                      </tr>
+                    </sc-if>
+                    </thead>
                     <tbody>
                       <sc-for list="{{ sgQiiRows }}" as="o" hint-placeholder-count="4">
                         <tr>
-                          <td><button type="button" class="sg-om-id" onClick="{{ o.open }}">{{ o.id }}</button></td>
-                          <td><span class="sg-om-docs">1</span></td>
-                          <td><div class="sg-strong">{{ o.agency }}</div><div class="sg-muted sg-small">{{ o.agencyFull }}</div></td>
-                          <td><span class="sg-om-type ca-plain">Online</span></td>
-                          <td><span class="sg-om-fmt ca-plain">Digital</span></td>
-                          <td class="sg-nowrap">Same-Day</td>
-                          <td class="sg-nowrap"><div>{{ o.subDate }}</div><div class="sg-muted sg-small">{{ o.subTime }}</div></td>
-                          <td class="sg-nowrap"><div class="sg-mono">{{ o.underSig }}</div><div class="sg-muted sg-small">{{ o.underWhen }}</div></td>
-                          <td class="sg-nowrap">{{ o.processor }}</td>
-                          <td><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="{{ o.color }}" size="sm" pill="{{ true }}" dot="{{ true }}" hint-size="auto,22px">{{ o.label }}</x-import></td>
+                          <td class="sg-rowcell" onClick="{{ o.open }}"><button type="button" class="sg-om-id" onClick="{{ o.open }}">{{ o.id }}</button></td>
+                          <td class="sg-rowcell" onClick="{{ o.open }}"><span class="sg-om-docs">{{ o.n }}</span></td>
+                          <td class="sg-rowcell" onClick="{{ o.open }}"><div class="sg-strong">{{ o.agency }}</div><div class="sg-muted sg-small">{{ o.agencyFull }}</div></td>
+                          <td class="sg-rowcell" onClick="{{ o.open }}"><span class="sg-om-type ca-plain">Online</span></td>
+                          <td class="sg-rowcell" onClick="{{ o.open }}"><span class="sg-om-fmt ca-plain">{{ o.fmt }}</span></td>
+                          <td class="sg-nowrap sg-rowcell" onClick="{{ o.open }}">Same-Day</td>
+                          <td class="sg-nowrap sg-rowcell" onClick="{{ o.open }}"><div>{{ o.subDate }}</div><div class="sg-muted sg-small">{{ o.subTime }}</div></td>
+                          <td class="sg-nowrap sg-rowcell" onClick="{{ o.open }}"><div class="sg-mono">{{ o.underSig }}</div><div class="sg-muted sg-small">{{ o.underWhen }}</div></td>
+                          <td class="sg-nowrap sg-rowcell" onClick="{{ o.open }}">{{ o.processor }}</td>
+                          <td class="sg-rowcell" onClick="{{ o.open }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="{{ o.color }}" size="sm" pill="{{ true }}" dot="{{ true }}" hint-size="auto,22px">{{ o.label }}</x-import></td>
                           <td class="sg-actions">
                             <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.IconButton" variant="tertiary" size="sm" label="{{ o.menuLabel }}" aria-haspopup="menu" aria-expanded="{{ o.menuOpen }}" onClick="{{ o.toggleMenu }}" icon="{{ sgIconDotsV }}" hint-size="32px,32px"></x-import>
                             <sc-if value="{{ o.menuOpen }}" hint-placeholder-val="{{ false }}">
@@ -1341,7 +1433,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
               <div>
                 <div class="sg-title-row">
                   <h1 class="sg-h1">Review Submission {{ sgCurId }}</h1>
-                  <span class="ca-txt">{{ sgCurStatus }}</span>
+                  <sc-if value="{{ sgCurApproved }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="success" size="md" pill="{{ true }}" hint-size="auto,24px"><i class="bi bi-check-lg" aria-hidden="true" style="margin-right:0.25rem"></i>{{ sgCurStatus }}</x-import></sc-if><sc-if value="{{ sgCurNotApproved }}" hint-placeholder-val="{{ true }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="{{ sgCurColor }}" size="md" pill="{{ true }}" dot="{{ true }}" hint-size="auto,24px">{{ sgCurStatus }}</x-import></sc-if>
                 </div>
                 <p class="sg-lead">{{ sgCurSub }}</p>
               </div>
@@ -1367,15 +1459,31 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                       <span class="sg-zoom" aria-live="polite">{{ sgZoomPct }}</span>
                       <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.IconButton" variant="secondary" size="sm" label="Zoom in" disabled="{{ sgZoomInOff }}" onClick="{{ sgZoomIn }}" icon="{{ sgIcoZoomIn }}" hint-size="32px,32px"></x-import>
                       <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="tertiary" size="sm" onClick="{{ sgZoomReset }}" hint-size="auto,32px">Reset</x-import>
+                      <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.IconButton" variant="secondary" size="sm" label="View full size" onClick="{{ sgOpenFull }}" icon="{{ sgIcoFull }}" hint-size="32px,32px"></x-import>
+                      <sc-if value="{{ sgFullOpen }}" hint-placeholder-val="{{ false }}">
+                        <div class="sg-full-scrim" onClick="{{ sgCloseFull }}" aria-hidden="true"></div>
+                        <div role="dialog" aria-modal="true" aria-label="{{ sgPvLabel }} full size" class="sg-full">
+                          <div class="sg-full-bar">
+                            <div class="sg-viewer-title"><span class="sg-strong">{{ sgPvLabel }}</span><span class="sg-muted" aria-live="polite">{{ sgPvPos }}</span></div>
+                            <div class="sg-viewer-tools">
+                              <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.IconButton" variant="secondary" size="sm" label="Previous image" onClick="{{ sgPvPrev }}" icon="{{ sgIcoPrev }}" hint-size="32px,32px"></x-import>
+                              <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.IconButton" variant="secondary" size="sm" label="Next image" onClick="{{ sgPvNext }}" icon="{{ sgIcoNext }}" hint-size="32px,32px"></x-import>
+                              <span class="sg-divider" aria-hidden="true"></span>
+                              <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.IconButton" variant="tertiary" size="sm" label="Close" onClick="{{ sgCloseFull }}" icon="{{ sgIcoClose }}" hint-size="32px,32px"></x-import>
+                            </div>
+                          </div>
+                          <div class="sg-full-stage"><img src="{{ sgPvSrc }}" alt="{{ sgPvAlt }}"></div>
+                        </div>
+                      </sc-if>
                     </div>
                   </div>
                   <div class="sg-stage">
-                    <img src="{{ sgPvSrc }}" alt="{{ sgPvAlt }}" style="width:{{ sgPvW }};max-width:none" />
+                    <img src="{{ sgPvSrc }}" alt="{{ sgPvAlt }}" style="width:{{ sgPvW }};max-width:none">
                   </div>
                   <div class="sg-thumbs" role="group" aria-label="Choose image">
                     <sc-for list="{{ sgCurImgs }}" as="t" hint-placeholder-count="3">
                       <button type="button" class="sg-thumb" aria-pressed="{{ t.pressed }}" onClick="{{ t.go }}" style="border-color:{{ t.edge }};box-shadow:{{ t.ring }}">
-                        <span class="sg-thumb-img"><img src="{{ t.src }}" alt="" /></span>
+                        <span class="sg-thumb-img"><img src="{{ t.src }}" alt=""></span>
                         <span class="sg-thumb-label">{{ t.label }}</span>
                       </button>
                     </sc-for>
@@ -1386,20 +1494,20 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                   <section class="sg-card" aria-labelledby="sg-cmp-h">
                     <header class="sg-card-head">
                       <div><h2 id="sg-cmp-h" class="sg-h2">Replaces {{ sgOldId }}</h2><p class="sg-sub">Compare the signature on file with the new submission.</p></div>
-                      <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="link" size="sm" onClick="{{ sgOpenOld }}" hint-size="auto,24px">{{ sgOldViewLabel }}</x-import>
+                      <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="secondary" size="sm" onClick="{{ sgOpenOld }}" hint-size="auto,32px">{{ sgOldViewLabel }}</x-import>
                     </header>
                     <div class="sg-compare">
                       <div class="sg-cmp-col">
                         <div class="sg-eyebrow">On file · {{ sgOldId }}</div>
-                        <div class="sg-cmp-sig"><img src="{{ sgOldImg }}" alt="Current signature on file" /></div>
-                        <div class="sg-cmp-seals"><img src="{{ sgOldCounty }}" alt="County Seal on file" /><img src="{{ sgOldClerk }}" alt="Clerk Seal on file" /></div>
+                        <div class="sg-cmp-sig"><img src="{{ sgOldImg }}" alt="Current signature on file"></div>
+                        <div class="sg-cmp-seals"><img src="{{ sgOldCounty }}" alt="County Seal on file"><img src="{{ sgOldClerk }}" alt="Clerk Seal on file"></div>
                         <div class="sg-muted sg-small">{{ sgOldSigner }} · {{ sgOldValid }}</div>
                         <div class="sg-muted sg-small">Last affirmed {{ sgOldAff }}</div>
                       </div>
                       <div class="sg-cmp-col sg-cmp-new">
                         <div class="sg-eyebrow sg-eyebrow-new">New · {{ sgCurId }}</div>
-                        <div class="sg-cmp-sig"><img src="{{ sgCurImg }}" alt="New signature" /></div>
-                        <div class="sg-cmp-seals"><img src="{{ sgCurCounty }}" alt="New County Seal" /><img src="{{ sgCurClerk }}" alt="New Clerk Seal" /></div>
+                        <div class="sg-cmp-sig"><img src="{{ sgCurImg }}" alt="New signature"></div>
+                        <div class="sg-cmp-seals"><img src="{{ sgCurCounty }}" alt="New County Seal"><img src="{{ sgCurClerk }}" alt="New Clerk Seal"></div>
                         <div class="sg-muted sg-small">{{ sgCurSigner }} · effective {{ sgCurRequested }}</div>
                       </div>
                     </div>
@@ -1408,7 +1516,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
               </div>
 
               <section class="sg-card sg-details" aria-labelledby="sg-det-h">
-                <header class="sg-card-head"><h2 id="sg-det-h" class="sg-h2">Submission details</h2></header>
+                <header class="sg-card-head"><h2 id="sg-det-h" class="sg-h2">Submission Details</h2></header>
                 <dl class="sg-dl">
                   <div><dt>Agency</dt><dd>{{ sgCurAgency }}</dd></div>
                   <div><dt>Signer</dt><dd>{{ sgCurSigner }}</dd></div>
@@ -1443,7 +1551,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
               <div>
                 <div class="sg-title-row">
                   <h1 class="sg-h1">{{ sgCurId }}</h1>
-                  <span class="ca-txt">{{ sgCurStatus }}</span>
+                  <sc-if value="{{ sgCurApproved }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="success" size="md" pill="{{ true }}" hint-size="auto,24px"><i class="bi bi-check-lg" aria-hidden="true" style="margin-right:0.25rem"></i>{{ sgCurStatus }}</x-import></sc-if><sc-if value="{{ sgCurNotApproved }}" hint-placeholder-val="{{ true }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="{{ sgCurColor }}" size="md" pill="{{ true }}" dot="{{ true }}" hint-size="auto,24px">{{ sgCurStatus }}</x-import></sc-if>
                 </div>
                 <p class="sg-lead">{{ sgCurSigner }}, {{ sgCurTitle }} · {{ sgCurAgency }}</p>
               </div>
@@ -1467,18 +1575,33 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
             <div class="sg-review-grid">
               <div class="sg-col">
                 <section class="sg-card" aria-labelledby="sg-img-h">
-                  <header class="sg-card-head"><h2 id="sg-img-h" class="sg-h2">Signature and seals</h2></header>
+                  <header class="sg-card-head"><h2 id="sg-img-h" class="sg-h2">Signature and Seals</h2></header>
                   <div class="sg-tiles">
                     <sc-for list="{{ sgCurImgs }}" as="t" hint-placeholder-count="3">
-                      <figure class="sg-tile">
-                        <div class="sg-tile-img"><img src="{{ t.src }}" alt="{{ t.alt }}" /></div>
-                        <figcaption>{{ t.label }}</figcaption>
-                      </figure>
+                      <button type="button" class="sg-tile sg-tile-btn" onClick="{{ t.view }}" aria-label="{{ t.viewLabel }}" title="{{ t.viewLabel }}">
+                        <span class="sg-tile-img"><img src="{{ t.src }}" alt="{{ t.alt }}"><i class="bi bi-arrows-fullscreen sg-tile-zoom" aria-hidden="true"></i></span>
+                        <span class="sg-tile-cap">{{ t.label }}</span>
+                      </button>
                     </sc-for>
                   </div>
+                  <sc-if value="{{ sgFullOpen }}" hint-placeholder-val="{{ false }}">
+                    <div class="sg-full-scrim" onClick="{{ sgCloseFull }}" aria-hidden="true"></div>
+                    <div role="dialog" aria-modal="true" aria-label="{{ sgPvLabel }} full size" class="sg-full">
+                      <div class="sg-full-bar">
+                        <div class="sg-viewer-title"><span class="sg-strong">{{ sgPvLabel }}</span><span class="sg-muted" aria-live="polite">{{ sgPvPos }}</span></div>
+                        <div class="sg-viewer-tools">
+                          <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.IconButton" variant="secondary" size="sm" label="Previous image" onClick="{{ sgPvPrev }}" icon="{{ sgIcoPrev }}" hint-size="32px,32px"></x-import>
+                          <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.IconButton" variant="secondary" size="sm" label="Next image" onClick="{{ sgPvNext }}" icon="{{ sgIcoNext }}" hint-size="32px,32px"></x-import>
+                          <span class="sg-divider" aria-hidden="true"></span>
+                          <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.IconButton" variant="tertiary" size="sm" label="Close" onClick="{{ sgCloseFull }}" icon="{{ sgIcoClose }}" hint-size="32px,32px"></x-import>
+                        </div>
+                      </div>
+                      <div class="sg-full-stage"><img src="{{ sgPvSrc }}" alt="{{ sgPvAlt }}"></div>
+                    </div>
+                  </sc-if>
                 </section>
                 <section class="sg-card" aria-labelledby="sg-d2-h">
-                  <header class="sg-card-head"><h2 id="sg-d2-h" class="sg-h2">Details</h2></header>
+                  <header class="sg-card-head sg-head-strong"><h2 id="sg-d2-h" class="sg-h2">Details</h2></header>
                   <dl class="sg-dl sg-dl-2">
                     <div><dt>Agency</dt><dd>{{ sgCurAgency }}</dd></div>
                     <div><dt>Acting capacity</dt><dd>{{ sgCurCapacity }}</dd></div>
@@ -1490,7 +1613,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                 </section>
                 <section class="sg-card" aria-labelledby="sg-ap-h">
                   <header class="sg-card-head">
-                    <div><h2 id="sg-ap-h" class="sg-h2">Apostilles issued under this signature</h2><p class="sg-sub">{{ sgLastIssued }}</p></div>
+                    <div><h2 id="sg-ap-h" class="sg-h2">Apostilles Issued Under This Signature</h2><p class="sg-sub">{{ sgLastIssued }}</p></div>
                     <sc-if value="{{ sgHasIssued }}" hint-placeholder-val="{{ true }}"><span class="sg-bignum">{{ sgIssued }}</span></sc-if>
                   </header>
                   <sc-if value="{{ sgNoIssued }}" hint-placeholder-val="{{ false }}"><p class="sg-sub sg-pad">No apostilles have been issued under this signature.</p></sc-if>
@@ -1572,17 +1695,17 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
               <div class="sg-compare sg-compare-modal">
                 <div class="sg-cmp-col sg-cmp-new">
                   <div class="sg-eyebrow sg-eyebrow-new">Affirmed today by the agency</div>
-                  <div class="sg-cmp-sig sg-cmp-sig-lg"><img src="{{ sgVSentImg }}" alt="Signature the agency affirmed today" /></div>
+                  <div class="sg-cmp-sig sg-cmp-sig-lg"><img src="{{ sgVSentImg }}" alt="Signature the agency affirmed today"></div>
                   <div class="sg-small">{{ sgVSentMeta }}</div>
                 </div>
                 <div class="sg-cmp-col">
                   <div class="sg-eyebrow">On file</div>
-                  <div class="sg-cmp-sig sg-cmp-sig-lg"><img src="{{ sgVFileImg }}" alt="Signature on file" /></div>
+                  <div class="sg-cmp-sig sg-cmp-sig-lg"><img src="{{ sgVFileImg }}" alt="Signature on file"></div>
                   <div class="sg-small">{{ sgVFileMeta }}</div>
                   <div class="sg-muted sg-small">{{ sgVFileValid }}</div>
                 </div>
               </div>
-              <div class="sg-cmp-seals sg-cmp-seals-row"><span class="sg-muted sg-small">Seals on file</span><img src="{{ sgVCounty }}" alt="County Seal on file" /><img src="{{ sgVClerk }}" alt="Clerk Seal on file" /></div>
+              <div class="sg-cmp-seals sg-cmp-seals-row"><span class="sg-muted sg-small">Seals on file</span><img src="{{ sgVCounty }}" alt="County Seal on file"><img src="{{ sgVClerk }}" alt="Clerk Seal on file"></div>
               <sc-if value="{{ sgVAsk }}" hint-placeholder-val="{{ true }}">
                 <p class="sg-question">{{ sgVQuestion }}</p>
                 <p class="sg-modal-p sg-muted">Confirming opens QII for {{ sgVShort }} until 11:59 PM tonight. Not a match keeps QII blocked and notifies the agency.</p>
@@ -8175,17 +8298,17 @@ class Component extends DCLogic {
   static sgQiiSeed() {
     const T = Component.sgT, UC = 'Utah County Clerk/Auditor', SL = 'Salt Lake County Clerk', VR = 'Utah Office of Vital Records';
     return [
-      { id: '#2612-40118', agency: UC, doc: 'Marriage Certificate', at: T(-1, 23, 40) },
-      { id: '#2612-40102', agency: UC, doc: 'Marriage Certificate', at: T(-1, 22, 5) },
-      { id: '#2612-40131', agency: UC, doc: 'Marriage Certificate', at: T(0, 0, 20) },
-      { id: '#2612-40140', agency: UC, doc: 'Recorded Deed', at: T(0, 7, 45) },
-      { id: '#2612-40152', agency: UC, doc: 'Marriage Certificate', at: T(0, 9, 2) },
-      { id: '#2612-40097', agency: SL, doc: 'Marriage Certificate', at: T(-1, 21, 12) },
-      { id: '#2612-40135', agency: SL, doc: 'Marriage Certificate', at: T(0, 6, 30) },
-      { id: '#2612-40149', agency: SL, doc: 'Court Record', at: T(0, 8, 55) },
-      { id: '#2612-40089', agency: VR, doc: 'Birth Certificate', at: T(-1, 19, 3) },
-      { id: '#2612-40128', agency: VR, doc: 'Death Certificate', at: T(0, 0, 4) },
-      { id: '#2612-40144', agency: VR, doc: 'Birth Certificate', at: T(0, 8, 12) },
+      { id: '#2612-40118', agency: UC, doc: 'Marriage Certificate', fmt: 'Paper', n: 6, at: T(-1, 23, 40) },
+      { id: '#2612-40102', agency: UC, doc: 'Marriage Certificate', fmt: 'Digital', n: 12, at: T(-1, 22, 5) },
+      { id: '#2612-40131', agency: UC, doc: 'Marriage Certificate', fmt: 'Digital', n: 4, at: T(0, 0, 20) },
+      { id: '#2612-40140', agency: UC, doc: 'Recorded Deed', fmt: 'Paper', n: 3, at: T(0, 7, 45) },
+      { id: '#2612-40152', agency: UC, doc: 'Marriage Certificate', fmt: 'Digital', n: 8, at: T(0, 9, 2) },
+      { id: '#2612-40097', agency: SL, doc: 'Marriage Certificate', fmt: 'Digital', n: 5, at: T(-1, 21, 12) },
+      { id: '#2612-40135', agency: SL, doc: 'Marriage Certificate', fmt: 'Paper', n: 2, at: T(0, 6, 30) },
+      { id: '#2612-40149', agency: SL, doc: 'Court Record', fmt: 'Digital', n: 7, at: T(0, 8, 55) },
+      { id: '#2612-40089', agency: VR, doc: 'Birth Certificate', fmt: 'Paper', n: 4, at: T(-1, 19, 3) },
+      { id: '#2612-40128', agency: VR, doc: 'Death Certificate', fmt: 'Digital', n: 9, at: T(0, 0, 4) },
+      { id: '#2612-40144', agency: VR, doc: 'Birth Certificate', fmt: 'Paper', n: 3, at: T(0, 8, 12) },
     ];
   }
   /* QII agency orders become real orders the first time they are opened, so they use the same
@@ -8196,7 +8319,7 @@ class Component extends DCLogic {
     const order = has ? null : {
       id: q.id, qii: true, requestor: ag, org: q.agency, email: '\u2014', type: 'Agency (QII)', service: 'Same-Day', submitted: q.at,
       processor: 'Unassigned', status: 'New', total: 0, payMethod: 'Card', payment: { method: 'nobill', collected: 0, paidAt: q.at }, refunds: [],
-      docs: [{ id: q.id + '_0001', sub: q.id + '_0001', name: q.doc, delivery: 'Electronic Delivery (e-Apostille)', service: 'Same-Day', request: 'Regular Documents', status: 'New', refunded: false, mailIn: false, child: 'Child-001', customer: ag, country: 'Spain', apostille: '' }],
+      docs: Array.from({ length: q.n || 1 }, (_, i) => { const k = String(i + 1).padStart(4, '0'); return { id: q.id + '_' + k, sub: q.id + '_' + k, name: q.doc, delivery: q.fmt === 'Paper' ? 'Traditional Delivery (Paper)' : 'Electronic Delivery (e-Apostille)', service: 'Same-Day', request: 'Regular Documents', status: 'New', refunded: false, mailIn: false, child: 'Child-' + String(i + 1).padStart(3, '0'), customer: ag, country: ['Spain', 'Mexico', 'Germany', 'Japan', 'Italy'][i % 5], apostille: '' }; }),
     };
     this.setState((st) => ({ sg: { ...(st.sg || {}), menu: null }, orders: order ? [order].concat(st.orders || []) : st.orders }), then);
   }
@@ -8223,6 +8346,7 @@ class Component extends DCLogic {
     };
     const daysTo = (iso) => Math.ceil((dt(iso).getTime() - now.getTime()) / D);
     const COLOR = { 'Pending CA Review': 'warning', 'Renewal Pending': 'info', Approved: 'success', Rejected: 'danger', 'Deactivated by Agency': 'gray', Expired: 'gray', Withdrawn: 'gray' };
+    const stLabel = (v) => (v === 'Pending CA Review' ? 'Pending Review' : v);
     const TAB = (r) => (['Pending CA Review', 'Renewal Pending'].indexOf(r.status) >= 0 ? 'pending' : r.status === 'Approved' ? 'approved' : 'inactive');
     const byId = (id) => recs.filter((r) => r.id === id)[0];
     const expSoon = (r) => (r.status === 'Approved' || r.status === 'Renewal Pending') && r.until && daysTo(r.until) <= 60 && daysTo(r.until) >= 0;
@@ -8232,6 +8356,8 @@ class Component extends DCLogic {
     /* ---------- notifications (banners + header list) ---------- */
     const dis = g.dismissed || {};
     const notes = [];
+    /* Rescinded-certificate and agency-deactivation banners removed per review; kept for reference: */
+    if (false) {
     if (!dis.rescind) notes.push(g.revoked
       ? { id: 'rescind', kind: 'success', dismiss: () => this.sgPatch({ dismissed: { ...dis, rescind: true } }), title: 'Apostille revoked', text: 'You revoked apostille UT-2611-3000-4571. The requester was notified.', meta: 'Just now', actions: [{ label: 'Dismiss', variant: 'tertiary', go: () => this.sgPatch({ dismissed: { ...dis, rescind: true } }) }] }
       : { id: 'rescind', kind: 'danger', dismiss: () => this.sgPatch({ dismissed: { ...dis, rescind: true } }), title: 'Certificate rescinded after an apostille was issued', text: 'ORX rescinded certificate UTC-482913076; apostille UT-2611-3000-4571 was issued on it. AX never revokes an apostille automatically.', meta: 'Utah County \u00b7 25 min ago',
@@ -8245,6 +8371,7 @@ class Component extends DCLogic {
         { label: 'View Signature', variant: 'secondary', go: () => this.sgOpen('SIG-2207', 'detail') },
         { label: 'Dismiss', variant: 'tertiary', go: () => this.sgPatch({ dismissed: { ...dis, deact: true } }) },
       ] });
+    }
     const sgNotifs = notes.filter((n) => n.kind !== 'success').map((n) => ({
       icon: n.id === 'rescind' ? 'bi bi-file-earmark-x-fill' : 'bi bi-pen-fill', tint: n.id === 'rescind' ? 'rgba(227,59,50,.12)' : 'rgba(239,162,47,.16)', ink: n.id === 'rescind' ? '#B42318' : '#A96F12',
       text: n.id === 'rescind' ? 'ORX rescinded certificate UTC-482913076; apostille UT-2611-3000-4571 was issued on it.' : 'Utah County deactivated signature SIG-2207.',
@@ -8297,11 +8424,25 @@ class Component extends DCLogic {
     const realOf = (o) => (s.orders || []).filter((x) => x.id === o.id)[0];
     const statusOf = (o) => { const r0 = realOf(o); return r0 ? r0.status : 'New'; };
     const sigOf = (o) => { const a0 = aff[o.agency] || {}; return o.st === 'yesterday' ? ((a0.prev && a0.prev.sig) || '') : (a0.sig || ''); };
-    const fSt = g.qiiFStatus || 'All statuses', fDoc = g.qiiFDoc || 'All documents', fSig = g.qiiFSig || 'All signatures';
+    const fFmt = g.qiiFFmt || 'All formats', fSt = g.qiiFStatus || 'All statuses', fDoc = g.qiiFDoc || 'All documents', fSig = g.qiiFSig || 'All signatures';
+    const CF = g.qiiCF || {};
+    const sd0 = (o) => { const d = dt(o.at); return (d.getMonth() + 1) + '/' + d.getDate() + '/' + String(d.getFullYear()).slice(2); };
+    const procOf = (o) => { const r0 = realOf(o); return (r0 && r0.processor) || 'Unassigned'; };
+    const QCOLS = [
+      { k: 'id', label: 'Order ID', get: (o) => o.id }, { k: 'docs', label: 'Docs #', get: (o) => String(o.n || 1) },
+      { k: 'req', label: 'Requester', get: (o) => short(o.agency) }, { k: 'type', label: 'Order Type', get: () => 'Online' },
+      { k: 'fmt', label: 'Format', get: (o) => o.fmt || 'Digital' }, { k: 'svc', label: 'Service Type', get: () => 'Same-Day' },
+      { k: 'sub', label: 'Submitted', get: sd0 }, { k: 'sig', label: 'Affirmed Under', get: (o) => sigOf(o) || '\u2014' },
+      { k: 'proc', label: 'Processor', get: procOf }, { k: 'st', label: 'Status', get: statusOf }, { k: 'act', label: 'Actions' },
+    ];
     const qiiAllAg = qiiView.slice();
-    const qiiShown = qiiView.filter((o) => (!qq || [o.id, o.agency, short(o.agency), o.doc].join(' ').toLowerCase().indexOf(qq) >= 0)
-      && (fSt === 'All statuses' || statusOf(o) === fSt) && (fDoc === 'All documents' || o.doc === fDoc) && (fSig === 'All signatures' || sigOf(o) === fSig));
-    const nF = (fSt !== 'All statuses') + (fDoc !== 'All documents') + (fSig !== 'All signatures');
+    const QTAB = g.qiiTab || 'All Orders';
+    const tabHit = (label, o) => { const st0 = statusOf(o); return label === 'All Orders' ? true : label === 'New' ? st0 === 'New' : label === 'In Review' ? ['Flagged', 'In Process', 'In Review'].indexOf(st0) >= 0 : (TERMINAL_QII.indexOf(st0) >= 0 || st0 === 'Pending Print'); };
+    const qiiPre = qiiView.filter((o) => (!qq || [o.id, o.agency, short(o.agency), o.doc].join(' ').toLowerCase().indexOf(qq) >= 0)
+      && QCOLS.every((c) => !c.get || !(CF[c.k] || []).length || (CF[c.k] || []).indexOf(c.get(o)) >= 0));
+    const qiiShown = qiiPre.filter((o) => tabHit(QTAB, o));
+    const sgQiiTabs = ['All Orders', 'New', 'In Review', 'Completed'].map((label) => ({ label, active: QTAB === label, count: qiiPre.filter((o) => tabHit(label, o)).length, go: () => this.sgPatch({ qiiTab: label, menu: null }) }));
+    const nF = QCOLS.filter((c) => (CF[c.k] || []).length).length;
     const okCount = qiiShown.length;
     const okAll = qiiRows.filter((o) => o.st === 'yesterday' || o.st === 'today').length;
     const sgQiiRows = qiiShown.map((o) => {
@@ -8312,9 +8453,10 @@ class Component extends DCLogic {
       const started = real && real.status !== 'New';
       const view = () => this.sgEnsureOrder(o, () => this.openOverview(o.id));
       const proc = () => this.sgEnsureOrder(o, () => this.openBulk(o.id));
+      const assign = () => this.sgEnsureOrder(o, () => this.setState({ omAssign: { ids: [o.id], q: '', pick: (real && real.processor && real.processor !== 'Unassigned') ? real.processor : '', err: '', confirm: false } }));
       const mk = 'qii:' + o.id;
       const sd = dt(o.at);
-      return { id: o.id, agency: short(o.agency), agencyFull: o.doc, doc: o.doc, received: rel(o.at), under,
+      return { id: o.id, n: o.n || 1, fmt: o.fmt || 'Digital', agency: short(o.agency), agencyFull: o.doc, doc: o.doc, received: rel(o.at), under,
         subDate: (sd.getMonth() + 1) + '/' + sd.getDate() + '/' + String(sd.getFullYear()).slice(2), subTime: ft(o.at),
         underSig: sigOf(o) || '\u2014', underWhen: o.st === 'yesterday' ? 'Yesterday\u2019s affirmation' : 'Today\u2019s affirmation',
         processor: real ? (real.processor || 'Unassigned') : 'Unassigned',
@@ -8323,7 +8465,7 @@ class Component extends DCLogic {
         menuOpen: g.menu === mk, toggleMenu: () => this.sgPatch({ menu: g.menu === mk ? null : mk }), menuLabel: 'Actions for ' + o.id,
         menuItems: locked
           ? [{ label: 'Locked until today\u2019s affirmation is confirmed', icon: 'bi bi-lock', go: () => this.sgPatch({ menu: null }), disabled: true }]
-          : [{ label: 'View Order', icon: 'bi bi-list-ul', go: view }].concat(started && TERMINAL_QII.indexOf(real.status) >= 0 ? [] : [{ label: 'Process Order', icon: 'bi bi-collection', go: proc }]),
+          : [{ label: 'View Order', icon: 'bi bi-list-ul', go: view }].concat(started && TERMINAL_QII.indexOf(real.status) >= 0 ? [] : [{ label: 'Bulk Processing', icon: 'bi bi-collection', go: proc }, { label: (real && real.processor && real.processor !== 'Unassigned') ? 'Reassign Processor' : 'Assign Processor', icon: 'bi bi-person-check', go: assign }]),
       };
     });
 
@@ -8331,9 +8473,19 @@ class Component extends DCLogic {
     const q = String(g.q || '').trim().toLowerCase();
     const inAg = (r) => g.agency === 'All agencies' || r.agency === g.agency;
     const hit = (r) => !q || [r.id, r.signer, r.agency, short(r.agency), r.title].join(' ').toLowerCase().indexOf(q) >= 0;
+    const SF = g.sigCF || {};
+    const SCOLS = [
+      { k: 'id', label: 'Signature ID', get: (x) => x.id }, { k: 'ag', label: 'Agency', get: (x) => short(x.agency) },
+      { k: 'signer', label: 'Signer / Acting Capacity', get: (x) => x.signer }, { k: 'img', label: 'Signature' }, { k: 'seals', label: 'Seals' },
+      { k: 'sub', label: 'Submitted', get: (x) => fd(x.submitted) }, { k: 'valid', label: 'Valid From\u2013Until', get: (x) => (x.until ? fd(x.until) : 'Until further notice') },
+      { k: 'st', label: 'Status', get: (x) => stLabel(x.status) }, { k: 'aff', label: 'Last Affirmed', get: (x) => rel(x.lastAff) }, { k: 'act', label: 'Actions' },
+    ];
+    const colHit = (x) => SCOLS.every((c) => !c.get || !(SF[c.k] || []).length || SF[c.k].indexOf(c.get(x)) >= 0);
+    const nSF = SCOLS.filter((c) => (SF[c.k] || []).length).length;
     const counts = { pending: 0, approved: 0, inactive: 0 };
-    recs.filter(inAg).filter(hit).forEach((r) => { counts[TAB(r)]++; });
-    const list = recs.filter((r) => TAB(r) === g.tab && inAg(r) && hit(r));
+    recs.filter(inAg).filter(hit).filter(colHit).forEach((r) => { counts[TAB(r)]++; });
+    const sigBase = recs.filter((r) => TAB(r) === g.tab && inAg(r));
+    const list = sigBase.filter((r) => hit(r) && colHit(r));
     const menuFor = (r) => (TAB(r) === 'pending'
       ? [{ label: 'Review Submission', icon: 'bi bi-eye', go: () => this.sgOpen(r.id, 'review') }, { label: 'View History', icon: 'bi bi-clock-history', go: () => this.sgOpen(r.id, 'detail') }]
       : [{ label: 'View Details', icon: 'bi bi-file-earmark-text', go: () => this.sgOpen(r.id, 'detail') }].concat(r.issued ? [{ label: 'View Apostilles', icon: 'bi bi-patch-check', go: () => this.sgOpen(r.id, 'detail') }] : []));
@@ -8346,7 +8498,7 @@ class Component extends DCLogic {
         validFrom: fd(r.from) + ' \u2013', validUntil: r.renewal && r.status === 'Renewal Pending' ? fd(r.until) : (r.until ? fd(r.until) : 'Until further notice'),
         soon, soonText: soon ? 'Expires in ' + d + (d === 1 ? ' day' : ' days') : '',
         renewalText: r.status === 'Renewal Pending' ? 'Renewal to ' + fd(r.newUntil) : '', hasRenewal: r.status === 'Renewal Pending',
-        status: r.status, color: COLOR[r.status] || 'gray',
+        status: stLabel(r.status), color: COLOR[r.status] || 'gray',
         hasReason: r.status === 'Rejected' && !!r.reject, reason: r.reject ? r.reject.reason : '',
         lastAff: rel(r.lastAff),
         open: () => this.sgOpen(r.id, TAB(r) === 'pending' ? 'review' : 'detail'),
@@ -8392,20 +8544,21 @@ class Component extends DCLogic {
       })) : [];
       cur = {
         sgCurId: r.id, sgCurSigner: r.signer, sgCurTitle: r.title, sgCurCapacity: r.capacity, sgCurAgency: r.agency,
-        sgCurStatus: r.status, sgCurColor: COLOR[r.status] || 'gray',
+        sgCurStatus: stLabel(r.status), sgCurColor: COLOR[r.status] || 'gray', sgCurApproved: r.status === 'Approved', sgCurNotApproved: r.status !== 'Approved',
         sgCurSub: 'Submitted ' + fd(r.submitted) + ' at ' + ft(r.submitted) + ' by ' + r.submittedBy + ', ' + r.agency,
         sgCurFrom: fd(r.from), sgCurUntil: r.until ? fd(r.until) : 'Until further notice', sgCurValid: validText(r),
         sgCurRequested: fd(r.requested), sgCurNote: r.note || '', sgCurHasNote: !!r.note,
         sgCurInternal: r.internal, sgCurReviewedAt: fd(r.reviewedAt) + ' at ' + ft(r.reviewedAt),
         sgCurIsRenewal: r.status === 'Renewal Pending', sgCurNotRenewal: r.status !== 'Renewal Pending',
         sgCurNewUntil: r.newUntil ? fd(r.newUntil) : '', sgCurOldUntil: r.until ? fd(r.until) : '',
-        sgCurImgs: imgs.map((im, i) => ({ ...im, active: i === pv, edge: i === pv ? '#0D5257' : 'var(--ax-gray-200)', ring: i === pv ? '0 0 0 0.1875rem rgba(0,182,189,.25)' : 'none', go: () => this.sgPatch({ pv: i, zoom: 1 }), pressed: i === pv ? 'true' : 'false', isSeal: i > 0, isSig: i === 0 })),
+        sgCurImgs: imgs.map((im, i) => ({ ...im, active: i === pv, edge: i === pv ? '#0D5257' : 'var(--ax-gray-200)', ring: i === pv ? '0 0 0 0.1875rem rgba(0,182,189,.25)' : 'none', go: () => this.sgPatch({ pv: i, zoom: 1 }), view: () => this.sgPatch({ pv: i, zoom: 1, full: true }), viewLabel: 'View ' + im.label + ' full size', pressed: i === pv ? 'true' : 'false', isSeal: i > 0, isSig: i === 0 })),
         sgPvSrc: imgs[pv].src, sgPvAlt: imgs[pv].alt, sgPvLabel: imgs[pv].label, sgPvPos: (pv + 1) + ' of 3', sgPvIsSig: pv === 0,
         sgPvW: pv === 0 ? Math.round(30 * zoom) + 'rem' : Math.round(20 * zoom) + 'rem',
         sgZoomPct: Math.round(zoom * 100) + '%',
         sgZoomIn: () => this.sgPatch({ zoom: Math.min(3, +(zoom + 0.25).toFixed(2)) }),
         sgZoomOut: () => this.sgPatch({ zoom: Math.max(0.5, +(zoom - 0.25).toFixed(2)) }),
         sgZoomReset: () => this.sgPatch({ zoom: 1 }),
+        sgFullOpen: !!g.full, sgOpenFull: () => this.sgPatch({ full: true }), sgCloseFull: () => this.sgPatch({ full: false }),
         sgZoomInOff: zoom >= 3, sgZoomOutOff: zoom <= 0.5,
         sgPvPrev: () => this.sgPatch({ pv: (pv + 2) % 3, zoom: 1 }), sgPvNext: () => this.sgPatch({ pv: (pv + 1) % 3, zoom: 1 }),
         sgHasOld: !!old, sgOldId: old ? old.id : '', sgOldViewLabel: old ? 'View ' + old.id : '', sgOldImg: old ? old.img : '', sgOldSigner: old ? old.signer : '', sgOldValid: old ? validText(old) : '',
@@ -8458,17 +8611,34 @@ class Component extends DCLogic {
       sgQiiSummaryAll: okAll + (okAll === 1 ? ' order' : ' orders') + ' ready to process',
       sgQiiQ: g.qiiQ || '', sgSetQiiQ: (e) => this.sgPatch({ qiiQ: e.target.value }),
       sgIcoFunnel: this.icon('funnel'), sgIconDotsV: this.icon('three-dots-vertical'),
-      sgQiiFOpen: !!g.qiiFOpen, sgToggleQiiF: () => this.sgPatch({ qiiFOpen: !g.qiiFOpen }), sgQiiFLabel: nF ? 'Filters (' + nF + ')' : 'Filters',
+      sgQiiFOpen: !!g.qiiFOpen, sgToggleQiiF: () => this.sgPatch({ qiiFOpen: !g.qiiFOpen, qiiCOpen: null }), sgQiiFLabel: nF ? 'Filters (' + nF + ')' : 'Filters',
+      sgQiiHasF: nF > 0, sgQiiAnyF: nF > 0 || !!qq, sgQiiNF: String(nF), sgQiiFEdge: g.qiiFOpen ? '#00B6BD' : '#848B92', sgQiiFRing: g.qiiFOpen ? '0 0 0 4px rgba(0,182,189,.35)' : '0 1px 2px rgba(10,13,18,.05)',
+      sgCloseQiiCol: () => this.sgPatch({ qiiCOpen: null, qiiCSearch: '' }),
+      sgQiiCols: QCOLS.map((c, ci) => {
+        const sel = CF[c.k] || [], open = g.qiiCOpen === c.k, srch = open ? String(g.qiiCSearch || '').toLowerCase() : '';
+        const vals = c.get ? qiiAllAg.map(c.get).filter((v, i, a) => a.indexOf(v) === i).sort((x, y) => (c.k === 'docs' ? (+x) - (+y) : String(x).localeCompare(String(y)))) : [];
+        const setSel = (arr) => this.sgPatch({ qiiCF: { ...CF, [c.k]: arr } });
+        return { label: c.label, has: !!c.get, open,
+          pill: !sel.length ? 'All' : sel.length === 1 ? sel[0] : sel.length + ' selected',
+          edge: open ? '#00B6BD' : sel.length ? '#0D5257' : '#D5D7DA', ring: open ? '0 0 0 4px rgba(0,182,189,.35)' : 'none', ink: sel.length ? 'var(--ax-sea-depths)' : 'var(--ax-text-primary)',
+          popSide: ci >= 7 ? 'right:0' : 'left:0',
+          toggle: () => this.sgPatch({ qiiCOpen: open ? null : c.k, qiiCSearch: '' }),
+          search: open ? (g.qiiCSearch || '') : '', setSearch: (e) => this.sgPatch({ qiiCSearch: e.target.value }),
+          clear: () => setSel([]),
+          options: vals.filter((v) => !srch || String(v).toLowerCase().indexOf(srch) >= 0).map((v) => ({ label: v, checked: sel.indexOf(v) >= 0, toggle: () => setSel(sel.indexOf(v) >= 0 ? sel.filter((x) => x !== v) : sel.concat([v])) })),
+        };
+      }),
+      sgQiiFFmt: fFmt, sgSetQiiFFmt: (e) => this.sgPatch({ qiiFFmt: e.target.value }), sgQiiFmtOpts: ['All formats', 'Digital', 'Paper'],
       sgQiiFStatus: fSt, sgSetQiiFStatus: (e) => this.sgPatch({ qiiFStatus: e.target.value }),
       sgQiiFDoc: fDoc, sgSetQiiFDoc: (e) => this.sgPatch({ qiiFDoc: e.target.value }),
       sgQiiFSig: fSig, sgSetQiiFSig: (e) => this.sgPatch({ qiiFSig: e.target.value }),
-      sgClearQiiF: () => this.sgPatch({ qiiFStatus: 'All statuses', qiiFDoc: 'All documents', qiiFSig: 'All signatures' }),
+      sgClearQiiF: () => this.sgPatch({ qiiCF: {}, qiiCOpen: null, qiiQ: '', menu: null, qiiFFmt: 'All formats', qiiFStatus: 'All statuses', qiiFDoc: 'All documents', qiiFSig: 'All signatures' }),
       sgQiiStatusOpts: ['All statuses'].concat(qiiAllAg.map(statusOf).filter((v, i, a) => a.indexOf(v) === i)),
       sgQiiDocOpts: ['All documents'].concat(qiiAllAg.map((o) => o.doc).filter((v, i, a) => a.indexOf(v) === i)),
       sgQiiSigOpts: ['All signatures'].concat(qiiAllAg.map(sigOf).filter((v, i, a) => v && a.indexOf(v) === i)),
       sgQiiEmptyTitle: qiiAllAg.length ? 'No orders match your search' : 'No orders yet',
       sgQiiEmptyBody: qiiAllAg.length ? 'Try another search term or clear the filters.' : 'Orders appear here once the agency affirms today\u2019s signature and you confirm it.',
-      sgQiiRows, sgQiiEmpty: qiiShown.length === 0, sgQiiHas: qiiShown.length > 0, sgQiiSummary: okCount + (okCount === 1 ? ' order' : ' orders') + ' ready to process',
+      sgQiiTabs, sgQiiRows, sgQiiEmpty: qiiShown.length === 0, sgQiiHas: qiiShown.length > 0, sgQiiSummary: okCount + (okCount === 1 ? ' order' : ' orders') + ' ready to process',
       sgQiiAg: qiiAg, sgQiiAgOpts: ['All agencies'].concat(AG.map((a) => a.name)),
       sgSetQiiAg: (e) => this.sgPatch({ qiiAg: e.target.value }),
       sgAgOpen: g.menu === 'qiiAg', sgToggleAg: () => this.sgPatch({ menu: g.menu === 'qiiAg' ? null : 'qiiAg' }),
@@ -8481,11 +8651,33 @@ class Component extends DCLogic {
       ],
       sgTab: g.tab, sgSetTab: (v) => this.sgPatch({ tab: v, menu: null }),
       sgTabHint: g.tab === 'inactive' ? 'Rejected, deactivated, expired and withdrawn signatures.' : g.tab === 'pending' ? 'New and renewal submissions waiting for your decision.' : 'Signatures agencies can affirm for QII.',
+      sgSigAgOpen: g.menu === 'sigAg', sgToggleSigAg: () => this.sgPatch({ menu: g.menu === 'sigAg' ? null : 'sigAg' }),
+      sgSigAgLabel: g.agency === 'All agencies' ? 'All agencies' : short(g.agency), sgSigAgAria: 'Switch agency, current: ' + g.agency,
+      sgSigAgItems: ['All agencies'].concat(AG.map((a) => a.name)).map((v) => ({ label: v, sel: v === g.agency, go: () => this.sgPatch({ agency: v, menu: null }) })),
+      sgSigFOpen: !!g.sigFOpen, sgToggleSigF: () => this.sgPatch({ sigFOpen: !g.sigFOpen, sigCOpen: null }),
+      sgSigHasF: nSF > 0, sgSigNF: String(nSF), sgSigAnyF: nSF > 0 || !!q,
+      sgSigFEdge: g.sigFOpen ? '#00B6BD' : '#848B92', sgSigFRing: g.sigFOpen ? '0 0 0 4px rgba(0,182,189,.35)' : '0 1px 2px rgba(10,13,18,.05)',
+      sgClearSigF: () => this.sgPatch({ sigCF: {}, sigCOpen: null, q: '', menu: null }),
+      sgCloseSigCol: () => this.sgPatch({ sigCOpen: null, sigCSearch: '' }),
+      sgSigCols: SCOLS.map((c, ci) => {
+        const sel = SF[c.k] || [], open = g.sigCOpen === c.k, srch = open ? String(g.sigCSearch || '').toLowerCase() : '';
+        const vals = c.get ? sigBase.map(c.get).filter((v, i, a) => a.indexOf(v) === i).sort((x, y) => String(x).localeCompare(String(y))) : [];
+        const setSel = (arr) => this.sgPatch({ sigCF: { ...SF, [c.k]: arr } });
+        return { label: c.label, has: !!c.get, open,
+          pill: !sel.length ? 'All' : sel.length === 1 ? sel[0] : sel.length + ' selected',
+          edge: open ? '#00B6BD' : sel.length ? '#0D5257' : '#D5D7DA', ring: open ? '0 0 0 4px rgba(0,182,189,.35)' : 'none', ink: sel.length ? 'var(--ax-sea-depths)' : 'var(--ax-text-primary)',
+          popSide: ci >= 6 ? 'right:0' : 'left:0',
+          toggle: () => this.sgPatch({ sigCOpen: open ? null : c.k, sigCSearch: '' }),
+          search: open ? (g.sigCSearch || '') : '', setSearch: (e) => this.sgPatch({ sigCSearch: e.target.value }),
+          clear: () => setSel([]),
+          options: vals.filter((v) => !srch || String(v).toLowerCase().indexOf(srch) >= 0).map((v) => ({ label: v, checked: sel.indexOf(v) >= 0, toggle: () => setSel(sel.indexOf(v) >= 0 ? sel.filter((x) => x !== v) : sel.concat([v])) })),
+        };
+      }),
       sgAgency: g.agency, sgAgencyOpts: ['All agencies'].concat(AG.map((a) => a.name)),
       sgSetAgency: (e) => this.sgPatch({ agency: e.target.value, menu: null }),
       sgQ: g.q, sgSetQ: (e) => this.sgPatch({ q: e.target.value, menu: null }),
       sgIconSearch: this.icon('search'), sgIconDots: this.icon('three-dots'), sgEmptyIcon: this.icon('inbox'),
-      sgIcoPrev: this.icon('chevron-left'), sgIcoNext: this.icon('chevron-right'), sgIcoZoomIn: this.icon('zoom-in'), sgIcoZoomOut: this.icon('zoom-out'),
+      sgIcoPrev: this.icon('chevron-left'), sgIcoNext: this.icon('chevron-right'), sgIcoZoomIn: this.icon('zoom-in'), sgIcoZoomOut: this.icon('zoom-out'), sgIcoFull: this.icon('arrows-fullscreen'), sgIcoClose: this.icon('x-lg'),
       sgRows, sgEmpty: empty, sgNotEmpty: !empty, sgEmptyTitle: emptyTitle, sgEmptyBody: emptyBody,
       sgCountLabel: list.length + (list.length === 1 ? ' signature' : ' signatures'),
       sgMenuOpen: !!g.menu, sgCloseMenu: () => this.sgPatch({ menu: null }),
@@ -9028,6 +9220,7 @@ class Component extends DCLogic {
     };
     const errIcon = React.createElement('i', { className: 'bi bi-exclamation-circle-fill', 'aria-hidden': 'true', style: { color: '#E33B32' } });
     ds('dsRange', v.ranges, (t) => t.active);
+    ds('dsQii', v.sgQiiTabs, (t) => t.active, (t) => (t.label === 'All Orders' ? {} : { badge: t.count }));
     ds('dsU', v.uTabs, (t) => t.active, (t) => (t.hasCount ? { badge: t.count } : {}));
     ds('dsOm', v.omTabs, (t) => t.active);
     ds('dsOmSum', v.omSumTabs, (t) => t.active, (t) => (t.hasCount ? { badge: t.count } : {}));
@@ -9049,7 +9242,7 @@ class Component extends DCLogic {
         ['dashboard', 'Dashboard', 'ca-nic ca-nic-dash', true],
         ['reports', 'Reports', 'bi bi-bar-chart-line', reportsEnabled],
         ['orders', 'Order Management', 'ca-nic ca-nic-orders', true],
-        ['qiiOrders', 'Agency Orders for QII', 'bi bi-qii-inbox', true],
+        ['qiiOrders', 'QII Orders', 'bi bi-qii-inbox', true],
         ['signatures', 'Signature Administration', 'bi bi-pen', true],
         ['applications', 'Applications', 'bi bi-file-earmark-text', false],
         ['queue', 'Verification Queue', 'bi bi-list-check', false],
@@ -9082,7 +9275,7 @@ class Component extends DCLogic {
       this.flash('Signing out…');
       setTimeout(() => { window.location.href = 'ApostilleXpress Login.dc.html'; }, 600);
     };
-    /* Agency Orders for QII is its own nav tab; it lives on the signatures screen (view 'qii').
+    /* QII Orders is its own nav tab; it lives on the signatures screen (view 'qii').
        Agency orders opened from it (overview, processing) keep that tab active. */
     const curOrd = s.screen === 'overview' ? (s.ov || {}).id : (s.screen === 'bulk' ? (s.bp || {}).id : (s.screen === 'child' || s.screen === 'revoke') ? ((s.child || s.rv || {}).order) : null);
     const qiiCtx = (s.screen === 'signatures' && (s.sg || {}).view === 'qii') || (!!curOrd && (s.orders || []).some((o) => o.id === curOrd && o.qii));
@@ -12346,7 +12539,7 @@ class Component extends DCLogic {
       ovCities: OV_CITIES, ovCountries: OV_COUNTRIES, ovStates: OV_STATES, ovStateFree: geoStateFree(f.country), ovStateIsSelect: !geoStateFree(f.country),
       ovEditCancel: () => this.ovPatch({ edit: null }),
       ovEditSave: () => this.ovSaveRequestor(o.id),
-      bcOv: this.bc([[o.qii ? 'Agency Orders for QII' : 'Order Management', () => (o.qii ? this.setState((st) => ({ screen: 'signatures', sg: { ...(st.sg || Component.sgView()), view: 'qii', id: null, modal: null } })) : this.setState({ screen: 'orders' }))], ['Order Overview']]),
+      bcOv: this.bc([[o.qii ? 'QII Orders' : 'Order Management', () => (o.qii ? this.setState((st) => ({ screen: 'signatures', sg: { ...(st.sg || Component.sgView()), view: 'qii', id: null, modal: null } })) : this.setState({ screen: 'orders' }))], ['Order Overview']]),
       ovBack: () => (o.qii ? this.setState((st) => ({ screen: 'signatures', sg: { ...(st.sg || Component.sgView()), view: 'qii', id: null, modal: null } })) : this.setState({ screen: 'orders' })),
       /* Print ▾ menu */
       ovPrintOpen: !!ov.printOpen,

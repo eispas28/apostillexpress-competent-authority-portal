@@ -477,7 +477,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
 .sg-om-fdone:hover{background:#F2F2F2}
 .sg-qii-fbtns{display:flex;justify-content:flex-end;gap:var(--ax-space-2)}
 .sg-om-wrap{overflow-x:auto;overflow-y:hidden;border-top:var(--ax-border-width) solid var(--ax-gray-200);border-radius:0 0 var(--ax-radius-xl) var(--ax-radius-xl)}
-.sg-om-wrap[data-pop="1"]{padding-bottom:19rem;margin-bottom:-19rem;position:relative;z-index:5;pointer-events:none}
+.sg-om-wrap[data-pop="1"]{padding-bottom:19rem;margin-bottom:-19rem;position:relative;z-index:35;pointer-events:none}
 .sg-om-wrap[data-pop="1"] > *{pointer-events:auto}
 .sg-om{min-width:70rem}
 .sg-om .sg-om-cb{width:2.75rem;padding-left:var(--ax-space-5)!important;padding-right:0!important}
@@ -1432,7 +1432,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                             <sc-if value="{{ o.menuOpen }}" hint-placeholder-val="{{ false }}">
                               <div role="menu" class="sg-menu">
                                 <sc-for list="{{ o.menuItems }}" as="m" hint-placeholder-count="2">
-                                  <button type="button" role="menuitem" class="sg-menu-item" onClick="{{ m.go }}"><i class="{{ m.icon }}" aria-hidden="true"></i>{{ m.label }}</button>
+                                  <button type="button" role="menuitem" class="sg-menu-item" onClick="{{ m.go }}" disabled="{{ m.disabled }}" title="{{ m.tip }}" style="color:{{ m.ink }};opacity:{{ m.op }}"><i class="{{ m.icon }}" aria-hidden="true"></i>{{ m.label }}</button>
                                 </sc-for>
                               </div>
                             </sc-if>
@@ -3072,10 +3072,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
           </div>
 
           <sc-if value="{{ ovMailBanner }}" hint-placeholder-val="{{ false }}">
-            <div role="status" style="display: flex; gap: 0.625rem; padding: 0.875rem var(--ax-space-4); border: var(--ax-border-width) solid #F5D9A0; border-radius: var(--ax-radius-lg); background: #FFFAEB; justify-content: flex-start; align-items: center">
-              <i class="bi bi-exclamation-triangle-fill" aria-hidden="true" style="margin-top:var(--ax-space-0-5);flex-shrink:0;color:#B54708"></i>
-              <p style="margin:0;font-size:var(--ax-text-sm);line-height:1.5;color:#7A4A12;text-wrap:pretty"><strong>Awaiting Mailed Documents.</strong> {{ ovMailBannerText }}</p>
-            </div>
+            <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Alert" kind="warning" title="Awaiting Mailed Documents" role="status" hint-size="100%,auto">{{ ovMailBannerText }}</x-import>
           </sc-if>
 
           <div style="position:relative;overflow:hidden;display:grid;grid-template-columns:repeat(auto-fit,minmax(26.875rem,1fr));background:#fff;border:var(--ax-border-width) solid var(--ax-gray-200);border-radius:var(--ax-radius-xl);box-shadow:var(--ax-shadow-xs)">
@@ -8340,9 +8337,10 @@ class Component extends DCLogic {
     const ag = (Component.sgAgencies().filter((a) => a.name === q.agency)[0] || {}).short || q.agency;
     const order = has ? null : {
       id: q.id, qii: true, requestor: ag, org: q.agency, email: '\u2014', type: 'Agency (QII)', service: 'Same-Day', submitted: q.at,
-      processor: 'Unassigned', status: q.fmt === 'Paper' ? 'Incomplete' : 'New', total: 0, payMethod: 'Card', payment: { method: 'nobill', collected: 0, paidAt: q.at }, refunds: [],
+      processor: 'Unassigned', status: q.fmt === 'Paper' ? 'Incomplete' : 'New', total: 0, payMethod: 'Card', payment: { method: 'card', paidAt: q.at, card4: '4242' }, refunds: [],
       docs: Array.from({ length: q.n || 1 }, (_, i) => { const k = String(i + 1).padStart(4, '0'); return { id: q.id + '_' + k, sub: q.id + '_' + k, name: q.doc, delivery: q.fmt === 'Paper' ? 'Traditional Delivery (Paper)' : 'Electronic Delivery (e-Apostille)', service: 'Same-Day', request: 'Regular Documents', status: q.fmt === 'Paper' ? 'Incomplete' : 'New', refunded: false, mailIn: false, child: 'Child-' + String(i + 1).padStart(3, '0'), customer: ag, country: ['Spain', 'Mexico', 'Germany', 'Japan', 'Italy'][i % 5], apostille: '' }; }),
     };
+    if (order) { const tot = Math.round(order.docs.reduce((t, k) => t + this.childLedger(k, order).gross, 0) * 100) / 100; order.total = tot; order.payment.collected = tot; }
     this.setState((st) => ({ sg: { ...(st.sg || {}), menu: null }, orders: order ? [order].concat(st.orders || []) : st.orders }), then);
   }
   /* DS Breadcrumb items: [[label, onClick?], …]; the last is the current page. Links are buttons-as-anchors,
@@ -8487,8 +8485,19 @@ class Component extends DCLogic {
         locked, ok: !locked, canOpen: !locked, cantOpen: locked, open: view,
         menuOpen: g.menu === mk, toggleMenu: () => this.sgPatch({ menu: g.menu === mk ? null : mk }), menuLabel: 'Actions for ' + o.id,
         menuItems: locked
-          ? [{ label: 'Locked until today\u2019s affirmation is confirmed', icon: 'bi bi-lock', go: () => this.sgPatch({ menu: null }), disabled: true }]
-          : [{ label: 'View Order', icon: 'bi bi-list-ul', go: view }].concat(started && TERMINAL_QII.indexOf(real.status) >= 0 ? [] : (statusOf(o) === 'Incomplete' ? [] : [{ label: 'Bulk Processing', icon: 'bi bi-collection', go: proc }]).concat([{ label: (real && real.processor && real.processor !== 'Unassigned') ? 'Reassign Processor' : 'Assign Processor', icon: 'bi bi-person-check', go: assign }])),
+          ? [{ label: 'Locked until today\u2019s affirmation is confirmed', icon: 'bi bi-lock', go: () => this.sgPatch({ menu: null }), disabled: true, ink: 'inherit', op: '.45', tip: '' }]
+          : (() => {
+            const st0 = statusOf(o), mi = (label, icon, go, extra) => ({ label, icon, go: () => { this.sgPatch({ menu: null }); go(); }, disabled: false, ink: 'inherit', op: '1', tip: '', ...(extra || {}) });
+            const withOrder = (fn) => () => this.sgEnsureOrder(o, fn);
+            const out = [mi('View Order', 'bi bi-list-ul', view)];
+            if (['New', 'In Review', 'In Process', 'Flagged', 'Approved'].indexOf(st0) >= 0) out.push(mi('Bulk Processing', 'bi bi-collection', proc));
+            if (st0 !== 'Revoked & Canceled') out.push(mi('Print Receipt', 'bi bi-printer', () => this.flash('Receipt for ' + o.id + ' sent to the printer.', 'Print Receipt')));
+            out.push(mi('Resend Receipt', 'bi bi-envelope-arrow-up', withOrder(() => this.openResend(o.id))));
+            { const rf0 = real ? this.refundable(real) : null, spent0 = !!(rf0 && rf0.fully);
+              out.push(spent0 ? { label: 'Refund', icon: 'bi bi-cash-coin', go: () => {}, disabled: true, ink: 'inherit', op: '.45', tip: 'This order has been fully refunded. No refundable balance remains.' } : mi('Refund', 'bi bi-cash-coin', withOrder(() => this.openRefund(o.id)))); }
+            if (['New', 'In Review', 'In Process', 'Flagged', 'Approved', 'Incomplete'].indexOf(st0) >= 0) out.push(mi('Cancel Order', 'bi bi-x-circle', withOrder(() => this.openOrderAct('cancel', o.id)), { ink: '#E33B32' }));
+            return out;
+          })(),
       };
     });
 
@@ -12409,8 +12418,9 @@ class Component extends DCLogic {
       ovStatusColor: STATUS_COLOR[o.status] || 'gray',
       ...((() => {
         const live = kids.filter((d) => ['Canceled', 'Rejected', 'Revoked & Canceled'].indexOf(d.status) < 0);
-        const n = live.length, p = live.filter(isPaper).length;
-        const on = o.type === 'Mail-In' && o.status === 'Incomplete' && p > 0;
+        const n = live.length, p = live.filter((d) => isPaper(d) && (d.status || 'Incomplete') === 'Incomplete').length;
+        /* Mail-In (incl. Universal Portal orders waiting on paper originals) and QII paper batches. */
+        const on = (o.type === 'Mail-In' || o.qii || this.isPortalOrder(o)) && p > 0;
         return { ovMailBanner: on, ovMailBannerText: p === n ? 'All ' + n + ' sub-orders are pending original documents by mail. This order remains Incomplete until they arrive.' : p + ' of ' + n + ' sub-orders are pending original documents by mail and can’t be processed until they arrive. The remaining ' + (n - p) + ' sub-orders are ready to process now.' };
       })()),
       ovIncomplete: o.status === 'Incomplete', ovIncompleteNot: o.status !== 'Incomplete',

@@ -458,7 +458,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
 .sg-qii-bar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ax-space-3);padding:var(--ax-space-4) var(--ax-space-5)}
 .sg-qii-count{padding:0}
 .sg-rowcell{cursor:pointer}
-.sg-qii-search{flex:0 1 22rem;min-width:14rem}
+.sg-qii-search{flex:1 1 12rem;min-width:11rem;max-width:22rem}
 .sg-qii-filters{position:absolute;right:0;top:calc(100% + 0.5rem);z-index:40;width:18rem;display:flex;flex-direction:column;gap:var(--ax-space-3);padding:var(--ax-space-4);background:#fff;border-radius:var(--ax-radius-md);box-shadow:0 0 0 1px rgba(0,0,0,0.08),0 12px 16px -4px rgba(10,13,18,0.08),0 4px 6px -2px rgba(10,13,18,0.03)}
 .sg-om-frow th{padding:0.625rem var(--ax-space-1-5) 0.625rem var(--ax-space-3);background:#fff;vertical-align:top;font-weight:400}
 .sg-om-fpill{display:flex;align-items:center;justify-content:space-between;gap:var(--ax-space-2);width:100%;min-width:0;height:2.25rem;padding:0 0.625rem;border:var(--ax-border-width) solid #D5D7DA;border-radius:var(--ax-radius-md);background:#fff;font:inherit;font-size:0.8438rem;font-weight:500;text-align:left;white-space:nowrap;cursor:pointer;transition:border-color .12s ease,background .12s ease}
@@ -476,7 +476,18 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
 .sg-om-fdone{height:1.875rem;padding:0 var(--ax-space-3);border:var(--ax-border-width) solid #848B92;border-radius:var(--ax-radius-md);background:#fff;font:inherit;font-size:0.8125rem;font-weight:600;color:var(--ax-text-primary);cursor:pointer}
 .sg-om-fdone:hover{background:#F2F2F2}
 .sg-qii-fbtns{display:flex;justify-content:flex-end;gap:var(--ax-space-2)}
-.sg-om-wrap{overflow:visible;border-top:var(--ax-border-width) solid var(--ax-gray-200)}
+.sg-om-wrap{overflow-x:auto;overflow-y:hidden;border-top:var(--ax-border-width) solid var(--ax-gray-200);border-radius:0 0 var(--ax-radius-xl) var(--ax-radius-xl)}
+.sg-om-wrap[data-pop="1"]{padding-bottom:19rem;margin-bottom:-19rem;position:relative;z-index:5;pointer-events:none}
+.sg-om-wrap[data-pop="1"] > *{pointer-events:auto}
+.sg-om{min-width:70rem}
+.sg-om .sg-om-cb{width:2.75rem;padding-left:var(--ax-space-5)!important;padding-right:0!important}
+.sg-selbar{display:flex;flex-wrap:wrap;align-items:center;gap:0.625rem;padding:0.625rem var(--ax-space-5);background:#fff;border-top:var(--ax-border-width) solid var(--ax-gray-200)}
+.sg-selbar-label{font-size:0.8438rem;font-weight:600;color:var(--ax-sea-depths)}
+.sg-selbar-btn{height:2rem;padding:0 var(--ax-space-3);border:var(--ax-border-width) solid var(--ax-sea-depths);border-radius:var(--ax-radius-md);background:var(--ax-sea-depths);box-shadow:var(--ax-shadow-xs);font:inherit;font-size:0.8125rem;font-weight:600;color:#fff;cursor:pointer;transition:background .12s ease}
+.sg-selbar-btn:hover{background:#0A4246;border-color:#0A4246}
+.sg-selbar-cancel{padding:0 var(--ax-space-1);border:none;background:transparent;font:inherit;font-size:0.8125rem;font-weight:500;color:var(--ax-text-secondary);cursor:pointer}
+.sg-selbar-cancel:hover{color:var(--ax-text-primary)}
+.sg-om-sig{min-width:72rem}
 .sg-om{width:100%;border-collapse:collapse;font-size:var(--ax-text-sm);color:var(--ax-text-primary)}
 .sg-om th{text-align:left;padding:0.75rem var(--ax-space-3);background:#F8F9FA;border-bottom:var(--ax-border-width) solid var(--ax-gray-200);font-size:0.8125rem;font-weight:600;color:#495057;white-space:nowrap}
 .sg-om th:first-child,.sg-om td:first-child{padding-left:var(--ax-space-5)}
@@ -1247,7 +1258,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                 <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.EmptyState" icon="{{ sgEmptyIcon }}" title="{{ sgEmptyTitle }}" description="{{ sgEmptyBody }}" hint-size="100%,220px"></x-import>
               </sc-if>
               <sc-if value="{{ sgNotEmpty }}" hint-placeholder-val="{{ true }}">
-                <div class="sg-om-wrap">
+                <div class="sg-om-wrap" data-pop="{{ sgSigPop }}">
                   <table class="sg-om sg-om-sig">
                     <thead>
                       <tr>
@@ -1336,7 +1347,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                 <span class="ca-sr" role="status" aria-live="polite">{{ sgQiiSummary }}</span>
                 <span style="flex:1"></span>
                 <div class="sg-qii-search">
-                  <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Input" size="md" type="search" value="{{ sgQiiQ }}" onChange="{{ sgSetQiiQ }}" leadingIcon="{{ sgIconSearch }}" placeholder="Search order #, agency, document…" aria-label="Search agency orders" style="width:100%" hint-size="100%,44px"></x-import>
+                  <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Input" size="md" type="search" value="{{ sgQiiQ }}" onChange="{{ sgSetQiiQ }}" leadingIcon="{{ sgIconSearch }}" placeholder="Search orders…" aria-label="Search QII orders" style="width:100%" hint-size="100%,44px"></x-import>
                 </div>
               <div class="sg-switch sg-switch-inbar">
                 <button type="button" class="sg-switch-btn" aria-haspopup="listbox" aria-expanded="{{ sgAgOpen }}" aria-label="{{ sgAgAria }}" onClick="{{ sgToggleAg }}"><i class="bi bi-chevron-expand" aria-hidden="true"></i><span>{{ sgQiiAgLabel }}</span></button>
@@ -1355,17 +1366,27 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                   </sc-if>
                 </div>
               </div>
+              <sc-if value="{{ sgQiiHasSel }}" hint-placeholder-val="{{ false }}">
+                <div class="sg-selbar">
+                  <span class="sg-selbar-label">{{ sgQiiSelLabel }}</span>
+                  <div style="flex:1;min-width:0.5rem"></div>
+                  <button type="button" class="sg-selbar-btn" onClick="{{ sgQiiBulkAssign }}">Assign Processor</button>
+                  <button type="button" class="sg-selbar-cancel" onClick="{{ sgQiiClearSel }}">Cancel</button>
+                </div>
+              </sc-if>
               <sc-if value="{{ sgQiiEmpty }}" hint-placeholder-val="{{ false }}">
                 <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.EmptyState" icon="{{ sgEmptyIcon }}" title="{{ sgQiiEmptyTitle }}" description="{{ sgQiiEmptyBody }}" hint-size="100%,200px"></x-import>
               </sc-if>
               <sc-if value="{{ sgQiiHas }}" hint-placeholder-val="{{ true }}">
-                <div class="sg-om-wrap">
-                  <table class="sg-om">
+                <div class="sg-om-wrap" data-pop="{{ sgQiiPop }}">
+                  <table class="sg-om sg-om-sel">
                     <thead><tr>
+                      <th class="sg-om-cb"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Checkbox" size="sm" checked="{{ sgQiiAllSel }}" onChange="{{ sgQiiToggleAll }}" aria-label="Select all orders" hint-size="16px,16px"></x-import></th>
                       <th scope="col">Order ID</th><th scope="col">Docs #</th><th scope="col">Requester</th><th scope="col">Order Type</th><th scope="col">Format</th><th scope="col">Service Type</th><th scope="col">Submitted</th><th scope="col">Affirmed Under</th><th scope="col">Processor</th><th scope="col">Status</th><th scope="col"><span class="ca-sr">Actions</span></th>
                     </tr>
                     <sc-if value="{{ sgQiiFOpen }}" hint-placeholder-val="{{ false }}">
                       <tr class="sg-om-frow">
+                        <th class="sg-om-cb"></th>
                         <sc-for list="{{ sgQiiCols }}" as="c" hint-placeholder-count="10">
                           <th>
                             <sc-if value="{{ c.has }}" hint-placeholder-val="{{ true }}">
@@ -1394,7 +1415,8 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                     </thead>
                     <tbody>
                       <sc-for list="{{ sgQiiRows }}" as="o" hint-placeholder-count="4">
-                        <tr>
+                        <tr data-sel="{{ o.selFlag }}">
+                          <td class="sg-om-cb" onClick="{{ stopProp }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Checkbox" size="sm" checked="{{ o.sel }}" onChange="{{ o.toggleSel }}" aria-label="Select order {{ o.id }}" hint-size="16px,16px"></x-import></td>
                           <td class="sg-rowcell" onClick="{{ o.open }}"><button type="button" class="sg-om-id" onClick="{{ o.open }}">{{ o.id }}</button></td>
                           <td class="sg-rowcell" onClick="{{ o.open }}"><span class="sg-om-docs">{{ o.n }}</span></td>
                           <td class="sg-rowcell" onClick="{{ o.open }}"><div class="sg-strong">{{ o.agency }}</div><div class="sg-muted sg-small">{{ o.agencyFull }}</div></td>
@@ -1404,7 +1426,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                           <td class="sg-nowrap sg-rowcell" onClick="{{ o.open }}"><div>{{ o.subDate }}</div><div class="sg-muted sg-small">{{ o.subTime }}</div></td>
                           <td class="sg-nowrap sg-rowcell" onClick="{{ o.open }}"><div class="sg-mono">{{ o.underSig }}</div><div class="sg-muted sg-small">{{ o.underWhen }}</div></td>
                           <td class="sg-nowrap sg-rowcell" onClick="{{ o.open }}">{{ o.processor }}</td>
-                          <td class="sg-rowcell" onClick="{{ o.open }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="{{ o.color }}" size="sm" pill="{{ true }}" dot="{{ true }}" hint-size="auto,22px">{{ o.label }}</x-import></td>
+                          <td class="sg-rowcell" onClick="{{ o.open }}"><sc-if value="{{ o.isIncomplete }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:var(--ax-space-1-5);height:1.5rem;padding:0 0.625rem;border:var(--ax-border-width) solid #B9A3DC;border-radius:624.9375rem;background:#F5F1FB;font-size:var(--ax-text-xs);font-weight:500;color:#4C2A85;white-space:nowrap"><span aria-hidden="true" style="width:0.375rem;height:0.375rem;border-radius:50%;background:#4C2A85"></span>Incomplete</span></sc-if><sc-if value="{{ o.notIncomplete }}" hint-placeholder-val="{{ true }}"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Badge" color="{{ o.color }}" size="sm" pill="{{ true }}" dot="{{ true }}" hint-size="auto,22px">{{ o.label }}</x-import></sc-if></td>
                           <td class="sg-actions">
                             <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.IconButton" variant="tertiary" size="sm" label="{{ o.menuLabel }}" aria-haspopup="menu" aria-expanded="{{ o.menuOpen }}" onClick="{{ o.toggleMenu }}" icon="{{ sgIconDotsV }}" hint-size="32px,32px"></x-import>
                             <sc-if value="{{ o.menuOpen }}" hint-placeholder-val="{{ false }}">
@@ -1438,7 +1460,7 @@ select.ax-select:hover:not(:disabled):not(:focus),.ax-select-wrap:hover select:n
                 <p class="sg-lead">{{ sgCurSub }}</p>
               </div>
               <div class="sg-actionbar-btns">
-                <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="danger" size="md" onClick="{{ sgAskReject }}" hint-size="auto,40px">Reject Submission</x-import>
+                <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="secondary" size="md" onClick="{{ sgAskReject }}" hint-size="auto,40px">Reject Submission</x-import>
                 <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="primary" size="md" onClick="{{ sgAskApprove }}" hint-size="auto,40px">Approve Signature</x-import>
               </div>
             </div>
@@ -8318,8 +8340,8 @@ class Component extends DCLogic {
     const ag = (Component.sgAgencies().filter((a) => a.name === q.agency)[0] || {}).short || q.agency;
     const order = has ? null : {
       id: q.id, qii: true, requestor: ag, org: q.agency, email: '\u2014', type: 'Agency (QII)', service: 'Same-Day', submitted: q.at,
-      processor: 'Unassigned', status: 'New', total: 0, payMethod: 'Card', payment: { method: 'nobill', collected: 0, paidAt: q.at }, refunds: [],
-      docs: Array.from({ length: q.n || 1 }, (_, i) => { const k = String(i + 1).padStart(4, '0'); return { id: q.id + '_' + k, sub: q.id + '_' + k, name: q.doc, delivery: q.fmt === 'Paper' ? 'Traditional Delivery (Paper)' : 'Electronic Delivery (e-Apostille)', service: 'Same-Day', request: 'Regular Documents', status: 'New', refunded: false, mailIn: false, child: 'Child-' + String(i + 1).padStart(3, '0'), customer: ag, country: ['Spain', 'Mexico', 'Germany', 'Japan', 'Italy'][i % 5], apostille: '' }; }),
+      processor: 'Unassigned', status: q.fmt === 'Paper' ? 'Incomplete' : 'New', total: 0, payMethod: 'Card', payment: { method: 'nobill', collected: 0, paidAt: q.at }, refunds: [],
+      docs: Array.from({ length: q.n || 1 }, (_, i) => { const k = String(i + 1).padStart(4, '0'); return { id: q.id + '_' + k, sub: q.id + '_' + k, name: q.doc, delivery: q.fmt === 'Paper' ? 'Traditional Delivery (Paper)' : 'Electronic Delivery (e-Apostille)', service: 'Same-Day', request: 'Regular Documents', status: q.fmt === 'Paper' ? 'Incomplete' : 'New', refunded: false, mailIn: false, child: 'Child-' + String(i + 1).padStart(3, '0'), customer: ag, country: ['Spain', 'Mexico', 'Germany', 'Japan', 'Italy'][i % 5], apostille: '' }; }),
     };
     this.setState((st) => ({ sg: { ...(st.sg || {}), menu: null }, orders: order ? [order].concat(st.orders || []) : st.orders }), then);
   }
@@ -8422,7 +8444,7 @@ class Component extends DCLogic {
     const qiiView = qiiRows.filter((o) => (o.st === 'yesterday' || o.st === 'today') && (qiiAg === 'All agencies' || o.agency === qiiAg)).sort((a, b) => (a.st === b.st ? 0 : a.before ? -1 : 1) || (dt(a.at) - dt(b.at)));
     const qq = String(g.qiiQ || '').trim().toLowerCase();
     const realOf = (o) => (s.orders || []).filter((x) => x.id === o.id)[0];
-    const statusOf = (o) => { const r0 = realOf(o); return r0 ? r0.status : 'New'; };
+    const statusOf = (o) => { const r0 = realOf(o); return r0 ? r0.status : (o.fmt === 'Paper' ? 'Incomplete' : 'New'); };
     const sigOf = (o) => { const a0 = aff[o.agency] || {}; return o.st === 'yesterday' ? ((a0.prev && a0.prev.sig) || '') : (a0.sig || ''); };
     const fFmt = g.qiiFFmt || 'All formats', fSt = g.qiiFStatus || 'All statuses', fDoc = g.qiiFDoc || 'All documents', fSig = g.qiiFSig || 'All signatures';
     const CF = g.qiiCF || {};
@@ -8437,14 +8459,15 @@ class Component extends DCLogic {
     ];
     const qiiAllAg = qiiView.slice();
     const QTAB = g.qiiTab || 'All Orders';
-    const tabHit = (label, o) => { const st0 = statusOf(o); return label === 'All Orders' ? true : label === 'New' ? st0 === 'New' : label === 'In Review' ? ['Flagged', 'In Process', 'In Review'].indexOf(st0) >= 0 : (TERMINAL_QII.indexOf(st0) >= 0 || st0 === 'Pending Print'); };
+    const tabHit = (label, o) => { const st0 = statusOf(o); return label === 'All Orders' ? true : label === 'New' ? st0 === 'New' : label === 'Incomplete' ? st0 === 'Incomplete' : label === 'In Review' ? ['Flagged', 'In Process', 'In Review'].indexOf(st0) >= 0 : (TERMINAL_QII.indexOf(st0) >= 0 || st0 === 'Pending Print'); };
     const qiiPre = qiiView.filter((o) => (!qq || [o.id, o.agency, short(o.agency), o.doc].join(' ').toLowerCase().indexOf(qq) >= 0)
       && QCOLS.every((c) => !c.get || !(CF[c.k] || []).length || (CF[c.k] || []).indexOf(c.get(o)) >= 0));
     const qiiShown = qiiPre.filter((o) => tabHit(QTAB, o));
-    const sgQiiTabs = ['All Orders', 'New', 'In Review', 'Completed'].map((label) => ({ label, active: QTAB === label, count: qiiPre.filter((o) => tabHit(label, o)).length, go: () => this.sgPatch({ qiiTab: label, menu: null }) }));
+    const sgQiiTabs = ['All Orders', 'New', 'Incomplete', 'In Review', 'Completed'].map((label) => ({ label, active: QTAB === label, count: qiiPre.filter((o) => tabHit(label, o)).length, go: () => this.sgPatch({ qiiTab: label, menu: null }) }));
     const nF = QCOLS.filter((c) => (CF[c.k] || []).length).length;
     const okCount = qiiShown.length;
     const okAll = qiiRows.filter((o) => o.st === 'yesterday' || o.st === 'today').length;
+    const SEL = (g.qiiSel || []).filter((id) => qiiShown.some((o) => o.id === id));
     const sgQiiRows = qiiShown.map((o) => {
       const a = aff[o.agency] || {}, z = ST[o.st];
       const under = o.st === 'yesterday' ? ((a.prev && a.prev.sig) || '\u2014') + ' \u00b7 ' + fd(new Date(t0 - D).toISOString()) : o.st === 'today' ? a.sig + ' \u00b7 today' : '\u2014';
@@ -8456,16 +8479,16 @@ class Component extends DCLogic {
       const assign = () => this.sgEnsureOrder(o, () => this.setState({ omAssign: { ids: [o.id], q: '', pick: (real && real.processor && real.processor !== 'Unassigned') ? real.processor : '', err: '', confirm: false } }));
       const mk = 'qii:' + o.id;
       const sd = dt(o.at);
-      return { id: o.id, n: o.n || 1, fmt: o.fmt || 'Digital', agency: short(o.agency), agencyFull: o.doc, doc: o.doc, received: rel(o.at), under,
+      return { id: o.id, sel: SEL.indexOf(o.id) >= 0, selFlag: SEL.indexOf(o.id) >= 0 ? '1' : '0', toggleSel: () => this.sgPatch({ qiiSel: SEL.indexOf(o.id) >= 0 ? SEL.filter((x) => x !== o.id) : SEL.concat([o.id]) }), n: o.n || 1, fmt: o.fmt || 'Digital', agency: short(o.agency), agencyFull: o.doc, doc: o.doc, received: rel(o.at), under,
         subDate: (sd.getMonth() + 1) + '/' + sd.getDate() + '/' + String(sd.getFullYear()).slice(2), subTime: ft(o.at),
         underSig: sigOf(o) || '\u2014', underWhen: o.st === 'yesterday' ? 'Yesterday\u2019s affirmation' : 'Today\u2019s affirmation',
         processor: real ? (real.processor || 'Unassigned') : 'Unassigned',
-        label: real ? real.status : 'New', color: this.STATUS_COLOR[real ? real.status : 'New'] || 'info', note: started ? 'Processed under ' + (o.st === 'yesterday' ? 'yesterday\u2019s' : 'today\u2019s') + ' signature' : z.note,
+        label: statusOf(o), color: this.STATUS_COLOR[statusOf(o)] || 'info', isIncomplete: statusOf(o) === 'Incomplete', notIncomplete: statusOf(o) !== 'Incomplete', note: started ? 'Processed under ' + (o.st === 'yesterday' ? 'yesterday\u2019s' : 'today\u2019s') + ' signature' : z.note,
         locked, ok: !locked, canOpen: !locked, cantOpen: locked, open: view,
         menuOpen: g.menu === mk, toggleMenu: () => this.sgPatch({ menu: g.menu === mk ? null : mk }), menuLabel: 'Actions for ' + o.id,
         menuItems: locked
           ? [{ label: 'Locked until today\u2019s affirmation is confirmed', icon: 'bi bi-lock', go: () => this.sgPatch({ menu: null }), disabled: true }]
-          : [{ label: 'View Order', icon: 'bi bi-list-ul', go: view }].concat(started && TERMINAL_QII.indexOf(real.status) >= 0 ? [] : [{ label: 'Bulk Processing', icon: 'bi bi-collection', go: proc }, { label: (real && real.processor && real.processor !== 'Unassigned') ? 'Reassign Processor' : 'Assign Processor', icon: 'bi bi-person-check', go: assign }]),
+          : [{ label: 'View Order', icon: 'bi bi-list-ul', go: view }].concat(started && TERMINAL_QII.indexOf(real.status) >= 0 ? [] : (statusOf(o) === 'Incomplete' ? [] : [{ label: 'Bulk Processing', icon: 'bi bi-collection', go: proc }]).concat([{ label: (real && real.processor && real.processor !== 'Unassigned') ? 'Reassign Processor' : 'Assign Processor', icon: 'bi bi-person-check', go: assign }])),
       };
     });
 
@@ -8638,6 +8661,15 @@ class Component extends DCLogic {
       sgQiiSigOpts: ['All signatures'].concat(qiiAllAg.map(sigOf).filter((v, i, a) => v && a.indexOf(v) === i)),
       sgQiiEmptyTitle: qiiAllAg.length ? 'No orders match your search' : 'No orders yet',
       sgQiiEmptyBody: qiiAllAg.length ? 'Try another search term or clear the filters.' : 'Orders appear here once the agency affirms today\u2019s signature and you confirm it.',
+      sgQiiHasSel: SEL.length > 0, sgQiiSelLabel: SEL.length + (SEL.length === 1 ? ' order selected' : ' orders selected'),
+      sgQiiAllSel: qiiShown.length > 0 && SEL.length === qiiShown.length,
+      sgQiiToggleAll: () => this.sgPatch({ qiiSel: SEL.length === qiiShown.length ? [] : qiiShown.map((o) => o.id) }),
+      sgQiiClearSel: () => this.sgPatch({ qiiSel: [] }),
+      sgQiiBulkAssign: () => {
+        const picks = qiiShown.filter((o) => SEL.indexOf(o.id) >= 0);
+        const step = (i) => (i < picks.length ? this.sgEnsureOrder(picks[i], () => step(i + 1)) : this.setState((st) => ({ sg: { ...(st.sg || {}), qiiSel: [] }, omAssign: { ids: picks.map((o) => o.id), q: '', pick: '', err: '', confirm: false } })));
+        step(0);
+      },
       sgQiiTabs, sgQiiRows, sgQiiEmpty: qiiShown.length === 0, sgQiiHas: qiiShown.length > 0, sgQiiSummary: okCount + (okCount === 1 ? ' order' : ' orders') + ' ready to process',
       sgQiiAg: qiiAg, sgQiiAgOpts: ['All agencies'].concat(AG.map((a) => a.name)),
       sgSetQiiAg: (e) => this.sgPatch({ qiiAg: e.target.value }),
@@ -8651,6 +8683,7 @@ class Component extends DCLogic {
       ],
       sgTab: g.tab, sgSetTab: (v) => this.sgPatch({ tab: v, menu: null }),
       sgTabHint: g.tab === 'inactive' ? 'Rejected, deactivated, expired and withdrawn signatures.' : g.tab === 'pending' ? 'New and renewal submissions waiting for your decision.' : 'Signatures agencies can affirm for QII.',
+      sgSigPop: (g.sigFOpen && g.sigCOpen) || (g.menu && /^SIG-/.test(g.menu)) ? '1' : '0', sgQiiPop: (g.qiiFOpen && g.qiiCOpen) || (g.menu && /^qii:/.test(g.menu)) ? '1' : '0',
       sgSigAgOpen: g.menu === 'sigAg', sgToggleSigAg: () => this.sgPatch({ menu: g.menu === 'sigAg' ? null : 'sigAg' }),
       sgSigAgLabel: g.agency === 'All agencies' ? 'All agencies' : short(g.agency), sgSigAgAria: 'Switch agency, current: ' + g.agency,
       sgSigAgItems: ['All agencies'].concat(AG.map((a) => a.name)).map((v) => ({ label: v, sel: v === g.agency, go: () => this.sgPatch({ agency: v, menu: null }) })),
